@@ -1,0 +1,12 @@
+[
+  {"q":"¿De qué lado debe realizarse siempre la apertura del carril?","options":["Del lado del guardia","Del lado del usuario","Del lado del estacionamiento","Del lado de las oficinas"]},
+  {"q":"¿Qué debe realizarse durante la recepción y entrega del servicio?","options":["Únicamente revisar el uniforme","Chequear novedades, bitácoras y equipo","Revisar solamente las llaves","Esperar instrucciones del siguiente turno"]},
+  {"q":"De lunes a viernes, ¿a qué hora se debe desalarmar la unidad?","options":["05:30 hrs.","06:00 hrs.","06:30 hrs.","07:00 hrs."]},
+  {"q":"¿Qué se debe hacer si CAE o Zona Cero no responden en un lapso de 10 minutos al alarmar o desalarmar?","options":["Retirarse del puesto","Reiniciar el panel","Asentar la incidencia en el libro de novedades","Esperar hasta el siguiente turno"]},
+  {"q":"En caso de activación de una alarma de intrusión en el panel Bosch, ¿cuál es una de las primeras acciones?","options":["Desconectar el panel","Ubicar el número de dispositivo o zona activada","Abandonar inmediatamente la unidad","Apagar todas las cámaras"]},
+  {"q":"¿Qué aplicación debe utilizarse para tomar evidencia fotográfica de incidencias, paneles y recorridos?","options":["WhatsApp","Google Fotos","Timestamp Camera Free","Cámara del celular sin aplicación"]},
+  {"q":"¿Qué gafete corresponde a un proveedor?","options":["Gafete rojo","Gafete azul","Gafete verde","Gafete amarillo"]},
+  {"q":"¿Qué debe hacer el guardia al registrar una unidad de carga o descarga?","options":["Registrar únicamente el nombre del proveedor","Registrar unidad, placas y chofer","Retener las llaves del vehículo","Revisar la mercancía de montaje"]},
+  {"q":"¿Qué debe hacer el guardia ante una persona tomando fotografías del montaje (Protocolo X1)?","options":["Ignorar la situación","Tomar evidencia, solicitar el borrado y trasladar al infractor al área de espera","Permitir las fotografías si son pocas","Retirar personalmente el teléfono del infractor"]},
+  {"q":"¿Qué debe verificarse durante los rondines en las rutas de emergencia?","options":["Que los extintores, hidrantes y salidas estén libres de obstáculos","Que todas las puertas permanezcan abiertas","Que los proveedores estén fuera de la unidad","Que las cámaras estén apagadas"]}
+]
