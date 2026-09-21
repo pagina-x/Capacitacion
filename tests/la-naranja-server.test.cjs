@@ -45,6 +45,7 @@ const ctx={
  NET_VET_SLUG:'net',
  NET_VET_NOMBRE:'Net',
  FELIX:{SLUG:'felix',NOMBRE:'Felix',servicioPermitido:()=>false},
+ AZCAPOTZALCO:{SLUG:'azcapotzalco',NOMBRE:'Azcapotzalco',servicioPermitido:()=>false},
  DIAMANTE_SLUG:'diamante',
  DIAMANTE_NOMBRE:'Diamante',
  servicioNetVet:()=>false,
@@ -90,7 +91,7 @@ ctx.limiteResultados=()=>{};
 vm.runInContext(
  source.slice(
   source.indexOf('// Evaluación e-learning Walmart La Naranja:'),
-  source.indexOf('// Endpoint autenticado: la calificación y los datos personales se resuelven en el servidor.')
+  source.indexOf('// Evaluación PRESENCIAL Walmart La Naranja:')
  ),
  ctx
 );

@@ -16,7 +16,7 @@ new vm.Script(source);
 vm.runInContext(source.slice(source.indexOf('function normalizarModalidad('),source.indexOf('async function corregirModalidadesHistoricas(')),ctx);
 vm.runInContext(source.slice(source.indexOf('function participantePuedeAccederCurso('),source.indexOf('function validarTexto(')),ctx);
 let handler;ctx.app={post:(url,...handlers)=>handler=handlers.at(-1)};ctx.requerirParticipante=()=>{};ctx.limiteResultados=()=>{};
-vm.runInContext(source.slice(source.indexOf('// Evaluación e-learning Félix Cuevas:'),source.indexOf('// Endpoint autenticado Walmart Diamante:')),ctx);
+vm.runInContext(source.slice(source.indexOf('// Evaluación e-learning Félix Cuevas:'),source.indexOf('// Evaluación e-learning Walmart Azcapotzalco:')),ctx);
 const key=[0,0,2,0,1,2,1,2,2,0],person={id:1,numero_empleado:'TEST-FELIX',nombre:'Participante de prueba',servicio:'WALMART FELIX CUEVAS'};
 const payload=()=>({envio_id:crypto.randomUUID(),respuestas:[...key],numero_empleado_sesion:person.numero_empleado,calificacion:0,modalidad:'PRESENCIAL'});
 async function call(body,participant=person){let code=200,output;await handler({body,participante:participant},{status(s){code=s;return this},json(d){output=d;return this}});return {code,output}}
