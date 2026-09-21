@@ -121,6 +121,22 @@
     "calificacion_maxima_origen": 100
   },
   {
+    "id": "consignas-walmart-azcapotzalco",
+    "curso": "Consignas específicas — Walmart Azcapotzalco",
+    "nombre": "Consignas específicas — Walmart Azcapotzalco",
+    "descripcion": "Curso y evaluación sobre accesos, alarmas, rondines, proveedores, emergencias y entrega de turno en Walmart Azcapotzalco.",
+    "ruta": "walmart-azcapotzalco/",
+    "archivo_html": "index.html",
+    "serviciosPermitidos": [
+      "WALMART AZCAPOTZALCO",
+      "AZCAPOTZALCO"
+    ],
+    "activo": true,
+    "orden": 100,
+    "calificacion_aprobatoria": 80,
+    "calificacion_maxima_origen": 100
+  },
+  {
     "id": "plantilla-nuevo-curso",
     "curso": "Nombre exacto que guardará la base de datos",
     "nombre": "Nombre visible del nuevo curso",
