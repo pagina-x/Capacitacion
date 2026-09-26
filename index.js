@@ -1,6 +1,7 @@
 const crypto = require("crypto");
 const FELIX = require("./felix-evaluation");
 const AZCAPOTZALCO = require("./azcapotzalco-evaluation");
+const AZCAPOTZALCO_PATRULLEROS = require("./azcapotzalco-patrulleros-evaluation");
 const fs = require("fs");
 const path = require("path");
 const bcrypt = require("bcryptjs");
@@ -309,6 +310,7 @@ function participantePuedeAccederCurso(
   if(curso?.slug===NET_VET_SLUG||curso?.nombre===NET_VET_NOMBRE)return servicioNetVet(participante?.servicio);
   if(curso?.slug===FELIX.SLUG||curso?.nombre===FELIX.NOMBRE)return FELIX.servicioPermitido(participante?.servicio);
   if(curso?.slug===AZCAPOTZALCO.SLUG||curso?.nombre===AZCAPOTZALCO.NOMBRE)return AZCAPOTZALCO.servicioPermitido(participante?.servicio);
+  if(curso?.slug===AZCAPOTZALCO_PATRULLEROS.SLUG||curso?.nombre===AZCAPOTZALCO_PATRULLEROS.NOMBRE)return AZCAPOTZALCO_PATRULLEROS.servicioPermitido(participante?.servicio);
   if(curso?.slug===DIAMANTE_SLUG||curso?.nombre===DIAMANTE_NOMBRE)return servicioDiamante(participante?.servicio);
   if(curso?.slug===LA_NARANJA_SLUG||curso?.nombre===LA_NARANJA_NOMBRE)return servicioLaNaranja(participante?.servicio);
   if (!esCursoUsoSeguroArmas(curso)) {
@@ -3148,6 +3150,20 @@ app.post('/api/portal/azcapotzalco/resultados', requerirParticipante, limiteResu
     const resultado=await guardarResultado({nombre:req.participante.nombre,numeroEmpleado:req.participante.numero_empleado,servicio:req.participante.servicio,curso:AZCAPOTZALCO.NOMBRE,calificacionRecibida:nota.calificacion,calificacionMaximaRecibida:100,totalPreguntasRecibido:10,erroresRecibidos:nota.errores,modalidadRecibida:'E-LEARNING',calificacionAprobatoria:80,envioId,huellaEnvio});
     return res.status(201).json({mensaje:'Calificación guardada correctamente.',...resultado});
   }catch(error){console.error('Error al guardar Walmart Azcapotzalco:',error);return res.status(error.codigo||500).json({mensaje:error.codigo?error.message:'No fue posible guardar. Conservamos tus respuestas para reintentar.'})}
+});
+
+// Evaluación e-learning Patrulleros Walmart Azcapotzalco: valida sesión, servicio e identidad y califica únicamente en el servidor.
+app.post('/api/portal/azcapotzalco-patrulleros/resultados', requerirParticipante, limiteResultados, async (req,res)=>{
+  try {
+    if(!AZCAPOTZALCO_PATRULLEROS.servicioPermitido(req.participante.servicio))return res.status(403).json({mensaje:'Evaluación disponible únicamente para Walmart Azcapotzalco.'});
+    if(String(req.body.numero_empleado_sesion||'')!==String(req.participante.numero_empleado))return res.status(409).json({mensaje:'Cambió la cuenta del participante. Ingresa con la cuenta que inició el examen.'});
+    const envioId=String(req.body.envio_id||'');
+    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(envioId))return res.status(400).json({mensaje:'El identificador del intento no es válido.'});
+    const nota=AZCAPOTZALCO_PATRULLEROS.calificar(req.body.respuestas);
+    const huellaEnvio=crypto.createHash('sha256').update(JSON.stringify(req.body.respuestas)).digest('hex');
+    const resultado=await guardarResultado({nombre:req.participante.nombre,numeroEmpleado:req.participante.numero_empleado,servicio:req.participante.servicio,curso:AZCAPOTZALCO_PATRULLEROS.NOMBRE,calificacionRecibida:nota.calificacion,calificacionMaximaRecibida:100,totalPreguntasRecibido:10,erroresRecibidos:nota.errores,modalidadRecibida:'E-LEARNING',calificacionAprobatoria:80,envioId,huellaEnvio});
+    return res.status(201).json({mensaje:'Calificación guardada correctamente.',...resultado});
+  }catch(error){console.error('Error al guardar Patrulleros Walmart Azcapotzalco:',error);return res.status(error.codigo||500).json({mensaje:error.codigo?error.message:'No fue posible guardar. Conservamos tus respuestas para reintentar.'})}
 });
 
 // Endpoint autenticado Walmart Diamante: valida servicio y califica del lado del servidor.
