@@ -1,0 +1,22 @@
+name: Auditoria Patrulleros Azcapotzalco
+
+on:
+  push:
+    branches:
+      - auditoria-patrulleros-azcapotzalco
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Auditoria servidor
+        run: node tests/azcapotzalco-patrulleros-server.test.cjs
+      - name: Auditoria cliente
+        run: node tests/azcapotzalco-patrulleros-client.test.cjs
