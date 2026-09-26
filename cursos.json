@@ -147,7 +147,7 @@
       "WALMART AZCAPOTZALCO",
       "AZCAPOTZALCO"
     ],
-    "activo": false,
+    "activo": true,
     "orden": 110,
     "calificacion_aprobatoria": 80,
     "calificacion_maxima_origen": 100
