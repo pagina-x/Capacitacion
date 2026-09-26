@@ -1,0 +1,92 @@
+[
+  {
+    "q": "¿Con cuánto tiempo de anticipación debe llegar el elemento al inicio de su turno?",
+    "options": [
+      "5 minutos",
+      "10 minutos",
+      "15 minutos",
+      "30 minutos"
+    ]
+  },
+  {
+    "q": "Durante la guardia, ¿qué está prohibido respecto al combo vehicular?",
+    "options": [
+      "Realizar rondines",
+      "Abandonarlo durante la guardia",
+      "Registrar las novedades",
+      "Tomar evidencia fotográfica"
+    ]
+  },
+  {
+    "q": "¿Qué debe hacerse al detectar una novedad durante el servicio?",
+    "options": [
+      "Esperar al cambio de turno",
+      "Informarla únicamente al compañero",
+      "Reportarla de inmediato a Seguridad Corporativa y guardias SAPI",
+      "Registrarla solamente al finalizar el turno"
+    ]
+  },
+  {
+    "q": "¿Qué está prohibido de manera absoluta dentro del corporativo?",
+    "options": [
+      "Tomar fotografías de los vehículos",
+      "Realizar rondines nocturnos",
+      "El ingreso de armas y sustancias",
+      "Registrar vehículos en bitácora"
+    ]
+  },
+  {
+    "q": "¿Qué evidencia fotográfica se solicita de cada unidad durante el resguardo vehicular?",
+    "options": [
+      "Una fotografía del frente",
+      "Una fotografía de la parte trasera",
+      "Fotografías de ambos costados",
+      "Una fotografía del interior"
+    ]
+  },
+  {
+    "q": "¿Cuál es la duración promedio de un rondín estratégico nocturno?",
+    "options": [
+      "20 minutos",
+      "30 minutos",
+      "40 minutos",
+      "50 minutos"
+    ]
+  },
+  {
+    "q": "¿Cuántos puntos deben verificarse durante cada rondín?",
+    "options": [
+      "5 puntos",
+      "8 puntos",
+      "10 puntos",
+      "15 puntos"
+    ]
+  },
+  {
+    "q": "¿Qué significa el Código Rojo?",
+    "options": [
+      "Emergencia médica",
+      "Incendio",
+      "Asalto o disparos",
+      "Menor extraviado"
+    ]
+  },
+  {
+    "q": "¿Qué acción corresponde al Código Gris/Café?",
+    "options": [
+      "Activar primeros auxilios",
+      "Contener un derrame químico",
+      "Alerta a Zona 1 Corporativa, resguardo y reporte cauto",
+      "Cerrar los accesos por menor extraviado"
+    ]
+  },
+  {
+    "q": "¿Qué debe realizarse al término del turno nocturno?",
+    "options": [
+      "Retirarse sin realizar entrega",
+      "Mostrar pertenencias ante el guardia SAPI y la cámara CCTV, y realizar la entrega formal de vehículos y novedades",
+      "Entregar únicamente las llaves",
+      "Esperar al siguiente turno para reportar novedades"
+    ]
+  }
+]
