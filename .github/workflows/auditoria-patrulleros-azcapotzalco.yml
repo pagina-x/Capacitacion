@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - auditoria-patrulleros-azcapotzalco
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
