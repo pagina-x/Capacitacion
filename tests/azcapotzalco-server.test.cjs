@@ -17,7 +17,7 @@ vm.runInContext(source.slice(source.indexOf('function normalizarModalidad('),sou
 vm.runInContext(source.slice(source.indexOf('function participantePuedeAccederCurso('),source.indexOf('function validarTexto(')),ctx);
 let handler;ctx.app={post:(url,...handlers)=>handler=handlers.at(-1)};ctx.requerirParticipante=()=>{};ctx.limiteResultados=()=>{};
 vm.runInContext(source.slice(source.indexOf('// Evaluación e-learning Félix Cuevas:'),source.indexOf('// Endpoint autenticado Walmart Diamante:')),ctx);
-const key=[2,1,2,2,2,3,2,1,2,1],person={id:1,numero_empleado:'TEST-AZCAPOTZALCO',nombre:'Participante de prueba',servicio:'WALMART AZCAPOTZALCO'};
+const key=[1,1,0,2,1,2,2,1,1,0],person={id:1,numero_empleado:'TEST-AZCAPOTZALCO',nombre:'Participante de prueba',servicio:'WALMART AZCAPOTZALCO'};
 const payload=()=>({envio_id:crypto.randomUUID(),respuestas:[...key],numero_empleado_sesion:person.numero_empleado,calificacion:0,modalidad:'PRESENCIAL'});
 async function call(body,participant=person){let code=200,output;await handler({body,participante:participant},{status(s){code=s;return this},json(d){output=d;return this}});return {code,output}}
 async function main(){
@@ -25,7 +25,7 @@ async function main(){
  for(const service of ['WALMART DIAMANTE','AZCAPOTZALCO NORTE','WALMART AZCAPOTZALCO OTRO',''])assert(!AZCAPOTZALCO.servicioPermitido(service));
  assert.equal(AZCAPOTZALCO.calificar(key).calificacion,100);
  assert.equal(AZCAPOTZALCO.calificar([0,0,...key.slice(2)]).calificacion,80);
- assert.equal(AZCAPOTZALCO.calificar([0,0,0,...key.slice(3)]).calificacion,70);
+ assert.equal(AZCAPOTZALCO.calificar([0,0,1,...key.slice(3)]).calificacion,70);
  assert.equal(AZCAPOTZALCO.calificar(Array(10).fill(null)).calificacion,0);
  for(const bad of [[],Array(10).fill('0'),Array(10).fill(4),Array(10).fill(false),null])assert.throws(()=>AZCAPOTZALCO.calificar(bad));
  assert.equal(ctx.participantePuedeAccederCurso(person,{slug:AZCAPOTZALCO.SLUG}),true);
