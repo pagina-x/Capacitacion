@@ -2,8 +2,8 @@
 const SLUG='consignas-walmart-azcapotzalco';
 const NOMBRE='Consignas específicas — Walmart Azcapotzalco';
 const PREGUNTAS=require('./walmart-azcapotzalco/preguntas.json');
-// Clave oficial proporcionada por el responsable: C, B, C, C, C, D, C, B, C, B.
-const CLAVE=[2,1,2,2,2,3,2,1,2,1];
+// Clave oficial proporcionada por el responsable: B, B, A, C, B, C, C, B, B, A.
+const CLAVE=[1,1,0,2,1,2,2,1,1,0];
 function normalizar(valor){return String(valor||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toUpperCase()}
 function servicioPermitido(servicio){return ['WALMART AZCAPOTZALCO','AZCAPOTZALCO'].includes(normalizar(servicio))}
 function calificar(respuestas){
