@@ -137,6 +137,22 @@
     "calificacion_maxima_origen": 100
   },
   {
+    "id": "consignas-walmart-azcapotzalco-patrulleros",
+    "curso": "Consignas específicas — Patrulleros Walmart Azcapotzalco",
+    "nombre": "Consignas específicas — Patrulleros Walmart Azcapotzalco",
+    "descripcion": "Curso y evaluación para patrulleros sobre disciplina de turno, control vehicular, rondines nocturnos, emergencias y entrega de servicio en Walmart Azcapotzalco.",
+    "ruta": "walmart-azcapotzalco-patrulleros/",
+    "archivo_html": "index.html",
+    "serviciosPermitidos": [
+      "WALMART AZCAPOTZALCO",
+      "AZCAPOTZALCO"
+    ],
+    "activo": false,
+    "orden": 110,
+    "calificacion_aprobatoria": 80,
+    "calificacion_maxima_origen": 100
+  },
+  {
     "id": "plantilla-nuevo-curso",
     "curso": "Nombre exacto que guardará la base de datos",
     "nombre": "Nombre visible del nuevo curso",
