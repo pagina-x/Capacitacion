@@ -2750,10 +2750,27 @@ app.get(
               )
             : null;
 
-        const historial =
+        let historial =
           porCurso.get(
             curso.nombre.toLowerCase()
           ) || [];
+
+        const esAzcapotzalco =
+          [
+            AZCAPOTZALCO.SLUG,
+            AZCAPOTZALCO_PATRULLEROS.SLUG
+          ].includes(curso.slug);
+
+        // Para Azcapotzalco el portal presenta un solo intento:
+        // el resultado más reciente, sin eliminar el historial de la base.
+        if (
+          esAzcapotzalco &&
+          historial.length > 1
+        ) {
+          historial = [
+            historial[historial.length - 1]
+          ];
+        }
 
         const ultimo =
           historial[
@@ -2809,9 +2826,12 @@ app.get(
           historial:
             historial.map(item => ({
               id: item.id,
-              intento: Number(
-                item.intento || 0
-              ),
+              intento:
+                esAzcapotzalco
+                  ? 1
+                  : Number(
+                      item.intento || 0
+                    ),
               calificacion: Number(
                 item.calificacion || 0
               ),
