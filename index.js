@@ -3168,7 +3168,7 @@ app.post('/api/portal/azcapotzalco/resultados', requerirParticipante, limiteResu
     const nota=AZCAPOTZALCO.calificar(req.body.respuestas);
     const huellaEnvio=crypto.createHash('sha256').update(JSON.stringify(req.body.respuestas)).digest('hex');
     const resultado=await guardarResultado({nombre:req.participante.nombre,numeroEmpleado:req.participante.numero_empleado,servicio:req.participante.servicio,curso:AZCAPOTZALCO.NOMBRE,calificacionRecibida:nota.calificacion,calificacionMaximaRecibida:100,totalPreguntasRecibido:10,erroresRecibidos:nota.errores,modalidadRecibida:'E-LEARNING',calificacionAprobatoria:80,envioId,huellaEnvio});
-    return res.status(201).json({mensaje:'Calificación guardada correctamente.',...resultado});
+    return res.status(201).json({mensaje:'Calificación guardada correctamente.',...resultado,intento:1});
   }catch(error){console.error('Error al guardar Walmart Azcapotzalco:',error);return res.status(error.codigo||500).json({mensaje:error.codigo?error.message:'No fue posible guardar. Conservamos tus respuestas para reintentar.'})}
 });
 
@@ -3182,7 +3182,7 @@ app.post('/api/portal/azcapotzalco-patrulleros/resultados', requerirParticipante
     const nota=AZCAPOTZALCO_PATRULLEROS.calificar(req.body.respuestas);
     const huellaEnvio=crypto.createHash('sha256').update(JSON.stringify(req.body.respuestas)).digest('hex');
     const resultado=await guardarResultado({nombre:req.participante.nombre,numeroEmpleado:req.participante.numero_empleado,servicio:req.participante.servicio,curso:AZCAPOTZALCO_PATRULLEROS.NOMBRE,calificacionRecibida:nota.calificacion,calificacionMaximaRecibida:100,totalPreguntasRecibido:10,erroresRecibidos:nota.errores,modalidadRecibida:'E-LEARNING',calificacionAprobatoria:80,envioId,huellaEnvio});
-    return res.status(201).json({mensaje:'Calificación guardada correctamente.',...resultado});
+    return res.status(201).json({mensaje:'Calificación guardada correctamente.',...resultado,intento:1});
   }catch(error){console.error('Error al guardar Patrulleros Walmart Azcapotzalco:',error);return res.status(error.codigo||500).json({mensaje:error.codigo?error.message:'No fue posible guardar. Conservamos tus respuestas para reintentar.'})}
 });
 
