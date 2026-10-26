@@ -1,4 +1,5 @@
 const crypto = require("crypto");
+const CONTROL_ACCESOS = require("./control-accesos-evaluation");
 const FELIX = require("./felix-evaluation");
 const AZCAPOTZALCO = require("./azcapotzalco-evaluation");
 const AZCAPOTZALCO_PATRULLEROS = require("./azcapotzalco-patrulleros-evaluation");
@@ -307,6 +308,7 @@ function participantePuedeAccederCurso(
     );
   }
 
+  if(curso?.slug==="control-accesos-walmart"||curso?.nombre==="Control de Accesos — Walmart")return CONTROL_ACCESOS.servicioPermitido(participante?.servicio);
   if(curso?.slug===NET_VET_SLUG||curso?.nombre===NET_VET_NOMBRE)return servicioNetVet(participante?.servicio);
   if(curso?.slug===FELIX.SLUG||curso?.nombre===FELIX.NOMBRE)return FELIX.servicioPermitido(participante?.servicio);
   if(curso?.slug===AZCAPOTZALCO.SLUG||curso?.nombre===AZCAPOTZALCO.NOMBRE)return AZCAPOTZALCO.servicioPermitido(participante?.servicio);
@@ -3144,6 +3146,21 @@ app.post(
   }
 );
 
+// Evaluación de Control de Accesos para todos los servicios Walmart.
+app.post('/api/portal/control-accesos/resultados',requerirParticipante,limiteResultados,async(req,res)=>{
+ try{
+  if(req.sesionEvaluacion)return res.status(403).json({mensaje:'Ingresa al portal para realizar este curso.'});
+  if(!CONTROL_ACCESOS.servicioPermitido(req.participante.servicio))return res.status(403).json({mensaje:'Curso disponible únicamente para servicios Walmart.'});
+  if(String(req.body.numero_empleado_sesion||'')!==String(req.participante.numero_empleado))return res.status(409).json({mensaje:'Cambió la sesión. Ingresa con la cuenta que inició el examen.'});
+  const envioId=String(req.body.envio_id||'');
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(envioId))return res.status(400).json({mensaje:'El identificador del intento no es válido.'});
+  const nota=CONTROL_ACCESOS.calificar(req.body.respuestas);
+  const huellaEnvio=crypto.createHash('sha256').update(JSON.stringify(req.body.respuestas)).digest('hex');
+  const resultado=await guardarResultado({nombre:req.participante.nombre,numeroEmpleado:req.participante.numero_empleado,servicio:req.participante.servicio,curso:CONTROL_ACCESOS.NOMBRE,calificacionRecibida:nota.calificacion,calificacionMaximaRecibida:100,totalPreguntasRecibido:10,erroresRecibidos:nota.errores,modalidadRecibida:'E-LEARNING',calificacionAprobatoria:80,envioId,huellaEnvio});
+  return res.status(201).json({mensaje:'Calificación guardada correctamente.',...resultado});
+ }catch(error){console.error('Error al guardar Control de Accesos:',error);return res.status(error.codigo||500).json({mensaje:error.codigo?error.message:'No fue posible guardar. Conservamos tus respuestas para reintentar.'})}
+});
+
 // Evaluación e-learning Félix Cuevas: misma sesión y origen que el portal.
 app.post('/api/portal/felix-cuevas/resultados', requerirParticipante, limiteResultados, async (req,res)=>{
   try {
@@ -3311,6 +3328,7 @@ app.post(
         150
       );
 
+      if(slug===CONTROL_ACCESOS.SLUG)return res.status(400).json({mensaje:"Usa el envío de respuestas de Control de Accesos."});
       if(slug===NET_VET_SLUG)return res.status(400).json({mensaje:"Usa el envío de respuestas de la evaluación NET y VET."});
       if(slug===FELIX.SLUG)return res.status(400).json({mensaje:'Usa el envío de respuestas de la evaluación Félix Cuevas.'});
       if(slug===DIAMANTE_SLUG)return res.status(400).json({mensaje:"Usa el envío de respuestas de la evaluación Walmart Diamante."});
@@ -3488,6 +3506,7 @@ app.post(
       );
 
       if(curso===FELIX.NOMBRE&&String(req.body.modalidad||'E-LEARNING').trim().toUpperCase()!=='PRESENCIAL')return res.status(401).json({mensaje:'El curso e-learning Félix Cuevas requiere una sesión y el envío de sus respuestas.'});
+      if(curso===CONTROL_ACCESOS.NOMBRE)return res.status(401).json({mensaje:"Control de Accesos requiere una sesión válida y el envío de respuestas."});
       if(curso===AZCAPOTZALCO.NOMBRE)return res.status(401).json({mensaje:'Walmart Azcapotzalco requiere una sesión válida y el envío de respuestas desde su evaluación.'});
       if(curso===NET_VET_NOMBRE)return res.status(401).json({mensaje:"NET y VET requiere una sesión y el envío de respuestas desde su evaluación."});
       if(curso===LA_NARANJA_NOMBRE)return res.status(401).json({mensaje:"Walmart La Naranja requiere una sesión válida y el envío de respuestas desde su evaluación."});
@@ -3725,3 +3744,4 @@ inicializarBase()
 
     process.exit(1);
   });
+

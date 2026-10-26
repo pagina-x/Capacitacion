@@ -1,0 +1,92 @@
+[
+  {
+    "q": "¿Cuál es el lema principal que resume las funciones del control de acceso?",
+    "options": [
+      "Verificar, registrar, autorizar",
+      "Abrir, saludar, dejar pasar",
+      "Controlar, mirar, firmar",
+      "Preguntar, dudar, negar"
+    ]
+  },
+  {
+    "q": "¿Qué acción debe realizar el guardia siempre antes de abrir el acceso a una persona?",
+    "options": [
+      "Saludar cordialmente",
+      "Verificar la identidad y autorización",
+      "Preguntar la hora",
+      "Registrar la salida"
+    ]
+  },
+  {
+    "q": "¿Cuál es la regla correspondiente para el ingreso de un visitante?",
+    "options": [
+      "Ingresar sin identificación si es conocido",
+      "Anunciados y autorizados por su anfitrión",
+      "Entrar directamente a la zona de oficinas",
+      "Esperar en la puerta principal sin registro"
+    ]
+  },
+  {
+    "q": "¿Qué se debe hacer en la bitácora ante cada ingreso?",
+    "options": [
+      "Anotar todo al final del turno",
+      "Dejar espacios en blanco para después",
+      "Anotar en el momento con letra legible",
+      "Usar corrector si hay un error"
+    ]
+  },
+  {
+    "q": "¿Cuál es una de las decisiones posibles cuando se presenta una persona que no aparece en la lista y cuyo anfitrión no responde?",
+    "options": [
+      "Permitir el ingreso por amabilidad",
+      "Hacer que espere en la zona de espera y consultar al supervisor",
+      "Dejar que busque al anfitrión por su cuenta",
+      "Darle una credencial temporal inmediata"
+    ]
+  },
+  {
+    "q": "¿Qué elemento se debe verificar en un documento de identidad para asegurar que es válido?",
+    "options": [
+      "Que sea una copia fotografiada en el celular",
+      "La foto del documento con el rostro de la persona y la fecha de vigencia",
+      "Únicamente el apellido del visitante",
+      "Que no tenga fotografía para agilizar el paso"
+    ]
+  },
+  {
+    "q": "¿Qué dato se debe registrar obligatoriamente al realizar el control vehicular en la entrada?",
+    "options": [
+      "Solo el color del automóvil",
+      "Placa, conductor, ocupantes, motivo y destino",
+      "Únicamente la licencia de conducir",
+      "Solo el nombre del acompañante"
+    ]
+  },
+  {
+    "q": "¿Cómo debe proceder el guardia al realizar la revisión de bolsos y objetos?",
+    "options": [
+      "Vaciar las pertenencias sin permiso del visitante",
+      "Pedir permiso con cortesía y hacer que la persona abra su propio bolso",
+      "Revisar de manera agresiva ante cualquier duda",
+      "Obligar al ingreso sin revisión"
+    ]
+  },
+  {
+    "q": "¿Cuál es una de las acciones correctas al momento de decir que no a un ingreso no autorizado?",
+    "options": [
+      "Discutir fuertemente con la persona",
+      "Explicar la norma y ofrecer una alternativa como esperar o llamar de nuevo",
+      "Amenazar con llamar a la policía de inmediato",
+      "Dar su opinión personal sobre el visitante"
+    ]
+  },
+  {
+    "q": "¿Cuál se considera un error frecuente en el puesto de control de acceso?",
+    "options": [
+      "Verificar a cada persona por separado",
+      "Registrar cada movimiento en la bitácora",
+      "Abrir por cortesía a quien viene detrás sin verificarlo",
+      "Pedir relevo antes de abandonar el puesto"
+    ]
+  }
+]

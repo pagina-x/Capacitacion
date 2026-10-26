@@ -1,0 +1,12 @@
+{
+  "id": "control-accesos-walmart",
+  "nombre": "Control de Accesos — Walmart",
+  "curso": "Control de Accesos — Walmart",
+  "descripcion": "Verificación de identidad, visitantes, vehículos, bitácora y actuación profesional en los accesos de todos los servicios Walmart.",
+  "ruta": "control-accesos-walmart/",
+  "archivo_html": "index.html",
+  "activo": true,
+  "orden": 55,
+  "calificacion_aprobatoria": 80,
+  "calificacion_maxima_origen": 100
+}

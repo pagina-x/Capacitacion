@@ -7,7 +7,8 @@
     "start": "node index.js",
     "generar-hash": "node generar-hash.js",
     "audit:la-naranja": "node tests/la-naranja-server.test.cjs",
-    "audit:azcapotzalco": "node tests/azcapotzalco-server.test.cjs"
+    "audit:azcapotzalco": "node tests/azcapotzalco-server.test.cjs",
+    "audit:control-accesos": "node tests/control-accesos-server.test.cjs"
   },
   "author": "",
   "license": "ISC",
