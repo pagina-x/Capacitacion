@@ -2224,6 +2224,14 @@
       }
     }
 
+    function leerRespuestasCompletas(detalle) {
+      const valor = detalle?.respuestas_completas;
+      if (Array.isArray(valor)) return valor;
+      if (!valor) return null;
+      try { const datos = JSON.parse(valor); return Array.isArray(datos) ? datos : null; }
+      catch { return null; }
+    }
+
     function renderizarDetalleErrores(resultado) {
       const detalle = detallesPorResultado.get(Number(resultado.id));
 
@@ -2236,6 +2244,19 @@
       }
 
       const errores = leerRespuestasIncorrectas(detalle);
+      const completas = leerRespuestasCompletas(detalle);
+      if (completas?.length) {
+        const aciertos = completas.filter(respuesta => respuesta.correcta === true).length;
+        const lista = completas.map(respuesta => `
+          <li>
+            <strong>Pregunta ${escaparHtml(respuesta.numero ?? "")} · ${respuesta.correcta === true ? "Correcta" : "Incorrecta"}</strong>
+            <span class="detalle-pregunta">${escaparHtml(respuesta.pregunta ?? "")}</span>
+            Respondió: <strong>${escaparHtml(respuesta.respuesta_usuario ?? "Sin respuesta")}</strong><br>
+            Correcta: <strong>${escaparHtml(respuesta.respuesta_correcta ?? "Sin dato")}</strong>
+          </li>
+        `).join("");
+        return `<details class="detalle-respuestas"><summary>${completas.length} respuestas · ${aciertos} correctas · ${completas.length - aciertos} incorrectas — ver detalle</summary><ol>${lista}</ol></details>`;
+      }
 
       if (errores === null) {
         return `<span class="sin-detalle">Sin detalle de respuestas para este intento.</span>`;
@@ -2794,3 +2815,4 @@
 
 </body>
 </html>
+

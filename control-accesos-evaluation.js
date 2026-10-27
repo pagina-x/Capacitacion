@@ -9,6 +9,7 @@ function calificar(respuestas){
  if(!Array.isArray(respuestas)||respuestas.length!==10||Array.from(respuestas).some(r=>r!==null&&(!Number.isInteger(r)||r<0||r>3))){const e=new Error('Envía diez respuestas con opciones de 0 a 3 o null.');e.codigo=400;throw e;}
  const errores=[];
  PREGUNTAS.forEach((p,i)=>{if(respuestas[i]!==CLAVE[i])errores.push({numero:i+1,pregunta:p.q,respuesta_usuario:respuestas[i]===null?'Sin respuesta':p.options[respuestas[i]],respuesta_correcta:p.options[CLAVE[i]]})});
- return {calificacion:100-errores.length*10,errores};
+ const detalleRespuestas=PREGUNTAS.map((p,i)=>({numero:i+1,pregunta:p.q,opciones:[...p.options],opcion_elegida:respuestas[i],respuesta_usuario:respuestas[i]===null?'Sin respuesta':p.options[respuestas[i]],opcion_correcta:CLAVE[i],respuesta_correcta:p.options[CLAVE[i]],correcta:respuestas[i]===CLAVE[i]}));
+ return {calificacion:100-errores.length*10,errores,respuestas:detalleRespuestas};
 }
 module.exports={SLUG,NOMBRE,servicioPermitido,calificar};

@@ -1273,6 +1273,7 @@ async function guardarResultado({
   calificacionMaximaRecibida,
   totalPreguntasRecibido,
   erroresRecibidos,
+  respuestasCompletasRecibidas = null,
   modalidadRecibida = "E-LEARNING",
   envioId = null,
   huellaEnvio = null,
@@ -1413,10 +1414,11 @@ async function guardarResultado({
             calificacion_maxima,
             total_preguntas,
             respuestas_incorrectas,
+            respuestas_completas,
             aprobado,
             intento
           )
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           nombre,
           numeroEmpleado,
@@ -1431,6 +1433,9 @@ async function guardarResultado({
             : JSON.stringify(
                 respuestasIncorrectas
               ),
+          respuestasCompletasRecibidas === null
+            ? null
+            : JSON.stringify(respuestasCompletasRecibidas),
           aprobado,
           intento
         ]
@@ -1609,6 +1614,12 @@ async function inicializarBase() {
       DEFAULT CHARSET=utf8mb4
       COLLATE=utf8mb4_unicode_ci
   `);
+
+  await agregarColumnaSiFalta(
+    "resultados_capacitacion",
+    "respuestas_completas",
+    "JSON NULL AFTER `respuestas_incorrectas`"
+  );
 
   await agregarColumnaSiFalta(
     "resultados_capacitacion",
@@ -3156,7 +3167,7 @@ app.post('/api/portal/control-accesos/resultados',requerirParticipante,limiteRes
   if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(envioId))return res.status(400).json({mensaje:'El identificador del intento no es válido.'});
   const nota=CONTROL_ACCESOS.calificar(req.body.respuestas);
   const huellaEnvio=crypto.createHash('sha256').update(JSON.stringify(req.body.respuestas)).digest('hex');
-  const resultado=await guardarResultado({nombre:req.participante.nombre,numeroEmpleado:req.participante.numero_empleado,servicio:req.participante.servicio,curso:CONTROL_ACCESOS.NOMBRE,calificacionRecibida:nota.calificacion,calificacionMaximaRecibida:100,totalPreguntasRecibido:10,erroresRecibidos:nota.errores,modalidadRecibida:'E-LEARNING',calificacionAprobatoria:80,envioId,huellaEnvio});
+  const resultado=await guardarResultado({nombre:req.participante.nombre,numeroEmpleado:req.participante.numero_empleado,servicio:req.participante.servicio,curso:CONTROL_ACCESOS.NOMBRE,calificacionRecibida:nota.calificacion,calificacionMaximaRecibida:100,totalPreguntasRecibido:10,erroresRecibidos:nota.errores,respuestasCompletasRecibidas:nota.respuestas,modalidadRecibida:'E-LEARNING',calificacionAprobatoria:80,envioId,huellaEnvio});
   return res.status(201).json({mensaje:'Calificación guardada correctamente.',...resultado});
  }catch(error){console.error('Error al guardar Control de Accesos:',error);return res.status(error.codigo||500).json({mensaje:error.codigo?error.message:'No fue posible guardar. Conservamos tus respuestas para reintentar.'})}
 });
@@ -3666,7 +3677,8 @@ app.get(
             id,
             intento,
             total_preguntas,
-            respuestas_incorrectas
+            respuestas_incorrectas,
+            respuestas_completas
            FROM resultados_capacitacion
            WHERE id = ?`,
           [id]
