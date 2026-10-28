@@ -490,6 +490,7 @@ async function obtenerAdministradorDesdeSesion(req) {
       usuario,
       nombre,
       rol,
+      alcance,
       activo
      FROM usuarios_admin
      WHERE id = ?
@@ -517,6 +518,10 @@ async function requerirAdministrador(req, res, next) {
 
     res.set("Cache-Control", "no-store");
     req.administrador = administrador;
+    if (administrador.alcance === "walmart" &&
+        (req.method !== "GET" || !/^\/api\/(?:resultados(?:\/\d+\/detalle)?|walmart\/(?:resultados(?:\/\d+\/detalle)?|participantes)|admin\/participantes)$/.test(req.path))) {
+      return res.status(403).json({mensaje:"Esta cuenta es de consulta exclusiva Walmart."});
+    }
     next();
   } catch (error) {
     next(error);
@@ -1615,6 +1620,8 @@ async function inicializarBase() {
       COLLATE=utf8mb4_unicode_ci
   `);
 
+  await agregarColumnaSiFalta("usuarios_admin", "alcance", "ENUM('todos','walmart') NOT NULL DEFAULT 'todos'");
+
   await agregarColumnaSiFalta(
     "resultados_capacitacion",
     "respuestas_completas",
@@ -1782,6 +1789,10 @@ app.get("/api/prueba", (req, res) => {
   });
 });
 
+app.get(["/admin-walmart", "/admin-walmart/"], (req,res) => {
+  enviarHtmlConNonce(res, path.join(__dirname,"admin-walmart.html"));
+});
+
 app.get("/admin", (req, res) => {
   enviarHtmlConNonce(
     res,
@@ -1834,6 +1845,7 @@ app.get(
         autenticado: true,
         usuario: administrador.usuario,
         nombre: administrador.nombre,
+        alcance: administrador.alcance,
         rol: administrador.rol
       });
     } catch (error) {
@@ -1870,6 +1882,7 @@ app.post(
             password_hash,
             nombre,
             rol,
+            alcance,
             activo
            FROM usuarios_admin
            WHERE usuario = ?
@@ -1934,6 +1947,7 @@ app.post(
         mensaje: "Acceso autorizado.",
         usuario: administrador.usuario,
         nombre: administrador.nombre,
+        alcance: administrador.alcance,
         rol: administrador.rol
       });
     } catch (error) {
@@ -2026,7 +2040,7 @@ app.post(
 
       const rol =
         req.body.rol ===
-        "administrador"
+        "administrador" && req.body.alcance !== "walmart"
           ? "administrador"
           : "consulta";
 
@@ -2043,6 +2057,8 @@ app.post(
           });
       }
 
+      const alcance = req.body.alcance === "walmart" ? "walmart" : "todos";
+
       const hash =
         await bcrypt.hash(
           clave,
@@ -2057,14 +2073,16 @@ app.post(
               password_hash,
               nombre,
               rol,
+              alcance,
               activo
             )
-           VALUES (?, ?, ?, ?, 1)`,
+           VALUES (?, ?, ?, ?, ?, 1)`,
           [
             usuario,
             hash,
             nombre,
-            rol
+            rol,
+            alcance
           ]
         );
 
@@ -2265,7 +2283,7 @@ app.patch(
 );
 
 app.get(
-  "/api/admin/participantes",
+  ["/api/admin/participantes", "/api/walmart/participantes"],
   requerirAdministrador,
   async (req, res) => {
     const [filas] =
@@ -2281,10 +2299,10 @@ app.get(
          FROM participantes
          ORDER BY activo DESC,
                   nombre ASC
-         LIMIT 2000`
+         `
       );
 
-    res.json(filas);
+    res.json((req.administrador.alcance === "walmart" || req.path.startsWith("/api/walmart/")) ? filas.filter(p => CONTROL_ACCESOS.servicioPermitido(p.servicio)) : filas);
   }
 );
 
@@ -3593,7 +3611,7 @@ app.post(
 );
 
 app.get(
-  "/api/resultados",
+  ["/api/resultados", "/api/walmart/resultados"],
   requerirAdministrador,
   async (req, res) => {
     try {
@@ -3635,7 +3653,8 @@ app.get(
           parametros
         );
 
-      res.json(resultados);
+      const soloWalmart = req.administrador.alcance === "walmart" || req.path.startsWith("/api/walmart/");
+      res.json(soloWalmart ? resultados.filter(r => CONTROL_ACCESOS.servicioPermitido(r.servicio)) : resultados);
     } catch (error) {
       console.error(
         "Error al consultar resultados:",
@@ -3651,7 +3670,7 @@ app.get(
 );
 
 app.get(
-  "/api/resultados/:id/detalle",
+  ["/api/resultados/:id/detalle", "/api/walmart/resultados/:id/detalle"],
   requerirAdministrador,
   async (req, res) => {
     try {
@@ -3678,13 +3697,14 @@ app.get(
             intento,
             total_preguntas,
             respuestas_incorrectas,
-            respuestas_completas
+            respuestas_completas,
+            servicio
            FROM resultados_capacitacion
            WHERE id = ?`,
           [id]
         );
 
-      if (!resultados.length) {
+      if (!resultados.length || ((req.administrador.alcance === "walmart" || req.path.startsWith("/api/walmart/")) && !CONTROL_ACCESOS.servicioPermitido(resultados[0].servicio))) {
         return res
           .status(404)
           .json({
@@ -3756,4 +3776,5 @@ inicializarBase()
 
     process.exit(1);
   });
+
 

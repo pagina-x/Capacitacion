@@ -1,0 +1,18 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const src=fs.readFileSync(require('node:path').join(__dirname,'../index.js'),'utf8');
+const allowed=s=>/^WALMART(?:$|[\s/-])/.test(s)||['DIAMANTE','NET','VET','LA NARANJA'].includes(s);
+function response(){return {code:200,data:null,set(){},status(c){this.code=c;return this},json(d){this.data=d;return this}}}
+function middleware(admin){const context={obtenerAdministradorDesdeSesion:async()=>admin,limpiarCookie(){},COOKIE_ADMIN:'admin'};vm.createContext(context);vm.runInContext(src.slice(src.indexOf('async function requerirAdministrador('),src.indexOf('function requerirRolAdministrador(')),context);return context.requerirAdministrador}
+for(const path of ['/api/admin/usuarios','/api/admin/cursos','/api/diagnostico-db'])test('Walmart deniega '+path,async()=>{const res=response();let next=false;await middleware({alcance:'walmart'})({method:'GET',path},res,()=>next=true);assert.equal(res.code,403);assert.equal(next,false)});
+test('Walmart no puede modificar participantes',async()=>{const res=response();await middleware({alcance:'walmart'})({method:'PATCH',path:'/api/admin/participantes/1/estado'},res,()=>assert.fail());assert.equal(res.code,403)});
+test('Sin sesión devuelve 401',async()=>{const res=response();await middleware(null)({method:'GET',path:'/api/resultados'},res,()=>assert.fail());assert.equal(res.code,401)});
+function handler(detail,rows){let fn;const start=src.indexOf(detail?'app.get(\n  ["/api/resultados/:id/detalle"':'app.get(\n  ["/api/resultados",');const end=src.indexOf(detail?'app.use(':'app.get(\n  ["/api/resultados/:id/detalle"',start+1);const context={app:{get:(...args)=>fn=args.at(-1)},requerirAdministrador(){},pool:{query:async()=>[rows]},CONTROL_ACCESOS:{servicioPermitido:allowed},console};vm.createContext(context);vm.runInContext(src.slice(start,end),context);return fn}
+for(const path of ['/api/resultados','/api/walmart/resultados'])test('No filtra datos ajenos por '+path,async()=>{const res=response();await handler(false,[{servicio:'WALMART NET'},{servicio:'OTRO CLIENTE'},{servicio:'DIAMANTE'}])({path,query:{},administrador:{alcance:'walmart'}},res);assert.equal(res.data.length,2);assert.ok(res.data.every(r=>allowed(r.servicio)))});
+test('Admin general conserva todos sus datos',async()=>{const res=response();await handler(false,[{servicio:'OTRO CLIENTE'}])({path:'/api/resultados',query:{},administrador:{alcance:'todos'}},res);assert.equal(res.data.length,1)});
+test('URL Walmart también filtra al administrador general',async()=>{const res=response();await handler(false,[{servicio:'OTRO CLIENTE'}])({path:'/api/walmart/resultados',query:{},administrador:{alcance:'todos'}},res);assert.equal(res.data.length,0)});
+for(const path of ['/api/resultados/123/detalle','/api/walmart/resultados/123/detalle'])test('ID de otro cliente no revela respuestas '+path,async()=>{const res=response();await handler(true,[{servicio:'OTRO CLIENTE',respuestas_completas:['privado']}])({path,params:{id:'123'},administrador:{alcance:'walmart'}},res);assert.equal(res.code,404);assert.equal(res.data.respuestas_completas,undefined)});
+test('Detalle Walmart disponible',async()=>{const res=response();await handler(true,[{servicio:'WALMART NET',id:1}])({path:'/api/walmart/resultados/1/detalle',params:{id:'1'},administrador:{alcance:'walmart'}},res);assert.equal(res.data.id,1)});
+for(const page of ['admin.html','admin-walmart.html'])test('JavaScript válido '+page,()=>{const html=fs.readFileSync(require('node:path').join(__dirname,'../'+page),'utf8');for(const script of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(script[1]);});
