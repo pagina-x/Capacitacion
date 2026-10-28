@@ -1789,6 +1789,10 @@ app.get("/api/prueba", (req, res) => {
   });
 });
 
+app.get("/media/walmart-login-loop.mp4", (req,res) => {
+  res.set("Cache-Control", "public, max-age=86400");
+  res.sendFile(path.join(__dirname,"media","walmart-login-loop.mp4"));
+});
 app.get(["/admin-walmart", "/admin-walmart/"], (req,res) => {
   enviarHtmlConNonce(res, path.join(__dirname,"admin-walmart.html"));
 });

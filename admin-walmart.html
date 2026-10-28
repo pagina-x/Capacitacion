@@ -1443,10 +1443,33 @@
       .nota-final { text-align: left; }
     }
 
+
+.login-video-fondo{display:none;position:fixed;inset:0;z-index:0;overflow:hidden;background:#111d26;pointer-events:none}
+body.login-vista .login-video-fondo{display:block}.login-video-fondo video{width:100%;height:100%;object-fit:cover}
+.login-video-fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(3,10,17,.3),rgba(3,10,17,.12))}
+body.login-vista{background:#111d26}body.login-vista .pantalla-login{position:relative;z-index:1}
+body.login-vista .login-tarjeta{background:rgba(22,34,44,.24);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.26);box-shadow:0 24px 90px rgba(0,0,0,.3)}
+body.login-vista .login-encabezado{background:rgba(10,23,34,.18);border-right:1px solid rgba(255,255,255,.14)}
+body.login-vista .login-formulario{background:transparent}
+body.login-vista .login-encabezado p{color:#d2dbe2}body.login-vista .login-formulario::before{color:#e1c88d}
+body.login-vista .login-grupo label{color:#f4f7f9}
+body.login-vista .login-campo{color:#111b24;background:rgba(255,255,255,.87);border-color:rgba(255,255,255,.45)}
+body.login-vista .login-campo:focus{background:rgba(255,255,255,.96);border-color:#d9c18a;box-shadow:0 0 0 3px rgba(217,193,138,.2)}
+body.login-vista .login-boton{background:rgba(9,22,34,.72);border-color:rgba(225,200,141,.5)}
+body.login-vista .login-boton:hover{background:rgba(31,51,68,.92)}
+body.login-vista .login-nota{color:#c6d1da;border-color:rgba(255,255,255,.15)}
+body.login-vista .login-mensaje{color:#ffc8cd}
+.video-control{position:fixed;z-index:2;right:24px;bottom:20px;padding:9px 14px;border:1px solid rgba(255,255,255,.3);border-radius:24px;background:rgba(12,24,34,.7);color:#e7edf2;font:inherit;font-size:12px;cursor:pointer}
+body:not(.login-vista) .video-control{display:none}
+@media(max-width:700px){body.login-vista .login-encabezado{border-right:0;border-bottom:1px solid rgba(255,255,255,.14)}.video-control{right:14px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){.login-video-fondo video{opacity:0}}
+
   </style>
 </head>
 
-<body>
+<body class="login-vista">
+<div class="login-video-fondo" aria-hidden="true"><video id="loginVideoFondo" autoplay muted loop playsinline preload="metadata" tabindex="-1"><source src="/media/walmart-login-loop.mp4" type="video/mp4"></video></div>
+<button id="controlVideoLogin" class="video-control" type="button" aria-pressed="false">Pausar animación</button>
 
 
   <section id="pantallaLogin" class="pantalla-login">
@@ -1767,6 +1790,8 @@
     let sesionAdminActual = null;
 
     function mostrarLogin(mensaje = "") {
+      document.body.classList.add("login-vista");
+      if (!movimientoReducido.matches && !videoPausadoUsuario) videoLogin.play().catch(() => {});
       panelPrincipal.classList.add("oculto");
       pantallaLogin.classList.remove("oculto");
       mensajeLogin.textContent = mensaje;
@@ -1775,6 +1800,8 @@
     }
 
     function mostrarPanel() {
+      document.body.classList.remove("login-vista");
+      videoLogin.pause();
       pantallaLogin.classList.add("oculto");
       panelPrincipal.classList.remove("oculto");
       mensajeLogin.textContent = "";
@@ -2839,6 +2866,19 @@
     filtroEstado.addEventListener("change", aplicarFiltros);
     formularioLogin.addEventListener("submit", iniciarSesion);
     botonCerrarSesion.addEventListener("click", cerrarSesion);
+
+
+const videoLogin = document.getElementById("loginVideoFondo");
+const controlVideoLogin = document.getElementById("controlVideoLogin");
+const movimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)");
+let videoPausadoUsuario = movimientoReducido.matches;
+if (movimientoReducido.matches) { videoLogin.pause(); controlVideoLogin.hidden = true; }
+controlVideoLogin.addEventListener("click", () => {
+videoPausadoUsuario = !videoPausadoUsuario;
+if (videoPausadoUsuario) videoLogin.pause(); else videoLogin.play().catch(() => {});
+controlVideoLogin.textContent = videoPausadoUsuario ? "Reanudar animación" : "Pausar animación";
+controlVideoLogin.setAttribute("aria-pressed", String(videoPausadoUsuario));
+});
 
     verificarSesion();
   </script>
