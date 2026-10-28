@@ -1665,7 +1665,7 @@ async function inicializarBase() {
       String(
         process.env.ADMIN_PASSWORD_HASH
       ).trim(),
-      "Administrador Galeam"
+      "Administrador"
     ]
   );
 
@@ -1774,7 +1774,7 @@ async function inicializarBase() {
 
 app.get("/", (req, res) => {
   res.send(
-    "API de Capacitación Galeam funcionando. Portal: /portal · Administración: /admin"
+    "API de Capacitación funcionando. Portal: /portal · Administración: /admin"
   );
 });
 
@@ -1783,7 +1783,7 @@ app.get("/api/prueba", (req, res) => {
     mensaje:
       "La API está funcionando.",
     sistema:
-      "Capacitación Galeam",
+      "Capacitación",
     portal: "/portal",
     administracion: "/admin"
   });
@@ -3780,5 +3780,6 @@ inicializarBase()
 
     process.exit(1);
   });
+
 
 
