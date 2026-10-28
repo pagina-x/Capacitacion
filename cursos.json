@@ -60,7 +60,7 @@
     "curso": "Consignas específicas — Walmart Diamante",
     "nombre": "Consignas específicas — Walmart Diamante",
     "descripcion": "Capacitación sobre responsabilidades, controles, emergencias y protocolos de actuación del servicio Walmart Diamante.",
-    "url": "https://galeam-create.github.io/portal-capacitacion-presencial/capacitacion-normal/walmart-diamante/#portada",
+    "url": "https://fer-cortes-malagon.github.io/portal-capacitacion-presencial/capacitacion-normal/walmart-diamante/#portada",
     "serviciosPermitidos": [
       "WALMART DIAMANTE",
       "DIAMANTE"
@@ -76,7 +76,7 @@
     "curso": "Consignas específicas — Walmart Central de Documentos",
     "nombre": "Consignas específicas — Walmart Central de Documentos",
     "descripcion": "Capacitación sobre responsabilidades, accesos, proveedores, emergencias y protocolos operativos del servicio Walmart Central de Documentos.",
-    "url": "https://galeam-create.github.io/portal-capacitacion-presencial/capacitacion-normal/walmart-central-documentos/#portada",
+    "url": "https://fer-cortes-malagon.github.io/portal-capacitacion-presencial/capacitacion-normal/walmart-central-documentos/#portada",
     "serviciosPermitidos": [
       "WALMART CENTRAL DOCS"
     ],
@@ -107,7 +107,7 @@
     "curso": "Consignas específicas — Walmart La Naranja",
     "nombre": "Consignas específicas — Walmart La Naranja",
     "descripcion": "Capacitación sobre responsabilidades, accesos, alarmas, control vehicular, salidas de mercancía, rondines y protocolos operativos del servicio Walmart La Naranja.",
-    "url": "https://galeam-create.github.io/portal-capacitacion-presencial/capacitacion-normal/walmart-la-naranja/#portada",
+    "url": "https://fer-cortes-malagon.github.io/portal-capacitacion-presencial/capacitacion-normal/walmart-la-naranja/#portada",
     "serviciosPermitidos": [
       "WALMART LA NARANJA",
       "LA NARANJA",
@@ -174,3 +174,4 @@
     "calificacion_maxima_origen": 100
   }
 ]
+
