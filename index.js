@@ -15,7 +15,7 @@ const mysql = require("mysql2/promise");
 
 const NET_VET_SLUG = "consignas-walmart-net-vet";
 const NET_VET_NOMBRE = "Consignas específicas — Walmart NET y VET";
-const NET_VET_URL = "https://fer-cortes-malagon.github.io/portal-capacitacion-presencial/capacitacion-normal/walmart-net-vet/#portada";
+const NET_VET_URL = "https://pagina-x.github.io/portal-capacitacion-presencial/capacitacion-normal/walmart-net-vet/#portada";
 const NET_VET_PREGUNTAS = [{"q": "¿En qué consiste un código rojo?", "options": ["Indica un asalto", "Indica que hay una emergencia por incendio en la unidad", "Indica que hay un asociado o cliente lesionado o existe una emergencia médica.", "Indica que un niño está perdido."], "answer": 1}, {"q": "¿Qué debe hacer el guardia al recibir el turno?", "options": ["Retirarse inmediatamente de su puesto", "Recibir las novedades y el equipo del turno, sin abandonar el puesto sin relevo", "Revisar únicamente el uniforme", "Esperar a que el supervisor le indique qué hacer"], "answer": 1}, {"q": "¿Qué está prohibido hacer con la información y datos personales de la compañía?", "options": ["Protegerlos", "Reportarlos a Seguridad Corporativa", "Tomar fotografías, grabar o difundir contenido en redes sociales sin autorización", "Mantenerlos confidenciales"], "answer": 2}, {"q": "Un asociado se presenta sin gafete. ¿Cuál es el procedimiento correcto?", "options": ["Permitirle el acceso sin identificación", "Prestarle el gafete de otro asociado", "Entregar un gafete provisional con chip contra INE o licencia vigente", "Solicitar únicamente su nombre"], "answer": 2}, {"q": "¿Qué documento NO se acepta para entregar un gafete provisional con chip?", "options": ["INE", "Licencia de conducir vigente", "Pasaporte", "Ninguno de los anteriores"], "answer": 2}, {"q": "¿Qué debe hacer el guardia si encuentra a un visitante sin acompañamiento?", "options": ["Permitirle continuar su recorrido", "Escoltarlo a recepción y notificar al asociado responsable", "Retirarlo inmediatamente del edificio", "Ignorarlo mientras no cometa una falta"], "answer": 1}, {"q": "¿Qué requisito debe cumplirse para el ingreso o salida de equipo o muestras de proveedor?", "options": ["Únicamente presentar identificación", "Contar con correo de autorización formal y orden de salida requisitada", "Tener autorización verbal del proveedor", "Registrar solamente el nombre del guardia"], "answer": 1}, {"q": "¿Cada cuánto tiempo debe realizarse el rondín completo en el interior de las oficinas Toreo?", "options": ["Cada 30 minutos", "Cada 45 minutos", "Cada 60 minutos", "Cada 2 horas"], "answer": 2}, {"q": "En caso de realizar trabajos de soldadura, ¿qué elementos son obligatorios?", "options": ["Casco azul y extintor de polvo químico", "Extintor CO₂ y vigía con casco rojo", "Únicamente guantes de seguridad", "Casco blanco y extintor de agua"], "answer": 1}, {"q": "Ante un siniestro como fuego, amenaza, sismo o intrusión, ¿qué debe hacer el guardia?", "options": ["Esperar a que llegue el supervisor", "Resolver la situación por cuenta propia", "Reportar inmediatamente al Centro de Monitoreo (Zona Cero) y al CAE Emergencias", "Informar únicamente a recepción"], "answer": 2}];
 function servicioNetVet(servicio) {
   const valor=String(servicio||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().replace(/\s+/g," ").toUpperCase();
@@ -33,7 +33,7 @@ function calificarNetVet(respuestas) {
 
 const DIAMANTE_SLUG = "consignas-walmart-diamante";
 const DIAMANTE_NOMBRE = "Consignas específicas — Walmart Diamante";
-const DIAMANTE_URL = "https://fer-cortes-malagon.github.io/portal-capacitacion-presencial/capacitacion-normal/walmart-diamante/#portada";
+const DIAMANTE_URL = "https://pagina-x.github.io/portal-capacitacion-presencial/capacitacion-normal/walmart-diamante/#portada";
 const DIAMANTE_PREGUNTAS = [
   {q:"¿En qué consiste un código blanco?",options:["Indica un asalto","Indica que hay un asociado o cliente lesionado o existe una emergencia médica.","Indica que hay una emergencia por incendio en la unidad","Indica que un niño está perdido."],answer:1},
   {q:"¿Qué debe hacer el guardia si detecta una anomalía o conducta irregular?",options:["Esperar a que termine el turno","Ignorarla si no representa un riesgo inmediato","Reportarla de inmediato a Seguridad Corporativa","Informarla únicamente a sus compañeros"],answer:2},
@@ -61,7 +61,7 @@ function calificarDiamante(respuestas) {
 
 const LA_NARANJA_SLUG = "consignas-walmart-la-naranja";
 const LA_NARANJA_NOMBRE = "Consignas específicas — Walmart La Naranja";
-const LA_NARANJA_URL = "https://fer-cortes-malagon.github.io/portal-capacitacion-presencial/capacitacion-normal/walmart-la-naranja/#portada";
+const LA_NARANJA_URL = "https://pagina-x.github.io/portal-capacitacion-presencial/capacitacion-normal/walmart-la-naranja/#portada";
 const LA_NARANJA_PREGUNTAS = [
   {q:"¿Con cuánto tiempo de anticipación debe presentarse el guardia antes de iniciar su turno?",options:["5 minutos","10 minutos","15 minutos","20 minutos"],answer:1},
   {q:"¿Qué debe realizarse durante la recepción y entrega del servicio?",options:["Únicamente revisar el uniforme","Chequear novedades, bitácoras y equipo","Revisar solamente las llaves","Esperar instrucciones del siguiente turno"],answer:1},
@@ -115,7 +115,7 @@ const CENTRAL_DOCS_NOMBRE =
 const CENTRAL_DOCS_SERVICIO =
   "WALMART CENTRAL DOCS";
 const CENTRAL_DOCS_URL =
-  "https://fer-cortes-malagon.github.io/portal-capacitacion-presencial/capacitacion-normal/walmart-central-documentos/#portada";
+  "https://pagina-x.github.io/portal-capacitacion-presencial/capacitacion-normal/walmart-central-documentos/#portada";
 
 const ARCHIVO_CATALOGO_CURSOS = path.join(
   __dirname,
@@ -196,8 +196,8 @@ const origenesPermitidos = new Set(
   String(process.env.ALLOWED_ORIGINS || "")
     .split(",")
     .map(origen => origen.trim().replace(
-      /^https:\/\/galeam-create\.github\.io$/i,
-      "https://fer-cortes-malagon.github.io"
+      /^https:\/\/(?:galeam-create|fer-cortes-malagon)\.github\.io$/i,
+      "https://pagina-x.github.io"
     ))
     .filter(Boolean)
 );
