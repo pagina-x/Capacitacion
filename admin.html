@@ -1442,6 +1442,8 @@
       .nota-final { text-align: left; }
     }
 
+    progress.avance-real{display:block;appearance:none;width:100%;height:6px;border:0;border-radius:8px;overflow:hidden;background:#e1e9ef}progress.avance-real::-webkit-progress-bar{background:#e1e9ef}progress.avance-real::-webkit-progress-value{background:#258476}progress.avance-real::-moz-progress-bar{background:#258476}
+    .nota-participacion{padding:14px 18px;border:1px solid #d8e3eb;border-radius:10px;background:#fff;color:#38576b;font-size:12px;margin-bottom:16px;line-height:1.5}
   </style>
 </head>
 
@@ -1526,6 +1528,8 @@
       </div>
     </header>
 
+    <p id="participacionRealWalmart" class="nota-participacion">Actualizando participación Walmart…</p>
+    <details id="detallePersonalWalmart" class="nota-participacion"><summary id="tituloPersonalWalmart">Ver personal según participación</summary><div id="listaPersonalWalmart"></div></details>
     <section class="seccion-ejecutiva">
 
       <article class="panel panel-servicios-banner">
@@ -1721,6 +1725,52 @@
   </main>
 
   <script nonce="__CSP_NONCE__">
+    let seguimientoWalmart = null;
+    async function cargarSeguimientoWalmart() {
+      const r=await fetch(location.pathname.startsWith('/admin-walmart')?'/api/walmart/seguimiento':'/api/admin/walmart/seguimiento',{credentials:'same-origin',cache:'no-store'});
+      if(!revisarAutenticacion(r)||!r.ok)throw Error('No fue posible actualizar la plantilla Walmart.');
+      seguimientoWalmart=await r.json();
+    }
+
+    function verPersonalWalmart(conEvaluacion) {
+      const wm=location.pathname.startsWith('/admin-walmart')||(seguimientoWalmart?.servicios||[]).some(s=>s.servicio===filtroServicio.value);
+      if(!wm){filtrarPorEstado(conEvaluacion?'aprobado':'no-aprobado');return;}
+      const datos=participacionWalmart(filtroServicio.value,filtroCurso.value,filtroModalidad.value);
+      const seleccion=new Map(datos.servicios.map(s=>[s.servicio,new Set(s.empleados)]));
+      const personas=(seguimientoWalmart?.plantilla||[]).filter(p=>seleccion.has(p.servicio)&&seleccion.get(p.servicio).has(String(p.numero_empleado))===conEvaluacion);
+      const detalle=document.getElementById('detallePersonalWalmart');detalle.open=true;
+      document.getElementById('tituloPersonalWalmart').textContent=`${personas.length} personas ${conEvaluacion?'con':'sin'} evaluación según el servicio, curso y modalidad seleccionados`;
+      document.getElementById('listaPersonalWalmart').innerHTML=personas.map(p=>`<p>${escaparHtml(p.nombre)} · ${escaparHtml(p.numero_empleado)} · ${escaparHtml(p.servicio)}</p>`).join('')||'<p>No hay personas en esta selección.</p>';
+      detalle.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+
+    function participacionWalmart(servicio='',curso='',modalidad='') {
+      const lista=(seguimientoWalmart?.servicios||[]).filter(s=>!servicio||s.servicio===servicio).map(s=>{
+        const cursos=s.cursos.filter(c=>!curso||c.nombre===curso);
+        if(!cursos.length)return null;
+        const empleados=new Set(cursos.flatMap(c=>modalidad?(c.por_modalidad[modalidad]||[]):c.empleados));
+        return {servicio:s.servicio,total:s.total,realizados:empleados.size,porcentaje:obtenerPorcentaje(empleados.size,s.total),empleados:[...empleados],cursos};
+      }).filter(Boolean);
+      return {servicios:lista,total:lista.reduce((a,s)=>a+s.total,0),realizados:lista.reduce((a,s)=>a+s.realizados,0)};
+    }
+    function pintarServiciosWalmart(lista,contenedor) {
+      contenedor.innerHTML=lista.map(s=>`<button type="button" class="servicio-item" data-servicio="${escaparHtml(s.servicio)}"><div class="servicio-info"><strong>${escaparHtml(s.servicio)}</strong><span class="servicio-porcentaje">${s.porcentaje}%</span></div><span class="servicio-detalle">${s.realizados}/${s.total} personas con evaluación</span><progress class="avance-real" max="100" value="${s.porcentaje}" aria-label="${s.porcentaje}% del personal con evaluación"></progress></button>`).join('')||'<p class="sin-datos">No hay personal activo asignado a este curso.</p>';
+      contenedor.querySelectorAll('[data-servicio]').forEach(b=>b.addEventListener('click',()=>{filtroServicio.value=b.dataset.servicio;aplicarFiltros();}));
+    }
+    function actualizarParticipacionGlobalWalmart() {
+      const datos=participacionWalmart(filtroServicio.value,filtroCurso.value,filtroModalidad.value);
+      const wmSeleccionado=(seguimientoWalmart?.servicios||[]).some(s=>s.servicio===filtroServicio.value);
+      const bloque=document.getElementById('participacionRealWalmart');
+      if(bloque)bloque.textContent=`Walmart: ${datos.realizados} de ${datos.total} personas activas con evaluación (${obtenerPorcentaje(datos.realizados,datos.total)}%). Se cuenta cada persona una vez; no exige aprobación.`;
+      if(location.pathname.startsWith('/admin-walmart')||wmSeleccionado){
+        actualizarGrafica(datos.realizados,Math.max(0,datos.total-datos.realizados),obtenerPorcentaje(datos.realizados,datos.total));
+        document.querySelector('.grafica-centro span').textContent='Participación';
+        document.getElementById('leyendaAprobadosTexto').textContent=`${datos.realizados} con evaluación`;
+        document.getElementById('leyendaReprobadosTexto').textContent=`${Math.max(0,datos.total-datos.realizados)} sin evaluación`;
+      }
+      return datos;
+    }
+
     const URL_RESULTADOS = "/api/resultados";
 
     let resultadosOriginales = [];
@@ -2029,17 +2079,13 @@
 
       const servicios = [
         ...new Set(
-          gruposOriginales
-            .map(grupo => grupo.servicio)
-            .filter(Boolean)
+          [...gruposOriginales.map(grupo => grupo.servicio), ...(seguimientoWalmart?.servicios||[]).map(s=>s.servicio)].filter(Boolean)
         )
       ].sort();
 
       const cursos = [
         ...new Set(
-          gruposOriginales
-            .map(grupo => grupo.curso)
-            .filter(Boolean)
+          [...gruposOriginales.map(grupo => grupo.curso), ...(seguimientoWalmart?.servicios||[]).flatMap(s=>s.cursos.map(c=>c.nombre))].filter(Boolean)
         )
       ].sort();
 
@@ -2075,8 +2121,10 @@
       const noAprobados = total - aprobados;
       const cumplimiento = obtenerPorcentaje(aprobados, total);
 
+      document.querySelector(".grafica-centro span").textContent="Aprobación general";
       actualizarGrafica(aprobados, noAprobados, cumplimiento);
       actualizarResumenServicios(grupos);
+      actualizarParticipacionGlobalWalmart();
     }
 
     function actualizarGrafica(aprobados, noAprobados, cumplimiento) {
@@ -2092,7 +2140,7 @@
     function actualizarResumenServicios(grupos = gruposOriginales) {
       const contenedor = document.getElementById("resumenServicios");
 
-      if (!grupos.length) {
+      if (!grupos.length && !seguimientoWalmart) {
         contenedor.innerHTML = `
           <p class="sin-datos">Aún no existen resultados para analizar.</p>
         `;
@@ -2118,38 +2166,13 @@
         }
       });
 
-      const listaServicios = Object.entries(servicios)
-        .sort((a, b) => b[1].total - a[1].total);
+      const datosWalmart=participacionWalmart(filtroServicio.value,filtroCurso.value,filtroModalidad.value).servicios;
+      const esWalmart=n=>(seguimientoWalmart?.servicios||[]).some(s=>s.servicio===n)||/^WALMART(?:$|[ /-])/.test(n);
+      const otros=Object.entries(servicios).filter(([n])=>!esWalmart(n));
+      pintarServiciosWalmart(datosWalmart,contenedor);
+      contenedor.innerHTML += otros.map(([nombre,d])=>`<div class="servicio-item"><div class="servicio-info"><strong>${escaparHtml(nombre)}</strong><span>${obtenerPorcentaje(d.aprobados,d.total)}%</span></div><span class="servicio-detalle">${d.aprobados}/${d.total} resultados aprobados · Otros servicios</span></div>`).join('');
+      contenedor.querySelectorAll('[data-servicio]').forEach(b=>b.addEventListener('click',()=>{filtroServicio.value=b.dataset.servicio;aplicarFiltros();}));
 
-      contenedor.innerHTML = listaServicios.map(([nombre, datos]) => {
-        const porcentaje = obtenerPorcentaje(datos.aprobados, datos.total);
-
-        return `
-          <div class="servicio-item" data-servicio="${escaparHtml(nombre)}" title="Filtrar este servicio">
-            <div class="servicio-info">
-              <strong>${escaparHtml(nombre)}</strong>
-              <span class="servicio-porcentaje">${porcentaje}%</span>
-            </div>
-
-            <span class="servicio-detalle">${datos.aprobados}/${datos.total} aprobados</span>
-
-            <div class="barra-progreso">
-              <div
-                class="barra-progreso-interna"
-                style="width: ${porcentaje}%"
-              ></div>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      contenedor.querySelectorAll("[data-servicio]").forEach(elemento => {
-        elemento.addEventListener("click", () => {
-          filtroServicio.value = elemento.dataset.servicio;
-          aplicarFiltros();
-          document.querySelector(".panel-tabla").scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-      });
     }
 
     function aplicarFiltros() {
@@ -2578,6 +2601,7 @@
         }
 
         const resultados = await respuesta.json();
+        await cargarSeguimientoWalmart();
 
         resultadosOriginales = Array.isArray(resultados)
           ? resultados.sort((a, b) => Number(b.id) - Number(a.id))
@@ -2799,9 +2823,9 @@
       document.querySelector(".panel-tabla").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    document.getElementById("graficaPastel").addEventListener("click", () => filtrarPorEstado("no-aprobado"));
-    document.getElementById("leyendaAprobados").addEventListener("click", () => filtrarPorEstado("aprobado"));
-    document.getElementById("leyendaReprobados").addEventListener("click", () => filtrarPorEstado("no-aprobado"));
+    document.getElementById("graficaPastel").addEventListener("click", () => verPersonalWalmart(false));
+    document.getElementById("leyendaAprobados").addEventListener("click", () => verPersonalWalmart(true));
+    document.getElementById("leyendaReprobados").addEventListener("click", () => verPersonalWalmart(false));
 
     buscador.addEventListener("input", aplicarFiltros);
     filtroServicio.addEventListener("change", aplicarFiltros);
@@ -2816,6 +2840,7 @@
 
 </body>
 </html>
+
 
 
 

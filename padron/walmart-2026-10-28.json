@@ -1,0 +1,427 @@
+{
+  "version": "walmart-2026-10-28-35c7a6ffe871",
+  "fuente": "Empleados.xlsx",
+  "ambito": "WALMART",
+  "participantes": [
+    {
+      "numero_empleado": "3733",
+      "nombre": "RICARDO GONZALEZ HERNANDEZ",
+      "servicio": "WALMART NET",
+      "nombre_origen": "GONZALEZ HERNANDEZ RICARDO"
+    },
+    {
+      "numero_empleado": "3851",
+      "nombre": "ISMAEL VAZQUEZ RODRIGUEZ",
+      "servicio": "WALMART CENTRAL DOCS",
+      "nombre_origen": "VAZQUEZ RODRIGUEZ ISMAEL"
+    },
+    {
+      "numero_empleado": "3879",
+      "nombre": "ALVARO TORAL MONTES",
+      "servicio": "WALMART AZCAPOTZALCO",
+      "nombre_origen": "TORAL MONTES ALVARO"
+    },
+    {
+      "numero_empleado": "4758",
+      "nombre": "BERNARDINO NOLASCO ARAGON",
+      "servicio": "WALMART FELIX CUEVAS",
+      "nombre_origen": "NOLASCO ARAGON BERNARDINO"
+    },
+    {
+      "numero_empleado": "5354",
+      "nombre": "FATIMA AMERICA VALENCIA GARCIA",
+      "servicio": "WALMART VET",
+      "nombre_origen": "VALENCIA GARCIA FATIMA AMERICA"
+    },
+    {
+      "numero_empleado": "5356",
+      "nombre": "KARLA MONSERRAT VALENCIA GARCIA",
+      "servicio": "WALMART NET",
+      "nombre_origen": "VALENCIA GARCIA KARLA MONSERRAT"
+    },
+    {
+      "numero_empleado": "5365",
+      "nombre": "MOISES QUIÑONES CARRERA",
+      "servicio": "WALMART DIAMANTE",
+      "nombre_origen": "QUIÑONES CARRERA MOISES"
+    },
+    {
+      "numero_empleado": "5367",
+      "nombre": "RAFAEL TEPETLA APOLINAR",
+      "servicio": "WALMART AZCAPOTZALCO",
+      "nombre_origen": "TEPETLA APOLINAR RAFAEL"
+    },
+    {
+      "numero_empleado": "5373",
+      "nombre": "CRISTIAN CRUZ SANCHEZ",
+      "servicio": "WALMART NET",
+      "nombre_origen": "CRUZ SANCHEZ CRISTIAN"
+    },
+    {
+      "numero_empleado": "5375",
+      "nombre": "UBALDO DURAN JIMENEZ",
+      "servicio": "WALMART NET",
+      "nombre_origen": "DURAN JIMENEZ UBALDO"
+    },
+    {
+      "numero_empleado": "5387",
+      "nombre": "RACHEL VAZQUEZ PINEDA",
+      "servicio": "WALMART DIAMANTE",
+      "nombre_origen": "VAZQUEZ PINEDA RACHEL"
+    },
+    {
+      "numero_empleado": "5388",
+      "nombre": "ENRIQUE OCHOA GONZALEZ",
+      "servicio": "WALMART NET",
+      "nombre_origen": "OCHOA GONZALEZ ENRIQUE"
+    },
+    {
+      "numero_empleado": "5391",
+      "nombre": "LUIS ENRIQUE GALVAN HERNANDEZ",
+      "servicio": "WALMART DIAMANTE",
+      "nombre_origen": "GALVAN HERNANDEZ LUIS ENRIQUE"
+    },
+    {
+      "numero_empleado": "5411",
+      "nombre": "HECTOR ALVARADO CABELLO",
+      "servicio": "WALMART PERICENTRO",
+      "nombre_origen": "ALVARADO CABELLO HECTOR"
+    },
+    {
+      "numero_empleado": "5415",
+      "nombre": "CARLOS ALBERTO AVILA SANDOVAL",
+      "servicio": "WALMART AZCAPOTZALCO",
+      "nombre_origen": "AVILA SANDOVAL CARLOS ALBERTO"
+    },
+    {
+      "numero_empleado": "5416",
+      "nombre": "JESUS ULISES LOPEZ SANCHEZ",
+      "servicio": "WALMART LA NARANJA",
+      "nombre_origen": "LOPEZ SANCHEZ JESUS ULISES"
+    },
+    {
+      "numero_empleado": "5417",
+      "nombre": "OMAR RICARDO BAUTISTA CRUZ",
+      "servicio": "WALMART NET",
+      "nombre_origen": "BAUTISTA CRUZ OMAR RICARDO"
+    },
+    {
+      "numero_empleado": "5418",
+      "nombre": "ARTURO ALONSO PEREZ",
+      "servicio": "WALMART VET",
+      "nombre_origen": "ALONSO PEREZ ARTURO"
+    },
+    {
+      "numero_empleado": "5420",
+      "nombre": "MAGDALENO HERNANDEZ HERNANDEZ",
+      "servicio": "WALMART PERICENTRO",
+      "nombre_origen": "HERNANDEZ HERNANDEZ MAGDALENO"
+    },
+    {
+      "numero_empleado": "5421",
+      "nombre": "RIGOBERTO ALVARADO CABELLO",
+      "servicio": "WALMART DIAMANTE",
+      "nombre_origen": "ALVARADO CABELLO RIGOBERTO"
+    },
+    {
+      "numero_empleado": "5424",
+      "nombre": "ELENA ESCOBAR VARGAS",
+      "servicio": "WALMART NET",
+      "nombre_origen": "ESCOBAR VARGAS ELENA"
+    },
+    {
+      "numero_empleado": "5426",
+      "nombre": "OSCAR NERI ALVAREZ",
+      "servicio": "WALMART NET",
+      "nombre_origen": "NERI ALVAREZ OSCAR"
+    },
+    {
+      "numero_empleado": "5427",
+      "nombre": "ANGEL MARTINEZ VASQUEZ",
+      "servicio": "WALMART PERICENTRO",
+      "nombre_origen": "MARTINEZ VASQUEZ ANGEL"
+    },
+    {
+      "numero_empleado": "5430",
+      "nombre": "JANETH IVONNE SOSA HERNANDEZ",
+      "servicio": "WALMART NET",
+      "nombre_origen": "SOSA HERNANDEZ JANETH IVONNE"
+    },
+    {
+      "numero_empleado": "5431",
+      "nombre": "GABRIEL MIGUEL GARCIA",
+      "servicio": "WALMART PERICENTRO",
+      "nombre_origen": "MIGUEL GARCIA GABRIEL"
+    },
+    {
+      "numero_empleado": "5433",
+      "nombre": "DIANA MAXIMINA BAUTISTA HERNANDEZ",
+      "servicio": "WALMART NET",
+      "nombre_origen": "BAUTISTA HERNANDEZ DIANA MAXIMINA"
+    },
+    {
+      "numero_empleado": "5434",
+      "nombre": "OSCAR IVAN VARGAS MALVAEZ",
+      "servicio": "WALMART PERICENTRO",
+      "nombre_origen": "VARGAS MALVAEZ OSCAR IVAN"
+    },
+    {
+      "numero_empleado": "5438",
+      "nombre": "JOSE GABRIEL CRUZ CORDERO",
+      "servicio": "WALMART LA NARANJA",
+      "nombre_origen": "CRUZ CORDERO JOSE GABRIEL"
+    },
+    {
+      "numero_empleado": "5443",
+      "nombre": "JESUS ALBERTO GONZAGA FLORES",
+      "servicio": "WALMART LA NARANJA",
+      "nombre_origen": "GONZAGA FLORES JESUS ALBERTO"
+    },
+    {
+      "numero_empleado": "5444",
+      "nombre": "EMMANUEL VERTIZ VALENCIANO",
+      "servicio": "WALMART LA NARANJA",
+      "nombre_origen": "VERTIZ VALENCIANO EMMANUEL"
+    },
+    {
+      "numero_empleado": "5446",
+      "nombre": "MARIA GUADALUPE DE LA PEÑA GERALDO",
+      "servicio": "WALMART NET",
+      "nombre_origen": "DE LA PEÑA GERALDO MARIA GUADALUPE"
+    },
+    {
+      "numero_empleado": "5447",
+      "nombre": "ELIZABETH RESENDIZ AVILA",
+      "servicio": "WALMART CENTRAL DOCS",
+      "nombre_origen": "RESENDIZ AVILA ELIZABETH"
+    },
+    {
+      "numero_empleado": "5449",
+      "nombre": "KAREEM IVAN NAVARRO JUAREZ",
+      "servicio": "WALMART PERICENTRO",
+      "nombre_origen": "NAVARRO JUAREZ KAREEM IVAN"
+    },
+    {
+      "numero_empleado": "5450",
+      "nombre": "ROSENDA TOLENTINO DE LA CRUZ",
+      "servicio": "WALMART DIAMANTE",
+      "nombre_origen": "TOLENTINO DE LA CRUZ ROSENDA"
+    },
+    {
+      "numero_empleado": "5458",
+      "nombre": "DALIA ROMERO ESPINOZA",
+      "servicio": "WALMART NET",
+      "nombre_origen": "ROMERO ESPINOZA DALIA"
+    },
+    {
+      "numero_empleado": "5581",
+      "nombre": "ABRAHAM LOPEZ RINCON",
+      "servicio": "WALMART LA NARANJA",
+      "nombre_origen": "LOPEZ RINCON ABRAHAM"
+    },
+    {
+      "numero_empleado": "5606",
+      "nombre": "FRANCISCO GABRIEL FELIX FLORES",
+      "servicio": "WALMART PERICENTRO",
+      "nombre_origen": "FELIX FLORES FRANCISCO GABRIEL"
+    },
+    {
+      "numero_empleado": "5612",
+      "nombre": "MARGARITA CRUZ GASPAR",
+      "servicio": "WALMART CENTRAL DOCS",
+      "nombre_origen": "CRUZ GASPAR MARGARITA"
+    },
+    {
+      "numero_empleado": "5626",
+      "nombre": "MILEYDI SARAI JACINTO DE LA PEÑA",
+      "servicio": "WALMART DIAMANTE",
+      "nombre_origen": "JACINTO DE LA PEÑA MILEYDI SARAI"
+    },
+    {
+      "numero_empleado": "5632",
+      "nombre": "JOSE LUIS DE LA CRUZ SANCHEZ",
+      "servicio": "WALMART PERICENTRO",
+      "nombre_origen": "DE LA CRUZ SANCHEZ JOSE LUIS"
+    },
+    {
+      "numero_empleado": "5644",
+      "nombre": "CARINA DEL CARMEN LUNA",
+      "servicio": "WALMART NET",
+      "nombre_origen": "LUNA . CARINA DEL CARMEN"
+    },
+    {
+      "numero_empleado": "6100",
+      "nombre": "ARMANDO DE LA CRUZ HERNANDEZ",
+      "servicio": "WALMART DIAMANTE",
+      "nombre_origen": "DE LA CRUZ HERNANDEZ ARMANDO"
+    },
+    {
+      "numero_empleado": "6116",
+      "nombre": "JOSE EDUARDO NAVA CUADROS",
+      "servicio": "WALMART AZCAPOTZALCO",
+      "nombre_origen": "NAVA CUADROS JOSE EDUARDO"
+    },
+    {
+      "numero_empleado": "6155",
+      "nombre": "LAURA ESPINOSA SANCHEZ",
+      "servicio": "WALMART DIAMANTE",
+      "nombre_origen": "ESPINOSA SANCHEZ LAURA"
+    },
+    {
+      "numero_empleado": "6198",
+      "nombre": "EVELIN ALEJANDRA HERNANDEZ ARIAS",
+      "servicio": "WALMART NET",
+      "nombre_origen": "HERNANDEZ ARIAS EVELIN ALEJANDRA"
+    },
+    {
+      "numero_empleado": "6200",
+      "nombre": "MARIA LUISA CORTES NAVARRO",
+      "servicio": "WALMART VET",
+      "nombre_origen": "CORTES NAVARRO MARIA LUISA"
+    },
+    {
+      "numero_empleado": "6202",
+      "nombre": "JOSUE HERNANDEZ RAMOS",
+      "servicio": "WALMART PERICENTRO",
+      "nombre_origen": "HERNANDEZ RAMOS JOSUE"
+    },
+    {
+      "numero_empleado": "6204",
+      "nombre": "JENNIFER AZUL RODRIGUEZ GRANADOS",
+      "servicio": "WALMART AZCAPOTZALCO",
+      "nombre_origen": "RODRIGUEZ GRANADOS JENNIFER AZUL"
+    },
+    {
+      "numero_empleado": "6206",
+      "nombre": "CARLOS IVAN CAMACHO NOLASCO",
+      "servicio": "WALMART NET",
+      "nombre_origen": "CAMACHO NOLASCO CARLOS IVAN"
+    },
+    {
+      "numero_empleado": "6251",
+      "nombre": "GUSTAVO ANTONIO GONZALEZ ROSALES",
+      "servicio": "WALMART VET",
+      "nombre_origen": "GONZALEZ ROSALES GUSTAVO ANTONIO"
+    },
+    {
+      "numero_empleado": "6256",
+      "nombre": "VICENTE ALAN ROSAS ESTRADA",
+      "servicio": "WALMART AZCAPOTZALCO",
+      "nombre_origen": "ROSAS ESTRADA VICENTE ALAN"
+    },
+    {
+      "numero_empleado": "6259",
+      "nombre": "ROBERTO RUIZ CARDENAS",
+      "servicio": "WALMART PERICENTRO",
+      "nombre_origen": "RUIZ CARDENAS ROBERTO"
+    },
+    {
+      "numero_empleado": "6264",
+      "nombre": "GABRIEL MARTINEZ YAÑEZ",
+      "servicio": "WALMART PERICENTRO",
+      "nombre_origen": "MARTINEZ YAÑEZ GABRIEL"
+    },
+    {
+      "numero_empleado": "6277",
+      "nombre": "ANGELES AISLIN BERENICE CRUZ GARCIA",
+      "servicio": "WALMART VET",
+      "nombre_origen": "CRUZ GARCIA ANGELES AISLIN BERENICE"
+    },
+    {
+      "numero_empleado": "6278",
+      "nombre": "INES SANTIAGO VAZQUEZ",
+      "servicio": "WALMART DIAMANTE",
+      "nombre_origen": "SANTIAGO VAZQUEZ INES"
+    },
+    {
+      "numero_empleado": "6284",
+      "nombre": "ANA FLOR ANAYA PRIETO",
+      "servicio": "WALMART DIAMANTE",
+      "nombre_origen": "ANAYA PRIETO ANA FLOR"
+    },
+    {
+      "numero_empleado": "6287",
+      "nombre": "LUIS FABIAN URBINA ESPINOZA",
+      "servicio": "WALMART PERICENTRO",
+      "nombre_origen": "URBINA ESPINOZA LUIS FABIAN"
+    },
+    {
+      "numero_empleado": "6290",
+      "nombre": "VICTOR MANUEL RABANALES LOPEZ",
+      "servicio": "WALMART DIAMANTE",
+      "nombre_origen": "RABANALES LOPEZ VICTOR MANUEL"
+    },
+    {
+      "numero_empleado": "6305",
+      "nombre": "YOMAR MIRANDA CARRILLO",
+      "servicio": "WALMART CENTRAL DOCS",
+      "nombre_origen": "MIRANDA CARRILLO YOMAR"
+    },
+    {
+      "numero_empleado": "6321",
+      "nombre": "ANTONIO ACEVEDO TELLEZ",
+      "servicio": "WALMART DIAMANTE",
+      "nombre_origen": "ACEVEDO TELLEZ ANTONIO"
+    },
+    {
+      "numero_empleado": "6322",
+      "nombre": "JORGE LUIS MEDINA MUÑOZ",
+      "servicio": "WALMART PERICENTRO",
+      "nombre_origen": "MEDINA MUÑOZ JORGE LUIS"
+    },
+    {
+      "numero_empleado": "6324",
+      "nombre": "JOSELIM BOLAÑOS HERNANDEZ",
+      "servicio": "WALMART FELIX CUEVAS",
+      "nombre_origen": "BOLAÑOS HERNANDEZ JOSELIM"
+    },
+    {
+      "numero_empleado": "6328",
+      "nombre": "JHONATAN GOMEZ LOPEZ",
+      "servicio": "WALMART NET",
+      "nombre_origen": "GOMEZ LOPEZ JHONATAN"
+    },
+    {
+      "numero_empleado": "6330",
+      "nombre": "FRANCISCO JAVIER BERNAL MONTES",
+      "servicio": "WALMART AZCAPOTZALCO",
+      "nombre_origen": "BERNAL MONTES FRANCISCO JAVIER"
+    },
+    {
+      "numero_empleado": "6338",
+      "nombre": "CESAREO IBARRA YERBES",
+      "servicio": "WALMART PERICENTRO",
+      "nombre_origen": "IBARRA YERBES CESAREO"
+    },
+    {
+      "numero_empleado": "6340",
+      "nombre": "URIEL MARTINEZ CRUZ",
+      "servicio": "WALMART AZCAPOTZALCO",
+      "nombre_origen": "MARTINEZ CRUZ URIEL"
+    },
+    {
+      "numero_empleado": "6342",
+      "nombre": "ROBERTO AUGUSTO RIOS FERNANDEZ",
+      "servicio": "WALMART FELIX CUEVAS",
+      "nombre_origen": "RIOS FERNANDEZ ROBERTO AUGUSTO"
+    },
+    {
+      "numero_empleado": "6344",
+      "nombre": "ALEXANDER CONTRERAS GARCIA",
+      "servicio": "WALMART CENTRAL DOCS",
+      "nombre_origen": "CONTRERAS GARCIA ALEXANDER"
+    },
+    {
+      "numero_empleado": "6347",
+      "nombre": "ERIKA ESTRADA SUAREZ",
+      "servicio": "WALMART FELIX CUEVAS",
+      "nombre_origen": "ESTRADA SUAREZ ERIKA"
+    },
+    {
+      "numero_empleado": "6348",
+      "nombre": "DANIEL GALLARDO MARTINEZ",
+      "servicio": "WALMART AZCAPOTZALCO",
+      "nombre_origen": "GALLARDO MARTINEZ DANIEL"
+    }
+  ]
+}

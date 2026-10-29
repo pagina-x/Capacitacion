@@ -1,4 +1,6 @@
 const crypto = require("crypto");
+const WALMART_PADRON = require("./walmart-padron");
+const PADRON_WALMART = require("./padron/walmart-2026-10-28.json");
 const CONTROL_ACCESOS = require("./control-accesos-evaluation");
 const FELIX = require("./felix-evaluation");
 const AZCAPOTZALCO = require("./azcapotzalco-evaluation");
@@ -522,7 +524,7 @@ async function requerirAdministrador(req, res, next) {
     res.set("Cache-Control", "no-store");
     req.administrador = administrador;
     if (administrador.alcance === "walmart" &&
-        (req.method !== "GET" || !/^\/api\/(?:resultados(?:\/\d+\/detalle)?|walmart\/(?:resultados(?:\/\d+\/detalle)?|participantes)|admin\/participantes)$/.test(req.path))) {
+        (req.method !== "GET" || !/^\/api\/(?:resultados(?:\/\d+\/detalle)?|walmart\/(?:resultados(?:\/\d+\/detalle)?|participantes|seguimiento)|admin\/(?:participantes|walmart\/seguimiento))$/.test(req.path))) {
       return res.status(403).json({mensaje:"Esta cuenta es de consulta exclusiva Walmart."});
     }
     next();
@@ -2313,6 +2315,21 @@ app.get(
   }
 );
 
+
+app.get(["/api/admin/walmart/seguimiento", "/api/walmart/seguimiento"], requerirAdministrador, async (req,res,next)=>{
+ try {
+  const [personas]=await pool.query('SELECT numero_empleado,nombre,servicio,activo FROM participantes WHERE activo=1');
+  const plantilla=personas.filter(p=>CONTROL_ACCESOS.servicioPermitido(p.servicio));
+  const [resultados]=await pool.query('SELECT numero_empleado,curso,modalidad FROM resultados_capacitacion');
+  const [catalogo]=await pool.query('SELECT nombre,slug FROM cursos_capacitacion WHERE activo=1 ORDER BY orden,nombre');
+  for(const c of [{nombre:NET_VET_NOMBRE,slug:NET_VET_SLUG},{nombre:DIAMANTE_NOMBRE,slug:DIAMANTE_SLUG},{nombre:CENTRAL_DOCS_NOMBRE,slug:CENTRAL_DOCS_SLUG},{nombre:LA_NARANJA_NOMBRE,slug:LA_NARANJA_SLUG}])if(!catalogo.some(x=>normalizarNombre(x.nombre)===normalizarNombre(c.nombre)))catalogo.push(c);
+  // Cursos presenciales históricos que no se publican en el catálogo e-learning.
+  for(const nombre of new Set(resultados.map(r=>r.curso)))if(normalizarNombre(nombre).includes('PERICENTRO')&&!catalogo.some(c=>normalizarNombre(c.nombre)===normalizarNombre(nombre)))catalogo.push({nombre,slug:'historico-pericentro'});
+  const permite=(p,c)=>c.slug==='historico-pericentro'?['WALMART PERICENTRO','PERICENTRO'].includes(normalizarNombre(p.servicio)):participantePuedeAccederCurso(p,c);
+  res.json(WALMART_PADRON.construirSeguimiento(plantilla,resultados,catalogo,permite));
+ }catch(e){next(e)}
+});
+
 app.post(
   "/api/admin/participantes",
   requerirAdministrador,
@@ -3756,7 +3773,9 @@ app.use(
 );
 
 inicializarBase()
-  .then(() => {
+  .then(async () => {
+    const resumenPadron = await WALMART_PADRON.sincronizarPadron(pool, PADRON_WALMART, CONTROL_ACCESOS.servicioPermitido);
+    console.log("Sincronización padrón Walmart:", JSON.stringify(resumenPadron));
     app.listen(PORT, () => {
       console.log(
         `Servidor corriendo en el puerto ${PORT}.`
@@ -3783,6 +3802,7 @@ inicializarBase()
 
     process.exit(1);
   });
+
 
 
 
