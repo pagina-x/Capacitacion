@@ -1636,8 +1636,8 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
 </section>
 <section id="vistaGeneralWalmart" class="encabezado-vista-general"><div><h2>Vista general de Walmart</h2><p>Todos los servicios y cursos. Conserva los filtros, el historial y la exportación.</p></div><button id="restablecerVistaGeneral" class="boton boton-secundario" type="button">Mostrar todos los resultados</button></section>
 <section class="resumen-kpis" aria-label="Resumen de capacitación">
-<article class="kpi-ejecutivo"><small>PERSONAL ACTIVO WALMART</small><strong id="kpiPersonal">—</strong><span>Plantilla completa</span></article>
-<article class="kpi-ejecutivo"><small>CON EVALUACIONES</small><strong id="kpiParticipacion">—</strong><span id="kpiParticipacionNota">De la plantilla activa</span></article>
+<article class="kpi-ejecutivo"><small>PERSONAL EN SEGUIMIENTO</small><strong id="kpiPersonal">—</strong><span>Activos e inactivos con historial</span></article>
+<article class="kpi-ejecutivo"><small>CON EVALUACIONES</small><strong id="kpiParticipacion">—</strong><span id="kpiParticipacionNota">Incluye historial de bajas</span></article>
 <article class="kpi-ejecutivo atencion"><small>SIN EVALUACIONES</small><strong id="kpiSinEvaluacion">—</strong><span>Personal activo por atender</span></article>
 <article class="kpi-ejecutivo"><small>PERSONAL CON EVALUACIONES</small><strong id="kpiAprobacion">—</strong><span>Según filtros seleccionados</span></article>
 <article class="kpi-ejecutivo"><small>EVALUACIONES VISIBLES</small><strong id="kpiEvaluaciones">—</strong><span>Persona, curso y modalidad</span></article>
@@ -1680,9 +1680,9 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
     </section>
 
     <section class="panel panel-cursos">
-      <div class="panel-encabezado"><h2>Personal que realizó cada curso</h2><span>Personas únicas / personal activo asignado</span></div>
+      <div class="panel-encabezado"><h2>Personal que realizó cada curso</h2><span>Personas únicas / personal asignado e historial</span></div>
       <div id="graficaCursos"></div>
-      <p class="nota-metricas">Porcentaje = personas activas que registraron una evaluación / personal activo asignado al curso. Incluye aprobados y no aprobados; los reintentos y las modalidades no duplican personas.</p>
+      <p class="nota-metricas">Porcentaje = personas que realizaron el curso / (personal activo asignado + bajas que realizaron ese curso). Incluye aprobados y no aprobados; reintentos y modalidades no duplican personas. Las bajas siguen sin acceso.</p>
     </section>
     </div>
     <section class="panel-tabla">
@@ -1860,10 +1860,11 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
       if(!wm){filtrarPorEstado(conEvaluacion?'aprobado':'no-aprobado');return;}
       const datos=participacionWalmart(filtroServicio.value,filtroCurso.value,filtroModalidad.value);
       const seleccion=new Map(datos.servicios.map(s=>[s.servicio,new Set(s.empleados)]));
-      const personas=(seguimientoWalmart?.plantilla||[]).filter(p=>seleccion.has(p.servicio)&&seleccion.get(p.servicio).has(String(p.numero_empleado))===conEvaluacion);
+      const bases=new Map(datos.servicios.map(s=>[s.servicio,new Set(s.asignados)]));
+      const personas=(seguimientoWalmart?.plantilla||[]).filter(p=>bases.get(p.servicio)?.has(String(p.numero_empleado).trim())&&seleccion.get(p.servicio).has(String(p.numero_empleado).trim())===conEvaluacion);
       const detalle=document.getElementById('detallePersonalWalmart');detalle.open=true;
       document.getElementById('tituloPersonalWalmart').textContent=`${personas.length} personas ${conEvaluacion?'con':'sin'} evaluación según el servicio, curso y modalidad seleccionados`;
-      document.getElementById('listaPersonalWalmart').innerHTML=personas.map(p=>`<p>${escaparHtml(p.nombre)} · ${escaparHtml(p.numero_empleado)} · ${escaparHtml(p.servicio)}</p>`).join('')||'<p>No hay personas en esta selección.</p>';
+      document.getElementById('listaPersonalWalmart').innerHTML=personas.map(p=>`<p>${escaparHtml(p.nombre)} · ${escaparHtml(p.numero_empleado)} · ${escaparHtml(p.servicio)}${Number(p.activo)===0?" · Inactivo (sin acceso)":""}</p>`).join('')||'<p>No hay personas en esta selección.</p>';
       detalle.scrollIntoView({behavior:'smooth',block:'center'});
     }
 
@@ -1872,7 +1873,9 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
         const cursos=s.cursos.filter(c=>!curso||c.nombre===curso);
         if(!cursos.length)return null;
         const empleados=new Set(cursos.flatMap(c=>modalidad?(c.por_modalidad[modalidad]||[]):c.empleados));
-        return {servicio:s.servicio,total:s.total,realizados:empleados.size,porcentaje:obtenerPorcentaje(empleados.size,s.total),empleados:[...empleados],cursos};
+        const asignados=new Set(cursos.flatMap(c=>c.asignados||[]));
+        const total=asignados.size;
+        return {servicio:s.servicio,total,realizados:empleados.size,porcentaje:obtenerPorcentaje(empleados.size,total),empleados:[...empleados],asignados:[...asignados],cursos};
       }).filter(Boolean);
       return {servicios:lista,total:lista.reduce((a,s)=>a+s.total,0),realizados:lista.reduce((a,s)=>a+s.realizados,0)};
     }
@@ -1884,7 +1887,7 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
       const datos=participacionWalmart(filtroServicio.value,filtroCurso.value,filtroModalidad.value);
       const wmSeleccionado=(seguimientoWalmart?.servicios||[]).some(s=>s.servicio===filtroServicio.value);
       const bloque=document.getElementById('participacionRealWalmart');
-      if(bloque)bloque.textContent=`Walmart: ${datos.realizados} de ${datos.total} personas activas con evaluación (${obtenerPorcentaje(datos.realizados,datos.total)}%). Se cuenta cada persona una vez; no exige aprobación.`;
+      if(bloque)bloque.textContent=`Walmart: ${datos.realizados} de ${datos.total} personas con evaluación (${obtenerPorcentaje(datos.realizados,datos.total)}%). Incluye el historial de bajas sin habilitar su acceso; cada persona cuenta una vez.`;
       if(location.pathname.startsWith('/admin-walmart')||wmSeleccionado){
         actualizarGrafica(datos.realizados,Math.max(0,datos.total-datos.realizados),obtenerPorcentaje(datos.realizados,datos.total));
         document.querySelector('.grafica-centro span').textContent='Participación';
@@ -2767,18 +2770,17 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
 
         const resultados = await respuesta.json();
         await cargarSeguimientoWalmart();
-        const plantilla = await fetch("/api/walmart/participantes", {credentials:"same-origin",cache:"no-store"});
-        if (!revisarAutenticacion(plantilla)) return;
-        if (!plantilla.ok) throw new Error("No fue posible consultar la plantilla");
-        participantesWalmart = (await plantilla.json()).filter(p => Number(p.activo) === 1);
+        participantesWalmart = seguimientoWalmart?.plantilla || [];
         const evaluados = new Set((seguimientoWalmart?.servicios||[]).flatMap(s=>s.cursos.flatMap(c=>c.empleados)));
         const sinEvaluaciones = participantesWalmart.filter(p => !evaluados.has(String(p.numero_empleado).trim()));
         const conEvaluaciones = participantesWalmart.length - sinEvaluaciones.length;
+        const activos = participantesWalmart.filter(p => Number(p.activo) === 1).length;
+        const historicos = participantesWalmart.length - activos;
         document.getElementById("kpiPersonal").textContent = participantesWalmart.length;
         document.getElementById("kpiParticipacion").textContent = conEvaluaciones;
-        document.getElementById("kpiParticipacionNota").textContent = obtenerPorcentaje(conEvaluaciones,participantesWalmart.length) + "% del personal activo";
+        document.getElementById("kpiParticipacionNota").textContent = obtenerPorcentaje(conEvaluaciones,participantesWalmart.length) + "% incluyendo historial de bajas";
         document.getElementById("kpiSinEvaluacion").textContent = sinEvaluaciones.length;
-        document.getElementById("coberturaWalmart").textContent = `${participantesWalmart.length} colaboradores activos · ${conEvaluaciones} con evaluaciones (${obtenerPorcentaje(conEvaluaciones,participantesWalmart.length)}%) · ${sinEvaluaciones.length} sin evaluaciones. Participación no equivale a aprobación de todos los cursos.`;
+        document.getElementById("coberturaWalmart").textContent = `${activos} colaboradores activos · ${historicos} inactivos con historial (sin acceso) · ${conEvaluaciones} con evaluaciones (${obtenerPorcentaje(conEvaluaciones,participantesWalmart.length)}%) · ${sinEvaluaciones.length} sin evaluaciones. Participación no equivale a aprobación de todos los cursos.`;
         document.getElementById("sinEvaluacionWalmart").innerHTML = sinEvaluaciones.length ? sinEvaluaciones.map(p => `<p style="margin-bottom:8px">${escaparHtml(p.numero_empleado)} · ${escaparHtml(p.nombre)} · ${escaparHtml(p.servicio)}</p>`).join("") : '<p>No hay personal activo sin evaluaciones.</p>';
 
         resultadosOriginales = Array.isArray(resultados)
@@ -3060,7 +3062,7 @@ controlVideoLogin.setAttribute("aria-pressed", String(videoPausadoUsuario));
         const grupos=gruposOriginales.filter(g=>g.servicio===servicio);
         const cursos=(seguimientoWalmart?.servicios||[]).find(s=>s.servicio===servicio)?.cursos.length||0;
         const personas=new Set(participantesWalmart.filter(p=>p.servicio===servicio).map(p=>String(p.numero_empleado))).size;
-        return `<button class="servicio-portada" type="button" data-servicio-explorador="${i}" aria-pressed="${servicio===servicioExplorador}">${imagenServicioWalmart(i)}<span class="servicio-titulo"><b>${escaparHtml(servicio)}<span class="servicio-flecha" aria-hidden="true">→</span></b><small>${cursos} cursos asignados · ${personas} colaboradores activos</small></span></button>`;
+        return `<button class="servicio-portada" type="button" data-servicio-explorador="${i}" aria-pressed="${servicio===servicioExplorador}">${imagenServicioWalmart(i)}<span class="servicio-titulo"><b>${escaparHtml(servicio)}<span class="servicio-flecha" aria-hidden="true">→</span></b><small>${cursos} cursos asignados · ${personas} personas en seguimiento</small></span></button>`;
       }).join(""):'<p class="explorador-vacio">No hay servicios disponibles para mostrar.</p>';
       requestAnimationFrame(actualizarPuntosServicios);
       carrusel.querySelectorAll("[data-servicio-explorador]").forEach(b=>b.addEventListener("click",()=>elegirServicioExplorador(Number(b.dataset.servicioExplorador))));
@@ -3148,13 +3150,15 @@ controlVideoLogin.setAttribute("aria-pressed", String(videoPausadoUsuario));
         const id=String(g.numero_empleado).trim(),anterior=ultimos.get(id);
         if(!anterior||obtenerFechaOrden(g.ultimo)>obtenerFechaOrden(anterior.ultimo)||(obtenerFechaOrden(g.ultimo)===obtenerFechaOrden(anterior.ultimo)&&Number(g.ultimo.id)>Number(anterior.ultimo.id)))ultimos.set(id,g);
       }
-      return plantilla.filter(p=>p.servicio===servicio).map(p=>{
+      return plantilla.filter(p=>p.servicio===servicio&&(Number(p.activo)!==0||ultimos.has(String(p.numero_empleado).trim()))).map(p=>{
         const grupo=ultimos.get(String(p.numero_empleado).trim());
-        return grupo?{...grupo,nombre:p.nombre,pendiente:false}:{nombre:p.nombre,numero_empleado:String(p.numero_empleado),servicio,curso,modalidad:'',ultimo:null,historial:[],pendiente:true};
+        return grupo?{...grupo,nombre:p.nombre,activo:p.activo,pendiente:false}:{nombre:p.nombre,numero_empleado:String(p.numero_empleado),servicio,curso,modalidad:'',ultimo:null,historial:[],pendiente:true};
       }).sort((a,b)=>Number(b.pendiente)-Number(a.pendiente)||a.nombre.localeCompare(b.nombre,'es'));
     }
     function renderizarResultadosExplorador() {
-      const personal=construirPersonalCurso(seguimientoWalmart?.plantilla||[],gruposOriginales,servicioExplorador,cursoExplorador);
+      const cursoSeguimiento=(seguimientoWalmart?.servicios||[]).find(s=>s.servicio===servicioExplorador)?.cursos.find(c=>c.nombre===cursoExplorador);
+      const baseCurso=new Set(cursoSeguimiento?.asignados||[]);
+      const personal=construirPersonalCurso((seguimientoWalmart?.plantilla||[]).filter(p=>baseCurso.has(String(p.numero_empleado).trim())),gruposOriginales,servicioExplorador,cursoExplorador);
       gruposCursoExplorador=personal.filter(p=>estadoCursoExplorador==='todos'||(estadoCursoExplorador==='pendiente'?p.pendiente:!p.pendiente));
       const total=gruposCursoExplorador.length,paginas=Math.max(1,Math.ceil(total/FILAS_CURSO_EXPLORADOR));
       paginaCursoExplorador=Math.max(1,Math.min(paginaCursoExplorador,paginas));
@@ -3164,7 +3168,7 @@ controlVideoLogin.setAttribute("aria-pressed", String(videoPausadoUsuario));
       document.getElementById('nombreCursoElegido').textContent=cursoExplorador;
       const realizados=personal.filter(p=>!p.pendiente).length,pendientes=personal.length-realizados;
       document.getElementById('resumenCursoElegido').textContent=`${servicioExplorador} · ${realizados}/${personal.length} personas realizaron el curso (${obtenerPorcentaje(realizados,personal.length)}%). ${pendientes} sin realizar. Una fila por persona; se muestra su evaluación más reciente.`;
-      document.getElementById('tablaCursoExplorador').innerHTML=gruposCursoExplorador.slice(inicio,inicio+FILAS_CURSO_EXPLORADOR).map((g,i)=>`<tr><td>${escaparHtml(g.nombre)}</td><td>${escaparHtml(g.numero_empleado)}</td><td>${g.pendiente?'—':escaparHtml(g.modalidad==='PRESENCIAL'?'Curso presencial':g.modalidad)}</td><td>${g.pendiente?'—':formatearCalificacion(g.ultimo)}</td><td>${g.pendiente?'<span class="estado-pendiente-curso">SIN REALIZAR</span>':'<span class="estado-realizado-curso">REALIZADO</span> '+obtenerEtiquetaEstado(Number(g.ultimo.aprobado)===1,g.ultimo)}</td><td>${g.pendiente?'—':formatearFecha(g.ultimo.fecha)}</td><td>${g.pendiente?'<span class="sin-registro-curso">Sin evaluación registrada</span>':`<button type="button" class="boton-historial" data-detalle-explorador="${inicio+i}">Ver historial ↓</button>`}</td></tr>`).join('')||'<tr><td colspan="7">No hay personas con este estado en el servicio.</td></tr>';
+      document.getElementById('tablaCursoExplorador').innerHTML=gruposCursoExplorador.slice(inicio,inicio+FILAS_CURSO_EXPLORADOR).map((g,i)=>`<tr><td>${escaparHtml(g.nombre)}${Number(g.activo)===0?' <small>Inactivo · sin acceso</small>':''}</td><td>${escaparHtml(g.numero_empleado)}</td><td>${g.pendiente?'—':escaparHtml(g.modalidad==='PRESENCIAL'?'Curso presencial':g.modalidad)}</td><td>${g.pendiente?'—':formatearCalificacion(g.ultimo)}</td><td>${g.pendiente?'<span class="estado-pendiente-curso">SIN REALIZAR</span>':'<span class="estado-realizado-curso">REALIZADO</span> '+obtenerEtiquetaEstado(Number(g.ultimo.aprobado)===1,g.ultimo)}</td><td>${g.pendiente?'—':formatearFecha(g.ultimo.fecha)}</td><td>${g.pendiente?'<span class="sin-registro-curso">Sin evaluación registrada</span>':`<button type="button" class="boton-historial" data-detalle-explorador="${inicio+i}">Ver historial ↓</button>`}</td></tr>`).join('')||'<tr><td colspan="7">No hay personas con este estado en el servicio.</td></tr>';
       document.getElementById('contadorCursoExplorador').textContent=`${total?inicio+1:0}–${Math.min(inicio+FILAS_CURSO_EXPLORADOR,total)} de ${total} personas · Página ${paginaCursoExplorador} de ${paginas}`;
       document.getElementById('cursoPaginaAnterior').disabled=paginaCursoExplorador<=1;
       document.getElementById('cursoPaginaSiguiente').disabled=paginaCursoExplorador>=paginas;

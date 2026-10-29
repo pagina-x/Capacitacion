@@ -2319,7 +2319,7 @@ app.get(
 
 app.get(["/api/admin/walmart/seguimiento", "/api/walmart/seguimiento"], requerirAdministrador, async (req,res,next)=>{
  try {
-  const [personas]=await pool.query('SELECT numero_empleado,nombre,servicio,activo FROM participantes WHERE activo=1');
+  const [personas]=await pool.query('SELECT numero_empleado,nombre,servicio,activo FROM participantes');
   const plantilla=personas.filter(p=>CONTROL_ACCESOS.servicioPermitido(p.servicio));
   const [evaluaciones]=await pool.query('SELECT numero_empleado,curso,modalidad FROM resultados_capacitacion');
   const resultados=WALMART_PRESENCIAL.combinar(evaluaciones,await WALMART_PRESENCIAL.listar(pool));
@@ -2327,7 +2327,10 @@ app.get(["/api/admin/walmart/seguimiento", "/api/walmart/seguimiento"], requerir
   for(const c of [{nombre:NET_VET_NOMBRE,slug:NET_VET_SLUG},{nombre:DIAMANTE_NOMBRE,slug:DIAMANTE_SLUG},{nombre:CENTRAL_DOCS_NOMBRE,slug:CENTRAL_DOCS_SLUG},{nombre:LA_NARANJA_NOMBRE,slug:LA_NARANJA_SLUG}])if(!catalogo.some(x=>normalizarNombre(x.nombre)===normalizarNombre(c.nombre)))catalogo.push(c);
   // Cursos presenciales históricos que no se publican en el catálogo e-learning.
   for(const nombre of new Set(resultados.map(r=>r.curso)))if(normalizarNombre(nombre).includes('PERICENTRO')&&!catalogo.some(c=>normalizarNombre(c.nombre)===normalizarNombre(nombre)))catalogo.push({nombre,slug:'historico-pericentro'});
-  const permite=(p,c)=>c.slug==='historico-pericentro'?['WALMART PERICENTRO','PERICENTRO'].includes(normalizarNombre(p.servicio)):participantePuedeAccederCurso(p,c);
+  // Incluir cursos retirados del catálogo cuando hay historial de personal Walmart.
+  const numerosWalmart=new Set(plantilla.map(p=>String(p.numero_empleado).trim()));
+  for(const r of resultados)if(numerosWalmart.has(String(r.numero_empleado).trim())&&r.curso&&!catalogo.some(c=>normalizarNombre(c.nombre)===normalizarNombre(r.curso)))catalogo.push({nombre:r.curso,slug:'historico-walmart'});
+  const permite=(p,c)=>c.slug==='historico-walmart'?false:c.slug==='historico-pericentro'?['WALMART PERICENTRO','PERICENTRO'].includes(normalizarNombre(p.servicio)):participantePuedeAccederCurso(p,c);
   res.json(WALMART_PADRON.construirSeguimiento(plantilla,resultados,catalogo,permite));
  }catch(e){next(e)}
 });

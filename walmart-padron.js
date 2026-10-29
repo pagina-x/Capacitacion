@@ -22,18 +22,38 @@ async function sincronizarPadron(pool,padron,esWalmart){
  }catch(e){await conn.rollback();throw e}finally{if(bloqueo)await conn.query("SELECT RELEASE_LOCK('galeam_padron_walmart')");conn.release()}
 }
 function construirSeguimiento(participantes,resultados,cursos,puedeAcceder){
- const plantilla=participantes.filter(p=>Number(p.activo)===1),ids=new Set(plantilla.map(p=>String(p.numero_empleado)));
- const porPersona=new Map();for(const r of resultados){const id=String(r.numero_empleado);if(!ids.has(id))continue;if(!porPersona.has(id))porPersona.set(id,[]);porPersona.get(id).push(r)}
+ const idPersona=p=>String(p.numero_empleado).trim();
+ const personas=[...new Map(participantes.map(p=>[idPersona(p),p])).values()];
+ const porPersona=new Map();
+ for(const r of resultados){
+  const id=idPersona(r);
+  if(!porPersona.has(id))porPersona.set(id,[]);
+  porPersona.get(id).push(r);
+ }
+ const tieneCurso=(p,c)=>(porPersona.get(idPersona(p))||[]).some(r=>normalizar(r.curso)===normalizar(c.nombre));
+ // El acceso depende de activo; el historial de capacitación se conserva en el seguimiento.
+ const plantilla=personas.filter(p=>Number(p.activo)===1||cursos.some(c=>tieneCurso(p,c)));
  const nombres=[...new Set(plantilla.map(p=>p.servicio))].sort();
  const servicios=nombres.map(servicio=>{
-  const personal=plantilla.filter(p=>p.servicio===servicio),total=personal.length;
-  const asignados=cursos.filter(c=>puedeAcceder({servicio},c)).map(c=>{
+  const personal=plantilla.filter(p=>p.servicio===servicio);
+  const asignados=cursos.filter(c=>puedeAcceder({servicio},c)||personal.some(p=>tieneCurso(p,c))).map(c=>{
+   // Una baja solo participa en la base de los cursos que realmente realizó.
+   const base=personal.filter(p=>(Number(p.activo)===1&&puedeAcceder(p,c))||tieneCurso(p,c));
    const empleados=[],porModalidad={'E-LEARNING':[],'PRESENCIAL':[]};
-   for(const p of personal){const rs=(porPersona.get(String(p.numero_empleado))||[]).filter(r=>normalizar(r.curso)===normalizar(c.nombre));if(rs.length)empleados.push(String(p.numero_empleado));for(const modo of Object.keys(porModalidad))if(rs.some(r=>String(r.modalidad||'E-LEARNING').toUpperCase()===modo))porModalidad[modo].push(String(p.numero_empleado))}
-   return {nombre:c.nombre,slug:c.slug,total,realizados:empleados.length,pendientes:total-empleados.length,porcentaje:total?Math.round(empleados.length/total*100):0,empleados,por_modalidad:porModalidad};
+   for(const p of base){
+    const rs=(porPersona.get(idPersona(p))||[]).filter(r=>normalizar(r.curso)===normalizar(c.nombre));
+    if(rs.length)empleados.push(idPersona(p));
+    for(const modo of Object.keys(porModalidad))if(rs.some(r=>String(r.modalidad||'E-LEARNING').toUpperCase()===modo))porModalidad[modo].push(idPersona(p));
+   }
+   const total=base.length;
+   return {nombre:c.nombre,slug:c.slug,total,asignados:base.map(idPersona),realizados:empleados.length,pendientes:total-empleados.length,porcentaje:total?Math.round(empleados.length/total*100):0,empleados,por_modalidad:porModalidad};
   });
-  const conEvaluacion=new Set(asignados.flatMap(c=>c.empleados));return {servicio,total,realizados:conEvaluacion.size,pendientes:total-conEvaluacion.size,porcentaje:total?Math.round(conEvaluacion.size/total*100):0,cursos:asignados};
+  const conEvaluacion=new Set(asignados.flatMap(c=>c.empleados));
+  const base=new Set(asignados.flatMap(c=>c.asignados));
+  const activos=personal.filter(p=>Number(p.activo)===1).length;
+  return {servicio,total:base.size,activos,historicos:personal.length-activos,realizados:conEvaluacion.size,pendientes:base.size-conEvaluacion.size,porcentaje:base.size?Math.round(conEvaluacion.size/base.size*100):0,cursos:asignados};
  });
- return {criterio:'Personas activas con evaluación registrada, sin exigir aprobación; cada persona se cuenta una vez por curso.',plantilla:plantilla.map(({numero_empleado,nombre,servicio})=>({numero_empleado,nombre,servicio})),servicios,total:plantilla.length};
+ const activos=plantilla.filter(p=>Number(p.activo)===1).length;
+ return {criterio:'Personal activo asignado más personas inactivas que realizaron el curso; cada persona se cuenta una vez, sin exigir aprobación. Las bajas conservan su acceso bloqueado.',plantilla:plantilla.map(({numero_empleado,nombre,servicio,activo})=>({numero_empleado,nombre,servicio,activo:Number(activo)})),servicios,total:plantilla.length,activos,historicos:plantilla.length-activos};
 }
 module.exports={validarPadron,sincronizarPadron,construirSeguimiento};

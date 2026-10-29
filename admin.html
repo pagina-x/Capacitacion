@@ -1737,10 +1737,11 @@
       if(!wm){filtrarPorEstado(conEvaluacion?'aprobado':'no-aprobado');return;}
       const datos=participacionWalmart(filtroServicio.value,filtroCurso.value,filtroModalidad.value);
       const seleccion=new Map(datos.servicios.map(s=>[s.servicio,new Set(s.empleados)]));
-      const personas=(seguimientoWalmart?.plantilla||[]).filter(p=>seleccion.has(p.servicio)&&seleccion.get(p.servicio).has(String(p.numero_empleado))===conEvaluacion);
+      const bases=new Map(datos.servicios.map(s=>[s.servicio,new Set(s.asignados)]));
+      const personas=(seguimientoWalmart?.plantilla||[]).filter(p=>bases.get(p.servicio)?.has(String(p.numero_empleado).trim())&&seleccion.get(p.servicio).has(String(p.numero_empleado).trim())===conEvaluacion);
       const detalle=document.getElementById('detallePersonalWalmart');detalle.open=true;
       document.getElementById('tituloPersonalWalmart').textContent=`${personas.length} personas ${conEvaluacion?'con':'sin'} evaluación según el servicio, curso y modalidad seleccionados`;
-      document.getElementById('listaPersonalWalmart').innerHTML=personas.map(p=>`<p>${escaparHtml(p.nombre)} · ${escaparHtml(p.numero_empleado)} · ${escaparHtml(p.servicio)}</p>`).join('')||'<p>No hay personas en esta selección.</p>';
+      document.getElementById('listaPersonalWalmart').innerHTML=personas.map(p=>`<p>${escaparHtml(p.nombre)} · ${escaparHtml(p.numero_empleado)} · ${escaparHtml(p.servicio)}${Number(p.activo)===0?" · Inactivo (sin acceso)":""}</p>`).join('')||'<p>No hay personas en esta selección.</p>';
       detalle.scrollIntoView({behavior:'smooth',block:'center'});
     }
 
@@ -1749,7 +1750,9 @@
         const cursos=s.cursos.filter(c=>!curso||c.nombre===curso);
         if(!cursos.length)return null;
         const empleados=new Set(cursos.flatMap(c=>modalidad?(c.por_modalidad[modalidad]||[]):c.empleados));
-        return {servicio:s.servicio,total:s.total,realizados:empleados.size,porcentaje:obtenerPorcentaje(empleados.size,s.total),empleados:[...empleados],cursos};
+        const asignados=new Set(cursos.flatMap(c=>c.asignados||[]));
+        const total=asignados.size;
+        return {servicio:s.servicio,total,realizados:empleados.size,porcentaje:obtenerPorcentaje(empleados.size,total),empleados:[...empleados],asignados:[...asignados],cursos};
       }).filter(Boolean);
       return {servicios:lista,total:lista.reduce((a,s)=>a+s.total,0),realizados:lista.reduce((a,s)=>a+s.realizados,0)};
     }
@@ -1761,7 +1764,7 @@
       const datos=participacionWalmart(filtroServicio.value,filtroCurso.value,filtroModalidad.value);
       const wmSeleccionado=(seguimientoWalmart?.servicios||[]).some(s=>s.servicio===filtroServicio.value);
       const bloque=document.getElementById('participacionRealWalmart');
-      if(bloque)bloque.textContent=`Walmart: ${datos.realizados} de ${datos.total} personas activas con evaluación (${obtenerPorcentaje(datos.realizados,datos.total)}%). Se cuenta cada persona una vez; no exige aprobación.`;
+      if(bloque)bloque.textContent=`Walmart: ${datos.realizados} de ${datos.total} personas con evaluación (${obtenerPorcentaje(datos.realizados,datos.total)}%). Incluye el historial de bajas sin habilitar su acceso; cada persona cuenta una vez.`;
       if(location.pathname.startsWith('/admin-walmart')||wmSeleccionado){
         actualizarGrafica(datos.realizados,Math.max(0,datos.total-datos.realizados),obtenerPorcentaje(datos.realizados,datos.total));
         document.querySelector('.grafica-centro span').textContent='Participación';
