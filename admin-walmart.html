@@ -1533,6 +1533,7 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
 @media(max-width:620px){.tema-login{top:12px;right:14px}}
 @media(prefers-reduced-motion:reduce){.tema-pista::after{transition:none}}
 
+    .filtro-personal-curso{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:12px;color:var(--muted)}.filtro-personal-curso select{max-width:260px}.estado-pendiente-curso{display:inline-block;padding:5px 8px;border-radius:6px;background:#fff1d6;color:#8d5d19;font-size:10px;font-weight:750;white-space:nowrap}.estado-realizado-curso{display:inline-block;padding:5px 8px;border-radius:6px;background:#e5f3f2;color:#246b66;font-size:10px;font-weight:750;white-space:nowrap}.sin-registro-curso{color:var(--muted-2);font-size:11px}:root[data-tema=oscuro] .estado-pendiente-curso{background:#493b21;color:#f0ce8d}:root[data-tema=oscuro] .estado-realizado-curso{background:#193e3c;color:#91d5c9}@media(max-width:520px){.filtro-personal-curso{align-items:flex-start;flex-direction:column}}
   </style>
 </head>
 
@@ -1630,7 +1631,7 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
  <section id="seleccionServicio" class="seleccion-servicio oculto" aria-labelledby="nombreServicioElegido">
   <div class="seleccion-encabezado"><div><span class="explorador-etiqueta">CURSOS DEL SERVICIO</span><h3 id="nombreServicioElegido"></h3><p id="resumenServicioElegido"></p></div><button id="verServicioCompleto" class="boton boton-secundario" type="button">Ver todo el servicio ↓</button></div>
   <div id="listaCursosExplorador" class="lista-cursos-explorador"></div>
-  <div id="resultadosCursoExplorador" class="resultados-curso-explorador oculto"><h4 id="nombreCursoElegido"></h4><p id="resumenCursoElegido" aria-live="polite"></p><div class="tabla-explorador"><table><thead><tr><th>Colaborador</th><th>No. empleado</th><th>Modalidad</th><th>Calificación</th><th>Estado</th><th>Última fecha</th><th>Detalle</th></tr></thead><tbody id="tablaCursoExplorador"></tbody></table></div><div class="resultados-explorador-pie"><span id="contadorCursoExplorador" aria-live="polite"></span><div><button id="cursoPaginaAnterior" type="button">Anterior</button> <button id="cursoPaginaSiguiente" type="button">Siguiente</button></div></div></div>
+  <div id="resultadosCursoExplorador" class="resultados-curso-explorador oculto"><h4 id="nombreCursoElegido"></h4><p id="resumenCursoElegido" aria-live="polite"></p><div class="filtro-personal-curso"><label for="estadoPersonalCurso">Mostrar personal</label><select id="estadoPersonalCurso" class="campo-control"><option value="todos">Todos</option><option value="pendiente">Sin realizar</option><option value="realizado">Ya realizaron el curso</option></select></div><div class="tabla-explorador"><table><thead><tr><th>Colaborador</th><th>No. empleado</th><th>Modalidad</th><th>Calificación</th><th>Estado</th><th>Última fecha</th><th>Detalle</th></tr></thead><tbody id="tablaCursoExplorador"></tbody></table></div><div class="resultados-explorador-pie"><span id="contadorCursoExplorador" aria-live="polite"></span><div><button id="cursoPaginaAnterior" type="button">Anterior</button> <button id="cursoPaginaSiguiente" type="button">Siguiente</button></div></div></div>
  </section>
 </section>
 <section id="vistaGeneralWalmart" class="encabezado-vista-general"><div><h2>Vista general de Walmart</h2><p>Todos los servicios y cursos. Conserva los filtros, el historial y la exportación.</p></div><button id="restablecerVistaGeneral" class="boton boton-secundario" type="button">Mostrar todos los resultados</button></section>
@@ -3039,6 +3040,7 @@ controlVideoLogin.setAttribute("aria-pressed", String(videoPausadoUsuario));
     let paginaCursoExplorador = 1;
     const FILAS_CURSO_EXPLORADOR = 10;
     let gruposCursoExplorador = [];
+    let estadoCursoExplorador = "todos";
     function imagenServicioWalmart(indice) {
       const paletas = [["#c7e8dc","#54ad90","#174c55"],["#f7dfcc","#db9a75","#714d58"],["#cce5f6","#73b6d6","#224a7b"],["#e1daf3","#9b8dc9","#4f4e79"],["#f5e9bd","#d4b15f","#716241"],["#d3e7e6","#74b2ae","#325d70"],["#ead9e3","#ba8baf","#614d77"]];
       const [fondo,medio,oscuro]=paletas[indice%paletas.length];
@@ -3065,7 +3067,7 @@ controlVideoLogin.setAttribute("aria-pressed", String(videoPausadoUsuario));
     }
     function elegirServicioExplorador(indice) {
       if(!serviciosExplorador[indice])return;
-      servicioExplorador=serviciosExplorador[indice];cursoExplorador="";paginaCursoExplorador=1;
+      servicioExplorador=serviciosExplorador[indice];cursoExplorador="";paginaCursoExplorador=1;estadoCursoExplorador="todos";
       document.querySelectorAll("[data-servicio-explorador]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.servicioExplorador)===indice)));
       document.querySelectorAll("[data-punto-servicio]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.puntoServicio)===indice)));
       renderizarCursosExplorador();
@@ -3080,32 +3082,46 @@ controlVideoLogin.setAttribute("aria-pressed", String(videoPausadoUsuario));
         const datos=participacionWalmart(servicioExplorador,curso),porcentaje=obtenerPorcentaje(datos.realizados,datos.total);
         return `<button class="curso-explorador" type="button" data-curso-explorador="${i}" aria-pressed="${curso===cursoExplorador}"><span class="curso-numero">${String(i+1).padStart(2,"0")}</span><span><b>${escaparHtml(curso)}</b><small>${datos.realizados}/${datos.total} personas realizaron el curso</small></span><span class="curso-porcentaje">${porcentaje}%</span></button>`;
       }).join(""):'<p class="explorador-vacio">Este servicio aún no tiene evaluaciones registradas.</p>';
-      document.querySelectorAll("[data-curso-explorador]").forEach(b=>b.addEventListener("click",()=>{cursoExplorador=cursos[Number(b.dataset.cursoExplorador)];paginaCursoExplorador=1;renderizarCursosExplorador();}));
+      document.querySelectorAll("[data-curso-explorador]").forEach(b=>b.addEventListener("click",()=>{cursoExplorador=cursos[Number(b.dataset.cursoExplorador)];paginaCursoExplorador=1;estadoCursoExplorador="todos";renderizarCursosExplorador();}));
       if(cursoExplorador&&cursos.includes(cursoExplorador))renderizarResultadosExplorador();
       else{cursoExplorador="";document.getElementById("resultadosCursoExplorador").classList.add("oculto");}
     }
+    function construirPersonalCurso(plantilla,grupos,servicio,curso) {
+      const ultimos=new Map();
+      for(const g of grupos){
+        if(g.curso!==curso)continue;
+        const id=String(g.numero_empleado).trim(),anterior=ultimos.get(id);
+        if(!anterior||obtenerFechaOrden(g.ultimo)>obtenerFechaOrden(anterior.ultimo)||(obtenerFechaOrden(g.ultimo)===obtenerFechaOrden(anterior.ultimo)&&Number(g.ultimo.id)>Number(anterior.ultimo.id)))ultimos.set(id,g);
+      }
+      return plantilla.filter(p=>p.servicio===servicio).map(p=>{
+        const grupo=ultimos.get(String(p.numero_empleado).trim());
+        return grupo?{...grupo,nombre:p.nombre,pendiente:false}:{nombre:p.nombre,numero_empleado:String(p.numero_empleado),servicio,curso,modalidad:'',ultimo:null,historial:[],pendiente:true};
+      }).sort((a,b)=>Number(b.pendiente)-Number(a.pendiente)||a.nombre.localeCompare(b.nombre,'es'));
+    }
     function renderizarResultadosExplorador() {
-      const activosServicio=new Map((seguimientoWalmart?.plantilla||[]).filter(p=>p.servicio===servicioExplorador).map(p=>[String(p.numero_empleado),p]));
-      gruposCursoExplorador=gruposOriginales.filter(g=>activosServicio.has(String(g.numero_empleado))&&g.curso===cursoExplorador).map(g=>({...g,nombre:activosServicio.get(String(g.numero_empleado)).nombre}));
+      const personal=construirPersonalCurso(seguimientoWalmart?.plantilla||[],gruposOriginales,servicioExplorador,cursoExplorador);
+      gruposCursoExplorador=personal.filter(p=>estadoCursoExplorador==='todos'||(estadoCursoExplorador==='pendiente'?p.pendiente:!p.pendiente));
       const total=gruposCursoExplorador.length,paginas=Math.max(1,Math.ceil(total/FILAS_CURSO_EXPLORADOR));
-      paginaCursoExplorador=Math.min(paginaCursoExplorador,paginas);
+      paginaCursoExplorador=Math.max(1,Math.min(paginaCursoExplorador,paginas));
       const inicio=(paginaCursoExplorador-1)*FILAS_CURSO_EXPLORADOR;
-      document.getElementById("resultadosCursoExplorador").classList.remove("oculto");
-      document.getElementById("nombreCursoElegido").textContent=cursoExplorador;
-      const participacion=participacionWalmart(servicioExplorador,cursoExplorador);
-      document.getElementById("resumenCursoElegido").textContent=`${servicioExplorador} · ${participacion.realizados}/${participacion.total} personas realizaron el curso (${obtenerPorcentaje(participacion.realizados,participacion.total)}%). ${participacion.total-participacion.realizados} pendientes. La tabla muestra los resultados registrados.`;
-      document.getElementById("tablaCursoExplorador").innerHTML=gruposCursoExplorador.slice(inicio,inicio+FILAS_CURSO_EXPLORADOR).map((g,i)=>`<tr><td>${escaparHtml(g.nombre)}</td><td>${escaparHtml(g.numero_empleado)}</td><td>${escaparHtml(g.modalidad)}</td><td>${formatearCalificacion(g.ultimo)}</td><td>${obtenerEtiquetaEstado(Number(g.ultimo.aprobado)===1)}</td><td>${formatearFecha(g.ultimo.fecha)}</td><td><button type="button" class="boton-historial" data-detalle-explorador="${inicio+i}">Ver historial ↓</button></td></tr>`).join("") || '<tr><td colspan="7">Nadie del personal activo ha realizado este curso todavía.</td></tr>';
-      document.getElementById("contadorCursoExplorador").textContent=`${total?inicio+1:0}–${Math.min(inicio+FILAS_CURSO_EXPLORADOR,total)} de ${total} resultados · Página ${paginaCursoExplorador} de ${paginas}`;
-      document.getElementById("cursoPaginaAnterior").disabled=paginaCursoExplorador<=1;
-      document.getElementById("cursoPaginaSiguiente").disabled=paginaCursoExplorador>=paginas;
-      document.querySelectorAll("[data-detalle-explorador]").forEach(b=>b.addEventListener("click",async()=>{
-        const grupo=gruposCursoExplorador[Number(b.dataset.detalleExplorador)];
-        filtroServicio.value=servicioExplorador;filtroCurso.value=cursoExplorador;filtroModalidad.value=grupo.modalidad;filtroEstado.value="";buscador.value=grupo.numero_empleado;aplicarFiltros();
+      document.getElementById('estadoPersonalCurso').value=estadoCursoExplorador;
+      document.getElementById('resultadosCursoExplorador').classList.remove('oculto');
+      document.getElementById('nombreCursoElegido').textContent=cursoExplorador;
+      const realizados=personal.filter(p=>!p.pendiente).length,pendientes=personal.length-realizados;
+      document.getElementById('resumenCursoElegido').textContent=`${servicioExplorador} · ${realizados}/${personal.length} personas realizaron el curso (${obtenerPorcentaje(realizados,personal.length)}%). ${pendientes} sin realizar. Una fila por persona; se muestra su evaluación más reciente.`;
+      document.getElementById('tablaCursoExplorador').innerHTML=gruposCursoExplorador.slice(inicio,inicio+FILAS_CURSO_EXPLORADOR).map((g,i)=>`<tr><td>${escaparHtml(g.nombre)}</td><td>${escaparHtml(g.numero_empleado)}</td><td>${g.pendiente?'—':escaparHtml(g.modalidad)}</td><td>${g.pendiente?'—':formatearCalificacion(g.ultimo)}</td><td>${g.pendiente?'<span class="estado-pendiente-curso">SIN REALIZAR</span>':'<span class="estado-realizado-curso">REALIZADO</span> '+obtenerEtiquetaEstado(Number(g.ultimo.aprobado)===1)}</td><td>${g.pendiente?'—':formatearFecha(g.ultimo.fecha)}</td><td>${g.pendiente?'<span class="sin-registro-curso">Sin evaluación registrada</span>':`<button type="button" class="boton-historial" data-detalle-explorador="${inicio+i}">Ver historial ↓</button>`}</td></tr>`).join('')||'<tr><td colspan="7">No hay personas con este estado en el servicio.</td></tr>';
+      document.getElementById('contadorCursoExplorador').textContent=`${total?inicio+1:0}–${Math.min(inicio+FILAS_CURSO_EXPLORADOR,total)} de ${total} personas · Página ${paginaCursoExplorador} de ${paginas}`;
+      document.getElementById('cursoPaginaAnterior').disabled=paginaCursoExplorador<=1;
+      document.getElementById('cursoPaginaSiguiente').disabled=paginaCursoExplorador>=paginas;
+      document.querySelectorAll('[data-detalle-explorador]').forEach(b=>b.addEventListener('click',async()=>{
+        const grupo=gruposCursoExplorador[Number(b.dataset.detalleExplorador)];if(!grupo||grupo.pendiente)return;
+        filtroServicio.value=grupo.servicio;filtroCurso.value=cursoExplorador;filtroModalidad.value=grupo.modalidad;filtroEstado.value='';buscador.value=grupo.numero_empleado;aplicarFiltros();
         const indice=gruposFiltrados.findIndex(g=>g.clave===grupo.clave);
         if(indice>=0){paginaActual=Math.floor(indice/TAMANO_PAGINA)+1;renderizarTabla();await alternarHistorial(indice);}
-        document.querySelector(".panel-tabla").scrollIntoView({behavior:movimientoReducido.matches?"auto":"smooth",block:"start"});
+        document.querySelector('.panel-tabla').scrollIntoView({behavior:movimientoReducido.matches?'auto':'smooth',block:'start'});
       }));
     }
+
     function mostrarVistaGeneralWalmart(soloServicio=false) {
       filtroServicio.value=soloServicio?servicioExplorador:"";filtroCurso.value="";filtroModalidad.value="";filtroEstado.value="";buscador.value="";aplicarFiltros();
       document.getElementById("vistaGeneralWalmart").scrollIntoView({behavior:movimientoReducido.matches?"auto":"smooth",block:"start"});
@@ -3128,11 +3144,13 @@ controlVideoLogin.setAttribute("aria-pressed", String(videoPausadoUsuario));
     window.addEventListener('storage',e=>{if(e.key==='walmart-tema')aplicarTemaWalmart(e.newValue==='oscuro'?'oscuro':'claro');});
     aplicarTemaWalmart(document.documentElement.dataset.tema);
 
+    document.getElementById('estadoPersonalCurso').addEventListener('change',e=>{estadoCursoExplorador=e.target.value;paginaCursoExplorador=1;renderizarResultadosExplorador();});
     verificarSesion();
   </script>
 
 </body>
 </html>
+
 
 
 
