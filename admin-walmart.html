@@ -1483,6 +1483,14 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
 @media(max-width:1200px){#panelPrincipal .controles{grid-template-columns:repeat(4,minmax(0,1fr))}#buscador{grid-column:span 2}.resumen-kpis{grid-template-columns:repeat(3,1fr)}}@media(max-width:900px){.analitica-grid{grid-template-columns:1fr}.resumen-kpis{grid-template-columns:repeat(2,1fr)}#panelPrincipal .controles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.resumen-kpis{gap:8px}.kpi-ejecutivo{padding:14px}.kpi-ejecutivo strong{font-size:25px}#panelPrincipal .resumen-visual{grid-template-columns:1fr}#panelPrincipal .grafica-bloque{display:none}#panelPrincipal .controles{grid-template-columns:1fr}#buscador{grid-column:auto}.paginacion-walmart{align-items:flex-start;flex-direction:column}}
 
   .grafica-pastel.sin-resultados{background:#e5ecf1!important}
+
+/* Navegación visual por servicio */
+.explorador-walmart{margin:20px 0 28px}.explorador-portada{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:center}.explorador-intro h2{font-size:28px;line-height:1.15;color:#17364c;letter-spacing:-.6px;margin:10px 0 14px}.explorador-intro p{font-size:13px;line-height:1.7;color:#6a7d8c}.explorador-etiqueta{color:#8b6b28;font-size:10px;letter-spacing:1.6px;font-weight:750}.explorador-intro .boton{margin-top:18px}
+.servicios-ventana{min-width:0}.servicios-carrusel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 3px 14px;overscroll-behavior-inline:contain}.servicios-carrusel::-webkit-scrollbar{display:none}.servicio-portada{position:relative;isolation:isolate;flex:0 0 clamp(240px,28vw,300px);height:335px;border:2px solid transparent;border-radius:22px;padding:0;overflow:hidden;scroll-snap-align:start;cursor:pointer;text-align:left;background:#c8e4eb;transition:transform .2s,border-color .2s,box-shadow .2s}.servicio-portada:hover{transform:translateY(-3px);box-shadow:0 12px 28px #183d531a}.servicio-portada[aria-pressed=true]{border-color:#1e6d8c;box-shadow:0 0 0 3px #1e6d8c20}.servicio-ilustracion{position:absolute;inset:0;width:100%;height:100%}.servicio-portada .servicio-titulo{position:absolute;left:16px;right:16px;bottom:16px;padding:17px 18px;border-radius:13px;background:#ffffffed;color:#19364a;box-shadow:0 3px 12px #163c4510}.servicio-titulo b{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;line-height:1.35}.servicio-titulo small{display:block;margin-top:7px;font-size:11px;color:#637c8b}.servicio-flecha{font-size:22px;font-weight:400}.carrusel-navegacion{display:flex;gap:18px;justify-content:center;align-items:center;margin-top:6px}.carrusel-navegacion>button{width:38px;height:38px;border:1px solid #dbe4eb;background:#fff;color:#24465b;border-radius:50%;font-size:20px;cursor:pointer;box-shadow:0 3px 12px #163c4510}.carrusel-puntos{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.carrusel-puntos button{width:9px;height:9px;padding:0;border:0;border-radius:20px;background:#d6e0e8;cursor:pointer;transition:width .2s,background .2s}.carrusel-puntos button[aria-pressed=true]{width:26px;background:#267293}
+.seleccion-servicio{margin-top:24px;padding:22px;border:1px solid #d9e4eb;border-radius:16px;background:#fff}.seleccion-encabezado{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}.seleccion-encabezado h3{color:#183b52;font-size:19px;margin:4px 0}.seleccion-encabezado p{font-size:12px;color:#6b8190}.lista-cursos-explorador{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.curso-explorador{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid #dbe5ec;border-radius:12px;background:#f8fafc;text-align:left;cursor:pointer;animation:entradaCurso .35s ease both}.curso-explorador:nth-child(3n+2){animation-delay:.05s}.curso-explorador:nth-child(3n){animation-delay:.1s}.curso-explorador:hover,.curso-explorador[aria-pressed=true]{border-color:#2b7a98;background:#edf6fa}.curso-numero{display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;background:#e2edf3;border-radius:9px;font-size:11px;color:#2c647c;font-weight:750}.curso-explorador b{display:block;color:#234459;font-size:12px;line-height:1.4}.curso-explorador small{display:block;margin-top:5px;color:#6e8594;font-size:10px}.curso-porcentaje{margin-left:auto;color:#2e7c71;font-size:14px;font-weight:750}.resultados-curso-explorador{margin-top:20px;border-top:1px solid #e1e9ef;padding-top:18px;animation:entradaCurso .3s ease}.resultados-curso-explorador h4{font-size:15px;color:#193e55;margin-bottom:6px}.resultados-curso-explorador>p{font-size:12px;color:#6b8190;margin-bottom:14px}.tabla-explorador{overflow:auto;border:1px solid #dde6ed;border-radius:10px}.tabla-explorador table{width:100%;border-collapse:collapse;min-width:760px;font-size:12px}.tabla-explorador th{background:#edf4f8;color:#527185;padding:11px 14px;text-align:left;font-size:10px;letter-spacing:.3px}.tabla-explorador td{padding:12px 14px;border-top:1px solid #e7edf2;color:#345367}.tabla-explorador .boton-historial{white-space:nowrap}.resultados-explorador-pie{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px;font-size:11px;color:#6c8393}.resultados-explorador-pie button{border:1px solid #cddce6;border-radius:7px;padding:7px 11px;background:#fff;color:#2e5970;cursor:pointer}.resultados-explorador-pie button:disabled{opacity:.4;cursor:default}.encabezado-vista-general{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:26px 0 14px;border-top:1px solid #d7e2ea;padding-top:23px}.encabezado-vista-general h2{font-size:20px;color:#1e4259}.encabezado-vista-general p{font-size:12px;color:#728796;margin-top:5px}.explorador-vacio{padding:22px;color:#728796;font-size:13px;border:1px dashed #ccdae4;border-radius:12px}
+@keyframes entradaCurso{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1050px){.explorador-portada{grid-template-columns:215px minmax(0,1fr)}.lista-cursos-explorador{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.explorador-portada{grid-template-columns:1fr}.explorador-intro h2{font-size:25px}.servicio-portada{flex-basis:78%;max-width:310px;height:300px}.lista-cursos-explorador{grid-template-columns:1fr}.seleccion-servicio{padding:16px}.seleccion-encabezado,.encabezado-vista-general{align-items:flex-start;flex-direction:column}.resultados-explorador-pie{align-items:flex-start;flex-direction:column}}@media(prefers-reduced-motion:reduce){.curso-explorador,.resultados-curso-explorador{animation:none}.servicio-portada,.carrusel-puntos button{transition:none}}
+
   </style>
 </head>
 
@@ -1569,6 +1577,19 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
       </div>
     </header>
 
+
+<section class="explorador-walmart" aria-label="Explorar servicios Walmart">
+ <div class="explorador-portada">
+  <div class="explorador-intro"><span class="explorador-etiqueta">WALMART · CAPACITACIÓN</span><h2>Un servicio.<br>Todos sus resultados.</h2><p>Elige un servicio y después un curso para consultar el desempeño de su personal.</p><button id="explorarTodo" class="boton boton-secundario" type="button">Visualizar todo ↓</button></div>
+  <div class="servicios-ventana"><div id="serviciosCarrusel" class="servicios-carrusel" role="group" aria-label="Servicios Walmart"><p class="explorador-vacio">Cargando servicios…</p></div><div class="carrusel-navegacion"><button id="servicioAnterior" type="button" aria-label="Servicios anteriores">‹</button><div id="serviciosPuntos" class="carrusel-puntos" aria-label="Elegir servicio"></div><button id="servicioSiguiente" type="button" aria-label="Servicios siguientes">›</button></div></div>
+ </div>
+ <section id="seleccionServicio" class="seleccion-servicio oculto" aria-labelledby="nombreServicioElegido">
+  <div class="seleccion-encabezado"><div><span class="explorador-etiqueta">CURSOS CON RESULTADOS</span><h3 id="nombreServicioElegido"></h3><p id="resumenServicioElegido"></p></div><button id="verServicioCompleto" class="boton boton-secundario" type="button">Ver todo el servicio ↓</button></div>
+  <div id="listaCursosExplorador" class="lista-cursos-explorador"></div>
+  <div id="resultadosCursoExplorador" class="resultados-curso-explorador oculto"><h4 id="nombreCursoElegido"></h4><p id="resumenCursoElegido" aria-live="polite"></p><div class="tabla-explorador"><table><thead><tr><th>Colaborador</th><th>No. empleado</th><th>Modalidad</th><th>Calificación</th><th>Estado</th><th>Última fecha</th><th>Detalle</th></tr></thead><tbody id="tablaCursoExplorador"></tbody></table></div><div class="resultados-explorador-pie"><span id="contadorCursoExplorador" aria-live="polite"></span><div><button id="cursoPaginaAnterior" type="button">Anterior</button> <button id="cursoPaginaSiguiente" type="button">Siguiente</button></div></div></div>
+ </section>
+</section>
+<section id="vistaGeneralWalmart" class="encabezado-vista-general"><div><h2>Vista general de Walmart</h2><p>Todos los servicios y cursos. Conserva los filtros, el historial y la exportación.</p></div><button id="restablecerVistaGeneral" class="boton boton-secundario" type="button">Mostrar todos los resultados</button></section>
 <section class="resumen-kpis" aria-label="Resumen de capacitación">
 <article class="kpi-ejecutivo"><small>PERSONAL ACTIVO WALMART</small><strong id="kpiPersonal">—</strong><span>Plantilla completa</span></article>
 <article class="kpi-ejecutivo"><small>CON EVALUACIONES</small><strong id="kpiParticipacion">—</strong><span id="kpiParticipacionNota">De la plantilla activa</span></article>
@@ -2680,6 +2701,7 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
           : [];
 
         gruposOriginales = crearGrupos(resultadosOriginales);
+        renderizarExploradorServicios();
 
         llenarFiltros();
         actualizarUltimaActualizacion();
@@ -2690,6 +2712,7 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
         resultadosOriginales = [];
         gruposOriginales = [];
         gruposFiltrados = [];
+        renderizarExploradorServicios();
         document.getElementById("coberturaWalmart").textContent = "No fue posible actualizar la plantilla y sus resultados.";
         document.getElementById("sinEvaluacionWalmart").textContent = "Información no disponible.";
 
@@ -2931,11 +2954,96 @@ controlVideoLogin.setAttribute("aria-pressed", String(videoPausadoUsuario));
     document.getElementById("paginaAnterior").addEventListener("click",()=>{if(paginaActual>1){paginaActual--;grupoHistorialAbierto=null;renderizarTabla();}});
     document.getElementById("paginaSiguiente").addEventListener("click",()=>{if(paginaActual*TAMANO_PAGINA<gruposFiltrados.length){paginaActual++;grupoHistorialAbierto=null;renderizarTabla();}});
 
+    let serviciosExplorador = [];
+    let servicioExplorador = "";
+    let cursoExplorador = "";
+    let paginaCursoExplorador = 1;
+    const FILAS_CURSO_EXPLORADOR = 10;
+    let gruposCursoExplorador = [];
+    function imagenServicioWalmart(indice) {
+      const paletas = [["#c7e8dc","#54ad90","#174c55"],["#f7dfcc","#db9a75","#714d58"],["#cce5f6","#73b6d6","#224a7b"],["#e1daf3","#9b8dc9","#4f4e79"],["#f5e9bd","#d4b15f","#716241"],["#d3e7e6","#74b2ae","#325d70"],["#ead9e3","#ba8baf","#614d77"]];
+      const [fondo,medio,oscuro]=paletas[indice%paletas.length];
+      let ventanas="";
+      for(let fila=0;fila<5;fila++)for(let col=0;col<4;col++)ventanas+=`<rect x="${94+col*26}" y="${86+fila*25}" width="13" height="13" rx="3" fill="#fff" opacity="${(fila+col)%3===0?.8:.35}"/>`;
+      return `<svg class="servicio-ilustracion" viewBox="0 0 300 335" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de un edificio corporativo"><rect width="300" height="335" fill="${fondo}"/><circle cx="256" cy="51" r="55" fill="#fff" opacity=".24"/><circle cx="28" cy="270" r="90" fill="${medio}" opacity=".18"/><path d="M-20 240L300 154V335H-20Z" fill="${medio}" opacity=".2"/><ellipse cx="157" cy="237" rx="107" ry="22" fill="${oscuro}" opacity=".13"/><path d="M75 75L186 47L226 69L116 97Z" fill="${medio}"/><path d="M186 47L226 69V218L186 236Z" fill="${oscuro}"/><rect x="75" y="75" width="111" height="161" rx="7" fill="${medio}"/>${ventanas}<path d="M134 236V211Q134 201 145 201H159Q169 201 169 211V236" fill="${oscuro}"/><path d="M222 127l34 13v32c0 22-20 38-34 45-14-7-34-23-34-45v-32z" fill="#fff" opacity=".94"/><path d="M206 169l11 11 21-25" fill="none" stroke="${oscuro}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49" cy="204" r="19" fill="${oscuro}" opacity=".75"/><path d="M49 213v24" stroke="${oscuro}" stroke-width="6" stroke-linecap="round"/></svg>`;
+    }
+    function renderizarExploradorServicios() {
+      serviciosExplorador=[...new Set([...participantesWalmart.map(p=>p.servicio),...gruposOriginales.map(g=>g.servicio)].filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
+      const carrusel=document.getElementById("serviciosCarrusel");
+      carrusel.innerHTML=serviciosExplorador.length?serviciosExplorador.map((servicio,i)=>{
+        const grupos=gruposOriginales.filter(g=>g.servicio===servicio);
+        const cursos=new Set(grupos.map(g=>g.curso)).size;
+        const personas=new Set(participantesWalmart.filter(p=>p.servicio===servicio).map(p=>String(p.numero_empleado))).size;
+        return `<button class="servicio-portada" type="button" data-servicio-explorador="${i}" aria-pressed="${servicio===servicioExplorador}">${imagenServicioWalmart(i)}<span class="servicio-titulo"><b>${escaparHtml(servicio)}<span class="servicio-flecha" aria-hidden="true">→</span></b><small>${cursos} cursos con resultados · ${personas} colaboradores activos</small></span></button>`;
+      }).join(""):'<p class="explorador-vacio">No hay servicios disponibles para mostrar.</p>';
+      document.getElementById("serviciosPuntos").innerHTML=serviciosExplorador.map((servicio,i)=>`<button type="button" data-punto-servicio="${i}" aria-label="Elegir ${escaparHtml(servicio)}" aria-pressed="${servicio===servicioExplorador}"></button>`).join("");
+      carrusel.querySelectorAll("[data-servicio-explorador]").forEach(b=>b.addEventListener("click",()=>elegirServicioExplorador(Number(b.dataset.servicioExplorador))));
+      document.querySelectorAll("[data-punto-servicio]").forEach(b=>b.addEventListener("click",()=>{const i=Number(b.dataset.puntoServicio);elegirServicioExplorador(i);carrusel.querySelectorAll("[data-servicio-explorador]")[i].scrollIntoView({behavior:movimientoReducido.matches?"auto":"smooth",block:"nearest",inline:"start"});}));
+      document.getElementById("servicioAnterior").disabled=serviciosExplorador.length<2;
+      document.getElementById("servicioSiguiente").disabled=serviciosExplorador.length<2;
+      if(servicioExplorador&&serviciosExplorador.includes(servicioExplorador))renderizarCursosExplorador();
+      else{servicioExplorador="";cursoExplorador="";document.getElementById("seleccionServicio").classList.add("oculto");}
+    }
+    function elegirServicioExplorador(indice) {
+      if(!serviciosExplorador[indice])return;
+      servicioExplorador=serviciosExplorador[indice];cursoExplorador="";paginaCursoExplorador=1;
+      document.querySelectorAll("[data-servicio-explorador]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.servicioExplorador)===indice)));
+      document.querySelectorAll("[data-punto-servicio]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.puntoServicio)===indice)));
+      renderizarCursosExplorador();
+    }
+    function renderizarCursosExplorador() {
+      const grupos=gruposOriginales.filter(g=>g.servicio===servicioExplorador);
+      const cursos=[...new Set(grupos.map(g=>g.curso))].sort((a,b)=>a.localeCompare(b,"es"));
+      document.getElementById("seleccionServicio").classList.remove("oculto");
+      document.getElementById("nombreServicioElegido").textContent=servicioExplorador;
+      document.getElementById("resumenServicioElegido").textContent=`${cursos.length} cursos con evaluaciones registradas. Selecciona uno para consultar al personal.`;
+      document.getElementById("listaCursosExplorador").innerHTML=cursos.length?cursos.map((curso,i)=>{
+        const datos=grupos.filter(g=>g.curso===curso),aprobados=datos.filter(g=>Number(g.ultimo.aprobado)===1).length;
+        return `<button class="curso-explorador" type="button" data-curso-explorador="${i}" aria-pressed="${curso===cursoExplorador}"><span class="curso-numero">${String(i+1).padStart(2,"0")}</span><span><b>${escaparHtml(curso)}</b><small>${new Set(datos.map(g=>String(g.numero_empleado))).size} colaboradores con resultados</small></span><span class="curso-porcentaje">${obtenerPorcentaje(aprobados,datos.length)}%</span></button>`;
+      }).join(""):'<p class="explorador-vacio">Este servicio aún no tiene evaluaciones registradas.</p>';
+      document.querySelectorAll("[data-curso-explorador]").forEach(b=>b.addEventListener("click",()=>{cursoExplorador=cursos[Number(b.dataset.cursoExplorador)];paginaCursoExplorador=1;renderizarCursosExplorador();}));
+      if(cursoExplorador&&cursos.includes(cursoExplorador))renderizarResultadosExplorador();
+      else{cursoExplorador="";document.getElementById("resultadosCursoExplorador").classList.add("oculto");}
+    }
+    function renderizarResultadosExplorador() {
+      gruposCursoExplorador=gruposOriginales.filter(g=>g.servicio===servicioExplorador&&g.curso===cursoExplorador);
+      const total=gruposCursoExplorador.length,paginas=Math.max(1,Math.ceil(total/FILAS_CURSO_EXPLORADOR));
+      paginaCursoExplorador=Math.min(paginaCursoExplorador,paginas);
+      const inicio=(paginaCursoExplorador-1)*FILAS_CURSO_EXPLORADOR;
+      document.getElementById("resultadosCursoExplorador").classList.remove("oculto");
+      document.getElementById("nombreCursoElegido").textContent=cursoExplorador;
+      const aprobados=gruposCursoExplorador.filter(g=>Number(g.ultimo.aprobado)===1).length;
+      document.getElementById("resumenCursoElegido").textContent=`${servicioExplorador} · ${aprobados}/${total} resultados aprobados (${obtenerPorcentaje(aprobados,total)}%). Último intento por persona, curso y modalidad.`;
+      document.getElementById("tablaCursoExplorador").innerHTML=gruposCursoExplorador.slice(inicio,inicio+FILAS_CURSO_EXPLORADOR).map((g,i)=>`<tr><td>${escaparHtml(g.nombre)}</td><td>${escaparHtml(g.numero_empleado)}</td><td>${escaparHtml(g.modalidad)}</td><td>${formatearCalificacion(g.ultimo)}</td><td>${obtenerEtiquetaEstado(Number(g.ultimo.aprobado)===1)}</td><td>${formatearFecha(g.ultimo.fecha)}</td><td><button type="button" class="boton-historial" data-detalle-explorador="${inicio+i}">Ver historial ↓</button></td></tr>`).join("");
+      document.getElementById("contadorCursoExplorador").textContent=`${total?inicio+1:0}–${Math.min(inicio+FILAS_CURSO_EXPLORADOR,total)} de ${total} resultados · Página ${paginaCursoExplorador} de ${paginas}`;
+      document.getElementById("cursoPaginaAnterior").disabled=paginaCursoExplorador<=1;
+      document.getElementById("cursoPaginaSiguiente").disabled=paginaCursoExplorador>=paginas;
+      document.querySelectorAll("[data-detalle-explorador]").forEach(b=>b.addEventListener("click",async()=>{
+        const grupo=gruposCursoExplorador[Number(b.dataset.detalleExplorador)];
+        filtroServicio.value=servicioExplorador;filtroCurso.value=cursoExplorador;filtroModalidad.value=grupo.modalidad;filtroEstado.value="";buscador.value=grupo.numero_empleado;aplicarFiltros();
+        const indice=gruposFiltrados.findIndex(g=>g.clave===grupo.clave);
+        if(indice>=0){paginaActual=Math.floor(indice/TAMANO_PAGINA)+1;renderizarTabla();await alternarHistorial(indice);}
+        document.querySelector(".panel-tabla").scrollIntoView({behavior:movimientoReducido.matches?"auto":"smooth",block:"start"});
+      }));
+    }
+    function mostrarVistaGeneralWalmart(soloServicio=false) {
+      filtroServicio.value=soloServicio?servicioExplorador:"";filtroCurso.value="";filtroModalidad.value="";filtroEstado.value="";buscador.value="";aplicarFiltros();
+      document.getElementById("vistaGeneralWalmart").scrollIntoView({behavior:movimientoReducido.matches?"auto":"smooth",block:"start"});
+    }
+    document.getElementById("explorarTodo").addEventListener("click",()=>mostrarVistaGeneralWalmart());
+    document.getElementById("restablecerVistaGeneral").addEventListener("click",()=>mostrarVistaGeneralWalmart());
+    document.getElementById("verServicioCompleto").addEventListener("click",()=>mostrarVistaGeneralWalmart(true));
+    document.getElementById("servicioAnterior").addEventListener("click",()=>{const c=document.getElementById("serviciosCarrusel");c.scrollBy({left:-Math.max(260,c.clientWidth*.8),behavior:movimientoReducido.matches?"auto":"smooth"});});
+    document.getElementById("servicioSiguiente").addEventListener("click",()=>{const c=document.getElementById("serviciosCarrusel");c.scrollBy({left:Math.max(260,c.clientWidth*.8),behavior:movimientoReducido.matches?"auto":"smooth"});});
+    document.getElementById("cursoPaginaAnterior").addEventListener("click",()=>{if(paginaCursoExplorador>1){paginaCursoExplorador--;renderizarResultadosExplorador();}});
+    document.getElementById("cursoPaginaSiguiente").addEventListener("click",()=>{if(paginaCursoExplorador*FILAS_CURSO_EXPLORADOR<gruposCursoExplorador.length){paginaCursoExplorador++;renderizarResultadosExplorador();}});
+
     verificarSesion();
   </script>
 
 </body>
 </html>
+
 
 
 
