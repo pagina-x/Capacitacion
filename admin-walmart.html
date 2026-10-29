@@ -3062,19 +3062,69 @@ controlVideoLogin.setAttribute("aria-pressed", String(videoPausadoUsuario));
         const personas=new Set(participantesWalmart.filter(p=>p.servicio===servicio).map(p=>String(p.numero_empleado))).size;
         return `<button class="servicio-portada" type="button" data-servicio-explorador="${i}" aria-pressed="${servicio===servicioExplorador}">${imagenServicioWalmart(i)}<span class="servicio-titulo"><b>${escaparHtml(servicio)}<span class="servicio-flecha" aria-hidden="true">→</span></b><small>${cursos} cursos asignados · ${personas} colaboradores activos</small></span></button>`;
       }).join(""):'<p class="explorador-vacio">No hay servicios disponibles para mostrar.</p>';
-      document.getElementById("serviciosPuntos").innerHTML=serviciosExplorador.map((servicio,i)=>`<button type="button" data-punto-servicio="${i}" aria-label="Elegir ${escaparHtml(servicio)}" aria-pressed="${servicio===servicioExplorador}"></button>`).join("");
+      requestAnimationFrame(actualizarPuntosServicios);
       carrusel.querySelectorAll("[data-servicio-explorador]").forEach(b=>b.addEventListener("click",()=>elegirServicioExplorador(Number(b.dataset.servicioExplorador))));
-      document.querySelectorAll("[data-punto-servicio]").forEach(b=>b.addEventListener("click",()=>{const i=Number(b.dataset.puntoServicio);elegirServicioExplorador(i);carrusel.querySelectorAll("[data-servicio-explorador]")[i].scrollIntoView({behavior:movimientoReducido.matches?"auto":"smooth",block:"nearest",inline:"start"});}));
+
       document.getElementById("servicioAnterior").disabled=serviciosExplorador.length<2;
       document.getElementById("servicioSiguiente").disabled=serviciosExplorador.length<2;
       if(servicioExplorador&&serviciosExplorador.includes(servicioExplorador))renderizarCursosExplorador();
       else{servicioExplorador="";cursoExplorador="";document.getElementById("seleccionServicio").classList.add("oculto");}
     }
+    // Los puntos indican posiciones del carrusel; la selección de cursos es independiente.
+    let posicionesCarruselServicios = [];
+    function actualizarPuntosServicios() {
+      const carrusel = document.getElementById("serviciosCarrusel");
+      if (!carrusel.clientWidth) return;
+      const tarjetas = [...carrusel.querySelectorAll("[data-servicio-explorador]")];
+      const maximo = Math.max(0, carrusel.scrollWidth - carrusel.clientWidth);
+      const borde = carrusel.getBoundingClientRect().left + carrusel.clientLeft;
+      const posiciones = [];
+      tarjetas.forEach(tarjeta => {
+        const izquierda = tarjeta.getBoundingClientRect().left - borde + carrusel.scrollLeft;
+        const destino = Math.max(0, Math.min(maximo, izquierda - 3));
+        if (!posiciones.length || destino - posiciones[posiciones.length - 1] > 1) posiciones.push(destino);
+      });
+      posicionesCarruselServicios = posiciones;
+      const puntos = document.getElementById("serviciosPuntos");
+      if (puntos.children.length !== posiciones.length) {
+        puntos.innerHTML = posiciones.map((_, i) => `<button type="button" data-punto-servicio="${i}" aria-label="Ir a posición ${i + 1} de ${posiciones.length}" aria-pressed="false"></button>`).join("");
+      }
+      let activo = 0;
+      posiciones.forEach((posicion, i) => {
+        if (Math.abs(posicion - carrusel.scrollLeft) < Math.abs(posiciones[activo] - carrusel.scrollLeft)) activo = i;
+      });
+      [...puntos.children].forEach((punto, i) => {
+        punto.setAttribute("aria-pressed", String(i === activo));
+        if (i === activo) punto.setAttribute("aria-current", "true");
+        else punto.removeAttribute("aria-current");
+      });
+      document.getElementById("servicioAnterior").disabled = maximo <= 1 || carrusel.scrollLeft <= 1;
+      document.getElementById("servicioSiguiente").disabled = maximo <= 1 || carrusel.scrollLeft >= maximo - 1;
+    }
+    const carruselServicios = document.getElementById("serviciosCarrusel");
+    let actualizacionCarruselPendiente = false;
+    function programarPuntosServicios() {
+      if (actualizacionCarruselPendiente) return;
+      actualizacionCarruselPendiente = true;
+      requestAnimationFrame(() => {
+        actualizacionCarruselPendiente = false;
+        actualizarPuntosServicios();
+      });
+    }
+    carruselServicios.addEventListener("scroll", programarPuntosServicios, { passive: true });
+    window.addEventListener("resize", programarPuntosServicios);
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(programarPuntosServicios).observe(carruselServicios);
+    document.getElementById("serviciosPuntos").addEventListener("click", evento => {
+      const punto = evento.target.closest("[data-punto-servicio]");
+      if (!punto) return;
+      const izquierda = posicionesCarruselServicios[Number(punto.dataset.puntoServicio)];
+      if (izquierda === undefined) return;
+      carruselServicios.scrollTo({ left: izquierda, behavior: movimientoReducido.matches ? "auto" : "smooth" });
+    });
     function elegirServicioExplorador(indice) {
       if(!serviciosExplorador[indice])return;
       servicioExplorador=serviciosExplorador[indice];cursoExplorador="";paginaCursoExplorador=1;estadoCursoExplorador="todos";
       document.querySelectorAll("[data-servicio-explorador]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.servicioExplorador)===indice)));
-      document.querySelectorAll("[data-punto-servicio]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.puntoServicio)===indice)));
       renderizarCursosExplorador();
     }
     function renderizarCursosExplorador() {
