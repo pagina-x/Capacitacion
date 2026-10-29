@@ -7,6 +7,9 @@
 
   <title>Walmart | Seguimiento de capacitación</title>
 
+  <script nonce="__CSP_NONCE__">
+    (()=>{let tema='claro';try{tema=localStorage.getItem('walmart-tema')==='oscuro'?'oscuro':'claro';}catch(e){}document.documentElement.dataset.tema=tema;})();
+  </script>
   <style nonce="__CSP_NONCE__">
     :root {
       --ink: #0b1824;
@@ -1493,10 +1496,48 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
 
     progress.avance-real{display:block;appearance:none;width:100%;height:6px;border:0;border-radius:8px;overflow:hidden;background:#e1e9ef}progress.avance-real::-webkit-progress-bar{background:#e1e9ef}progress.avance-real::-webkit-progress-value{background:#258476}progress.avance-real::-moz-progress-bar{background:#258476}
     .nota-participacion{padding:14px 18px;border:1px solid #d8e3eb;border-radius:10px;background:#fff;color:#38576b;font-size:12px;margin-bottom:16px;line-height:1.5}
+
+/* Selector de tema: preferencia local, sin afectar datos ni acceso. */
+.cambio-tema{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:36px;padding:7px 11px;border:1px solid #8fa5b54d;border-radius:24px;background:#ffffff0a;color:#e5edf3;font:inherit;font-size:11px;font-weight:650;cursor:pointer;white-space:nowrap}
+.cambio-tema:hover{background:#ffffff15}.tema-pista{position:relative;display:inline-block;width:32px;height:18px;border:1px solid #aec0cb80;border-radius:18px;background:#667b8a}.tema-pista::after{content:'';position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .18s}.cambio-tema[aria-checked=true] .tema-pista{background:#327d9b;border-color:#66b5cc}.cambio-tema[aria-checked=true] .tema-pista::after{transform:translateX(14px)}
+.tema-login{display:none;position:fixed;top:20px;right:24px;z-index:5;background:#0c1b29cc;backdrop-filter:blur(10px)}body.login-vista .tema-login{display:inline-flex}
+:root[data-tema=oscuro]{color-scheme:dark;--paper:#112232;--canvas:#08131f;--surface:#142b3d;--ink:#e5eef5;--ink-2:#d3e4f0;--ink-3:#8cbcd5;--muted:#b3c4d0;--muted-2:#9eb1c0;--line:#2d4559;--line-strong:#3e5a71;--green:#53bb96;--red:#ec8e98;--green-soft:#173d35;--red-soft:#452734}
+:root[data-tema=oscuro] body:not(.login-vista){background:#08131f;color:#e5eef5}
+:root[data-tema=oscuro] #panelPrincipal .encabezado{background:#102638;border-color:#284255}
+:root[data-tema=oscuro] #panelPrincipal .kpi-ejecutivo,:root[data-tema=oscuro] #panelPrincipal .plantilla-detalle,:root[data-tema=oscuro] #panelPrincipal .filtros-globales,:root[data-tema=oscuro] #panelPrincipal .panel-servicios-banner,:root[data-tema=oscuro] #panelPrincipal .panel-cursos,:root[data-tema=oscuro] #panelPrincipal .panel-tabla,:root[data-tema=oscuro] #panelPrincipal .seleccion-servicio,:root[data-tema=oscuro] #panelPrincipal .nota-participacion{background:#112232;border-color:#2c4356;color:#dce8f1}
+:root[data-tema=oscuro] #panelPrincipal .controles{background:#112232}
+:root[data-tema=oscuro] #panelPrincipal .campo-control{background:#0c1c2b;color:#e2edf5;border-color:#3b5367}
+:root[data-tema=oscuro] #panelPrincipal .campo-control::placeholder{color:#9aafbf}
+:root[data-tema=oscuro] #panelPrincipal .boton-principal{background:#246984;border-color:#408ba6;color:#fff}
+:root[data-tema=oscuro] #panelPrincipal .boton-secundario,:root[data-tema=oscuro] #panelPrincipal .boton-historial,:root[data-tema=oscuro] #panelPrincipal .paginacion-walmart button,:root[data-tema=oscuro] #panelPrincipal .resultados-explorador-pie button,:root[data-tema=oscuro] #panelPrincipal .carrusel-navegacion>button{background:#163449;color:#d5e8f4;border-color:#3b586e}
+:root[data-tema=oscuro] #panelPrincipal h2,:root[data-tema=oscuro] #panelPrincipal h3,:root[data-tema=oscuro] #panelPrincipal h4,:root[data-tema=oscuro] #panelPrincipal .kpi-ejecutivo strong,:root[data-tema=oscuro] #panelPrincipal .servicio-info strong,:root[data-tema=oscuro] #panelPrincipal .curso-explorador b{color:#e0edf6}
+:root[data-tema=oscuro] #panelPrincipal .kpi-ejecutivo.atencion strong{color:#e7bc7f}
+:root[data-tema=oscuro] #panelPrincipal .kpi-ejecutivo small,:root[data-tema=oscuro] #panelPrincipal .kpi-ejecutivo span,:root[data-tema=oscuro] #panelPrincipal .explorador-intro p,:root[data-tema=oscuro] #panelPrincipal .seleccion-encabezado p,:root[data-tema=oscuro] #panelPrincipal .encabezado-vista-general p,:root[data-tema=oscuro] #panelPrincipal .resultados-curso-explorador>p,:root[data-tema=oscuro] #panelPrincipal .curso-explorador small,:root[data-tema=oscuro] #panelPrincipal .nota-metricas,:root[data-tema=oscuro] #panelPrincipal .nota-final,:root[data-tema=oscuro] #panelPrincipal .servicio-detalle,:root[data-tema=oscuro] #panelPrincipal .filtros-titulo,:root[data-tema=oscuro] #panelPrincipal .curso-resumen .servicio-info span{color:#a7bdcd}
+:root[data-tema=oscuro] #panelPrincipal .servicio-item[data-servicio],:root[data-tema=oscuro] #panelPrincipal .curso-resumen,:root[data-tema=oscuro] #panelPrincipal .curso-explorador{background:#142b3c;border-color:#304b60;color:#dce8f1}
+:root[data-tema=oscuro] #panelPrincipal .servicio-item[data-servicio]:hover,:root[data-tema=oscuro] #panelPrincipal .curso-resumen:hover,:root[data-tema=oscuro] #panelPrincipal .curso-explorador:hover,:root[data-tema=oscuro] #panelPrincipal .curso-explorador[aria-pressed=true]{background:#1a394c;border-color:#619eb8}
+:root[data-tema=oscuro] #panelPrincipal .servicio-porcentaje,:root[data-tema=oscuro] #panelPrincipal .curso-porcentaje{color:#75c8bb}
+:root[data-tema=oscuro] #panelPrincipal .curso-numero{background:#24495e;color:#bcdeef}
+:root[data-tema=oscuro] #panelPrincipal .servicio-portada .servicio-titulo{background:#0e2539ed;color:#e4eff7}:root[data-tema=oscuro] #panelPrincipal .servicio-titulo small{color:#b1c9d8}
+:root[data-tema=oscuro] #panelPrincipal .tabla-contenedor,:root[data-tema=oscuro] #panelPrincipal table{background:#112232}
+:root[data-tema=oscuro] #panelPrincipal thead th{background:#18354a;color:#bbd2e3;border-color:#304b60}
+:root[data-tema=oscuro] #panelPrincipal tbody td{background:#112232;color:#d1e1ec;border-color:#263e52}
+:root[data-tema=oscuro] #panelPrincipal tbody tr:nth-child(even) td{background:#152b3d}
+:root[data-tema=oscuro] #panelPrincipal .celda-nombre{color:#e0edf6}
+:root[data-tema=oscuro] #panelPrincipal .pie-tabla,:root[data-tema=oscuro] #panelPrincipal .paginacion-walmart{background:#102334;color:#b0c5d5;border-color:#2c4356}
+:root[data-tema=oscuro] #panelPrincipal .badge{color:#c4dbea}:root[data-tema=oscuro] #panelPrincipal .badge-aprobado{background:#183d34;color:#8ee0bb}:root[data-tema=oscuro] #panelPrincipal .badge-no-aprobado{background:#442b38;color:#ffb2bd}
+:root[data-tema=oscuro] #panelPrincipal .grafica-pastel::after{background:#112232}:root[data-tema=oscuro] #panelPrincipal .grafica-centro strong{color:#e0edf6}:root[data-tema=oscuro] #panelPrincipal .grafica-centro span,:root[data-tema=oscuro] #panelPrincipal .grafica-leyenda{color:#acc2d1}
+:root[data-tema=oscuro] #panelPrincipal progress.avance-real,:root[data-tema=oscuro] #panelPrincipal progress.avance-real::-webkit-progress-bar{background:#284355}:root[data-tema=oscuro] #panelPrincipal progress.avance-real::-webkit-progress-value{background:#59b7a2}:root[data-tema=oscuro] #panelPrincipal progress.avance-real::-moz-progress-bar{background:#59b7a2}
+:root[data-tema=oscuro] #panelPrincipal .panel-tabla>.panel-encabezado,:root[data-tema=oscuro] #panelPrincipal .resultados-curso-explorador,:root[data-tema=oscuro] #panelPrincipal .encabezado-vista-general,:root[data-tema=oscuro] #panelPrincipal .tabla-explorador{border-color:#2c4356}
+:root[data-tema=oscuro] #panelPrincipal .historial-contenedor{background:#142b3c;border-color:#345269;color:#d5e6f0}
+:root[data-tema=oscuro] #panelPrincipal .carrusel-puntos button{background:#405d72}:root[data-tema=oscuro] #panelPrincipal .carrusel-puntos button[aria-pressed=true]{background:#77bdd9}
+@media(max-width:620px){.tema-login{top:12px;right:14px}}
+@media(prefers-reduced-motion:reduce){.tema-pista::after{transition:none}}
+
   </style>
 </head>
 
 <body class="login-vista">
+<button class="cambio-tema tema-login" data-cambio-tema type="button" role="switch" aria-checked="false" aria-label="Tema oscuro"><span aria-hidden="true">☾</span><span>Tema oscuro</span><span class="tema-pista" aria-hidden="true"></span></button>
 <div class="login-video-fondo" aria-hidden="true"><video id="loginVideoFondo" autoplay muted loop playsinline preload="metadata" tabindex="-1"><source src="/media/walmart-login-loop.mp4?v=presencial-25d77c1" type="video/mp4"></video></div>
 <button id="controlVideoLogin" class="video-control" type="button" aria-pressed="false">Pausar animación</button>
 
@@ -1567,6 +1608,7 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
         </div>
 
         <div class="acciones-sesion">
+<button class="cambio-tema" data-cambio-tema type="button" role="switch" aria-checked="false" aria-label="Tema oscuro"><span aria-hidden="true">☾</span><span>Tema oscuro</span><span class="tema-pista" aria-hidden="true"></span></button>
           <div class="actualizacion">
             <strong>Información actualizada</strong>
             <span id="ultimaActualizacion">Cargando información...</span>
@@ -3076,11 +3118,22 @@ controlVideoLogin.setAttribute("aria-pressed", String(videoPausadoUsuario));
     document.getElementById("cursoPaginaAnterior").addEventListener("click",()=>{if(paginaCursoExplorador>1){paginaCursoExplorador--;renderizarResultadosExplorador();}});
     document.getElementById("cursoPaginaSiguiente").addEventListener("click",()=>{if(paginaCursoExplorador*FILAS_CURSO_EXPLORADOR<gruposCursoExplorador.length){paginaCursoExplorador++;renderizarResultadosExplorador();}});
 
+
+    function aplicarTemaWalmart(tema,guardar=false) {
+      const oscuro=tema==='oscuro';document.documentElement.dataset.tema=oscuro?'oscuro':'claro';
+      document.querySelectorAll('[data-cambio-tema]').forEach(b=>b.setAttribute('aria-checked',String(oscuro)));
+      if(guardar){try{localStorage.setItem('walmart-tema',oscuro?'oscuro':'claro');}catch(e){}}
+    }
+    document.querySelectorAll('[data-cambio-tema]').forEach(b=>b.addEventListener('click',()=>aplicarTemaWalmart(document.documentElement.dataset.tema==='oscuro'?'claro':'oscuro',true)));
+    window.addEventListener('storage',e=>{if(e.key==='walmart-tema')aplicarTemaWalmart(e.newValue==='oscuro'?'oscuro':'claro');});
+    aplicarTemaWalmart(document.documentElement.dataset.tema);
+
     verificarSesion();
   </script>
 
 </body>
 </html>
+
 
 
 
