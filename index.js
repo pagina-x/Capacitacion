@@ -1,4 +1,5 @@
 const crypto = require("crypto");
+const WALMART_PRESENCIAL = require("./walmart-presencial");
 const WALMART_PADRON = require("./walmart-padron");
 const PADRON_WALMART = require("./padron/walmart-2026-10-28.json");
 const CONTROL_ACCESOS = require("./control-accesos-evaluation");
@@ -2320,7 +2321,8 @@ app.get(["/api/admin/walmart/seguimiento", "/api/walmart/seguimiento"], requerir
  try {
   const [personas]=await pool.query('SELECT numero_empleado,nombre,servicio,activo FROM participantes WHERE activo=1');
   const plantilla=personas.filter(p=>CONTROL_ACCESOS.servicioPermitido(p.servicio));
-  const [resultados]=await pool.query('SELECT numero_empleado,curso,modalidad FROM resultados_capacitacion');
+  const [evaluaciones]=await pool.query('SELECT numero_empleado,curso,modalidad FROM resultados_capacitacion');
+  const resultados=WALMART_PRESENCIAL.combinar(evaluaciones,await WALMART_PRESENCIAL.listar(pool));
   const [catalogo]=await pool.query('SELECT nombre,slug FROM cursos_capacitacion WHERE activo=1 ORDER BY orden,nombre');
   for(const c of [{nombre:NET_VET_NOMBRE,slug:NET_VET_SLUG},{nombre:DIAMANTE_NOMBRE,slug:DIAMANTE_SLUG},{nombre:CENTRAL_DOCS_NOMBRE,slug:CENTRAL_DOCS_SLUG},{nombre:LA_NARANJA_NOMBRE,slug:LA_NARANJA_SLUG}])if(!catalogo.some(x=>normalizarNombre(x.nombre)===normalizarNombre(c.nombre)))catalogo.push(c);
   // Cursos presenciales históricos que no se publican en el catálogo e-learning.
@@ -3678,7 +3680,8 @@ app.get(
         );
 
       const soloWalmart = req.administrador.alcance === "walmart" || req.path.startsWith("/api/walmart/");
-      res.json(soloWalmart ? resultados.filter(r => CONTROL_ACCESOS.servicioPermitido(r.servicio)) : resultados);
+      const combinados=WALMART_PRESENCIAL.combinar(resultados,await WALMART_PRESENCIAL.listar(pool)).filter(r=>!curso||r.curso===curso);
+      res.json(soloWalmart ? combinados.filter(r => CONTROL_ACCESOS.servicioPermitido(r.servicio)) : combinados);
     } catch (error) {
       console.error(
         "Error al consultar resultados:",
@@ -3702,6 +3705,11 @@ app.get(
         req.params.id
       );
 
+      if(Number.isInteger(id)&&id<0){
+        const registro=(await WALMART_PRESENCIAL.listar(pool)).find(r=>r.id===id);
+        if(!registro||((req.administrador.alcance==='walmart'||req.path.startsWith('/api/walmart/'))&&!CONTROL_ACCESOS.servicioPermitido(registro.servicio)))return res.status(404).json({mensaje:'No se encontró la asistencia solicitada.'});
+        return res.json({...registro,respuestas_incorrectas:null,respuestas_completas:null});
+      }
       if (
         !Number.isInteger(id) ||
         id < 1
@@ -3776,6 +3784,8 @@ inicializarBase()
   .then(async () => {
     const resumenPadron = await WALMART_PADRON.sincronizarPadron(pool, PADRON_WALMART, CONTROL_ACCESOS.servicioPermitido);
     console.log("Sincronización padrón Walmart:", JSON.stringify(resumenPadron));
+    const resumenPresencial=await WALMART_PRESENCIAL.importar(pool);
+    console.log("Importación presencial Walmart:",JSON.stringify(resumenPresencial));
     app.listen(PORT, () => {
       console.log(
         `Servidor corriendo en el puerto ${PORT}.`
@@ -3802,6 +3812,7 @@ inicializarBase()
 
     process.exit(1);
   });
+
 
 
 

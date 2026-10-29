@@ -1585,7 +1585,7 @@
         <select id="filtroModalidad" class="campo-control">
           <option value="">Todas las modalidades</option>
           <option value="E-LEARNING">E-learning</option>
-          <option value="PRESENCIAL">Presencial</option>
+          <option value="PRESENCIAL">Curso presencial</option>
         </select>
 
         <select id="filtroCurso" class="campo-control">
@@ -1915,6 +1915,7 @@
 
     function formatearFecha(fechaOriginal) {
       if (!fechaOriginal) return "Sin fecha";
+      if(/^\d{4}-\d{2}-\d{2}$/.test(String(fechaOriginal)))return new Date(fechaOriginal+'T12:00:00').toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'});
 
       const fecha = new Date(fechaOriginal);
 
@@ -1964,6 +1965,7 @@
     }
 
     function formatearCalificacion(resultado) {
+      if(resultado.calificacion===null||resultado.calificacion===undefined)return 'Sin calificación registrada';
       const calificacion = Number(resultado.calificacion || 0);
       return `${formatearNumero(calificacion)} / ${obtenerEscala(resultado)}`;
     }
@@ -1989,7 +1991,7 @@
         .trim()
         .toUpperCase();
 
-      return `${numeroEmpleado}__${curso}__${modalidad}`;
+      return `${numeroEmpleado || resultado.identidad_presencial || resultado.nombre}__${curso}__${modalidad}`;
     }
 
     function crearGrupos(resultados) {
@@ -2026,7 +2028,7 @@
           // Para Azcapotzalco se presenta un solo intento por persona/curso.
           // Conservamos únicamente el resultado más reciente en la vista;
           // los registros históricos de la base no se eliminan.
-          if (esAzcapotzalco && historial.length > 1) {
+          if (esAzcapotzalco && historial.length > 1 && !historial.some(r=>r.origen==='lista-presencial')) {
             historial = [historial[historial.length - 1]];
           }
 
@@ -2113,7 +2115,7 @@
     }
 
     function actualizarResumen(grupos = gruposOriginales) {
-      const total = grupos.length;
+      const total = grupos.filter(g=>g.ultimo.aprobado!==null).length;
       const aprobados = grupos.filter(
         grupo => Number(grupo.ultimo.aprobado) === 1
       ).length;
@@ -2214,7 +2216,7 @@
         const coincideEstado =
           !estadoSeleccionado ||
           (estadoSeleccionado === "aprobado" && aprobado) ||
-          (estadoSeleccionado === "no-aprobado" && !aprobado);
+          (estadoSeleccionado === "no-aprobado" && grupo.ultimo.aprobado !== null && !aprobado);
 
         return (
           coincideBusqueda &&
@@ -2225,7 +2227,8 @@
       renderizarTabla();
     }
 
-    function obtenerEtiquetaEstado(aprobado) {
+    function obtenerEtiquetaEstado(aprobado,registro) {
+      if(registro?.origen==='lista-presencial'&&registro.aprobado===null)return '<span class="badge">ASISTENCIA REGISTRADA</span>';
       return aprobado
         ? `<span class="badge badge-aprobado">APROBADO</span>`
         : `<span class="badge badge-no-aprobado">NO APROBADO</span>`;
@@ -2257,6 +2260,7 @@
     }
 
     function renderizarDetalleErrores(resultado) {
+      if(resultado.origen==='lista-presencial')return `<strong>Curso presencial</strong><br>${escaparHtml(resultado.fuente)}<br>${escaparHtml(resultado.referencia)}${resultado.observaciones?'<br>'+escaparHtml(resultado.observaciones):''}${!resultado.numero_empleado?'<br>Número de empleado sin confirmar; no se creó acceso.':''}`;
       const detalle = detallesPorResultado.get(Number(resultado.id));
 
       if (!detalle || detalle.estado === "cargando") {
@@ -2335,7 +2339,7 @@
             <tr>
               <td><span class="dato-intento">${escaparHtml(resultado.intento_visible)}</span></td>
               <td class="calificacion">${formatearCalificacion(resultado)}</td>
-              <td>${obtenerEtiquetaEstado(aprobado)}</td>
+              <td>${obtenerEtiquetaEstado(aprobado,resultado)}</td>
               <td>${formatearFecha(resultado.fecha)}</td>
               <td>
                 <span class="respuestas-error">${escaparHtml(resumenErrores)}</span>
@@ -2391,13 +2395,13 @@
           tabla.innerHTML += `
             <tr>
               <td class="celda-nombre">${escaparHtml(grupo.nombre)}</td>
-              <td>${escaparHtml(grupo.numero_empleado)}</td>
+              <td>${escaparHtml(grupo.numero_empleado || "Sin número confirmado")}</td>
               <td>${escaparHtml(grupo.servicio || "Sin asignar")}</td>
-              <td><span class="badge">${escaparHtml(grupo.modalidad)}</span></td>
+              <td><span class="badge">${escaparHtml(grupo.modalidad==='PRESENCIAL'?'Curso presencial':grupo.modalidad)}</span></td>
               <td class="curso">${escaparHtml(grupo.curso || "Sin curso")}</td>
               <td class="calificacion">${grupo.historial.length}</td>
               <td class="calificacion">${formatearCalificacion(ultimo)}</td>
-              <td>${obtenerEtiquetaEstado(aprobado)}</td>
+              <td>${obtenerEtiquetaEstado(aprobado,ultimo)}</td>
               <td>${formatearFecha(ultimo.fecha)}</td>
               <td>
                 <button class="boton-historial" type="button" data-historial-indice="${indice}">
@@ -2433,6 +2437,7 @@
     }
 
     async function cargarDetalleResultado(resultado) {
+      if(resultado.origen==='lista-presencial'){detallesPorResultado.set(Number(resultado.id),resultado);return;}
       const id = Number(resultado.id);
 
       if (detallesPorResultado.has(id)) {
@@ -2543,7 +2548,7 @@
           resultado.intento_visible,
           resultado.calificacion,
           obtenerEscala(resultado),
-          Number(resultado.aprobado) === 1 ? "Aprobado" : "No aprobado",
+          resultado.aprobado===null?"Asistencia registrada":Number(resultado.aprobado) === 1 ? "Aprobado" : "No aprobado",
           formatearFecha(resultado.fecha),
           resumenErroresParaExportar(resultado)
         ]);
@@ -2840,6 +2845,7 @@
 
 </body>
 </html>
+
 
 
 

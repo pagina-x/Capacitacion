@@ -1708,7 +1708,7 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
         <select id="filtroModalidad" class="campo-control">
           <option value="">Todas las modalidades</option>
           <option value="E-LEARNING">E-learning</option>
-          <option value="PRESENCIAL">Presencial</option>
+          <option value="PRESENCIAL">Curso presencial</option>
         </select>
 
         <select id="filtroCurso" class="campo-control">
@@ -2045,6 +2045,7 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
 
     function formatearFecha(fechaOriginal) {
       if (!fechaOriginal) return "Sin fecha";
+      if(/^\d{4}-\d{2}-\d{2}$/.test(String(fechaOriginal)))return new Date(fechaOriginal+'T12:00:00').toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'});
 
       const fecha = new Date(fechaOriginal);
 
@@ -2094,6 +2095,7 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
     }
 
     function formatearCalificacion(resultado) {
+      if(resultado.calificacion===null||resultado.calificacion===undefined)return 'Sin calificación registrada';
       const calificacion = Number(resultado.calificacion || 0);
       return `${formatearNumero(calificacion)} / ${obtenerEscala(resultado)}`;
     }
@@ -2119,7 +2121,7 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
         .trim()
         .toUpperCase();
 
-      return `${numeroEmpleado}__${curso}__${modalidad}`;
+      return `${numeroEmpleado || resultado.identidad_presencial || resultado.nombre}__${curso}__${modalidad}`;
     }
 
     function crearGrupos(resultados) {
@@ -2156,7 +2158,7 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
           // Para Azcapotzalco se presenta un solo intento por persona/curso.
           // Conservamos únicamente el resultado más reciente en la vista;
           // los registros históricos de la base no se eliminan.
-          if (esAzcapotzalco && historial.length > 1) {
+          if (esAzcapotzalco && historial.length > 1 && !historial.some(r=>r.origen==='lista-presencial')) {
             historial = [historial[historial.length - 1]];
           }
 
@@ -2365,7 +2367,7 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
         const coincideEstado =
           !estadoSeleccionado ||
           (estadoSeleccionado === "aprobado" && aprobado) ||
-          (estadoSeleccionado === "no-aprobado" && !aprobado);
+          (estadoSeleccionado === "no-aprobado" && grupo.ultimo.aprobado !== null && !aprobado);
 
         return (
           coincideBusqueda &&
@@ -2378,7 +2380,8 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
       renderizarTabla();
     }
 
-    function obtenerEtiquetaEstado(aprobado) {
+    function obtenerEtiquetaEstado(aprobado,registro) {
+      if(registro?.origen==='lista-presencial'&&registro.aprobado===null)return '<span class="badge">ASISTENCIA REGISTRADA</span>';
       return aprobado
         ? `<span class="badge badge-aprobado">APROBADO</span>`
         : `<span class="badge badge-no-aprobado">NO APROBADO</span>`;
@@ -2410,6 +2413,7 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
     }
 
     function renderizarDetalleErrores(resultado) {
+      if(resultado.origen==='lista-presencial')return `<strong>Curso presencial</strong><br>${escaparHtml(resultado.fuente)}<br>${escaparHtml(resultado.referencia)}${resultado.observaciones?'<br>'+escaparHtml(resultado.observaciones):''}${!resultado.numero_empleado?'<br>Número de empleado sin confirmar; no se creó acceso.':''}`;
       const detalle = detallesPorResultado.get(Number(resultado.id));
 
       if (!detalle || detalle.estado === "cargando") {
@@ -2488,7 +2492,7 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
             <tr>
               <td><span class="dato-intento">${escaparHtml(resultado.intento_visible)}</span></td>
               <td class="calificacion">${formatearCalificacion(resultado)}</td>
-              <td>${obtenerEtiquetaEstado(aprobado)}</td>
+              <td>${obtenerEtiquetaEstado(aprobado,resultado)}</td>
               <td>${formatearFecha(resultado.fecha)}</td>
               <td>
                 <span class="respuestas-error">${escaparHtml(resumenErrores)}</span>
@@ -2547,13 +2551,13 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
           filasTabla.push(`
             <tr>
               <td class="celda-nombre">${escaparHtml(grupo.nombre)}</td>
-              <td>${escaparHtml(grupo.numero_empleado)}</td>
+              <td>${escaparHtml(grupo.numero_empleado || "Sin número confirmado")}</td>
               <td>${escaparHtml(grupo.servicio || "Sin asignar")}</td>
-              <td><span class="badge">${escaparHtml(grupo.modalidad)}</span></td>
+              <td><span class="badge">${escaparHtml(grupo.modalidad==='PRESENCIAL'?'Curso presencial':grupo.modalidad)}</span></td>
               <td class="curso">${escaparHtml(grupo.curso || "Sin curso")}</td>
               <td class="calificacion">${grupo.historial.length}</td>
               <td class="calificacion">${formatearCalificacion(ultimo)}</td>
-              <td>${obtenerEtiquetaEstado(aprobado)}</td>
+              <td>${obtenerEtiquetaEstado(aprobado,ultimo)}</td>
               <td>${formatearFecha(ultimo.fecha)}</td>
               <td>
                 <button class="boton-historial" type="button" data-historial-indice="${indice}">
@@ -2593,6 +2597,7 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
     }
 
     async function cargarDetalleResultado(resultado) {
+      if(resultado.origen==='lista-presencial'){detallesPorResultado.set(Number(resultado.id),resultado);return;}
       const id = Number(resultado.id);
 
       if (detallesPorResultado.has(id)) {
@@ -2703,7 +2708,7 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
           resultado.intento_visible,
           resultado.calificacion,
           obtenerEscala(resultado),
-          Number(resultado.aprobado) === 1 ? "Aprobado" : "No aprobado",
+          resultado.aprobado===null?"Asistencia registrada":Number(resultado.aprobado) === 1 ? "Aprobado" : "No aprobado",
           formatearFecha(resultado.fecha),
           resumenErroresParaExportar(resultado)
         ]);
@@ -3109,7 +3114,7 @@ controlVideoLogin.setAttribute("aria-pressed", String(videoPausadoUsuario));
       document.getElementById('nombreCursoElegido').textContent=cursoExplorador;
       const realizados=personal.filter(p=>!p.pendiente).length,pendientes=personal.length-realizados;
       document.getElementById('resumenCursoElegido').textContent=`${servicioExplorador} · ${realizados}/${personal.length} personas realizaron el curso (${obtenerPorcentaje(realizados,personal.length)}%). ${pendientes} sin realizar. Una fila por persona; se muestra su evaluación más reciente.`;
-      document.getElementById('tablaCursoExplorador').innerHTML=gruposCursoExplorador.slice(inicio,inicio+FILAS_CURSO_EXPLORADOR).map((g,i)=>`<tr><td>${escaparHtml(g.nombre)}</td><td>${escaparHtml(g.numero_empleado)}</td><td>${g.pendiente?'—':escaparHtml(g.modalidad)}</td><td>${g.pendiente?'—':formatearCalificacion(g.ultimo)}</td><td>${g.pendiente?'<span class="estado-pendiente-curso">SIN REALIZAR</span>':'<span class="estado-realizado-curso">REALIZADO</span> '+obtenerEtiquetaEstado(Number(g.ultimo.aprobado)===1)}</td><td>${g.pendiente?'—':formatearFecha(g.ultimo.fecha)}</td><td>${g.pendiente?'<span class="sin-registro-curso">Sin evaluación registrada</span>':`<button type="button" class="boton-historial" data-detalle-explorador="${inicio+i}">Ver historial ↓</button>`}</td></tr>`).join('')||'<tr><td colspan="7">No hay personas con este estado en el servicio.</td></tr>';
+      document.getElementById('tablaCursoExplorador').innerHTML=gruposCursoExplorador.slice(inicio,inicio+FILAS_CURSO_EXPLORADOR).map((g,i)=>`<tr><td>${escaparHtml(g.nombre)}</td><td>${escaparHtml(g.numero_empleado)}</td><td>${g.pendiente?'—':escaparHtml(g.modalidad==='PRESENCIAL'?'Curso presencial':g.modalidad)}</td><td>${g.pendiente?'—':formatearCalificacion(g.ultimo)}</td><td>${g.pendiente?'<span class="estado-pendiente-curso">SIN REALIZAR</span>':'<span class="estado-realizado-curso">REALIZADO</span> '+obtenerEtiquetaEstado(Number(g.ultimo.aprobado)===1,g.ultimo)}</td><td>${g.pendiente?'—':formatearFecha(g.ultimo.fecha)}</td><td>${g.pendiente?'<span class="sin-registro-curso">Sin evaluación registrada</span>':`<button type="button" class="boton-historial" data-detalle-explorador="${inicio+i}">Ver historial ↓</button>`}</td></tr>`).join('')||'<tr><td colspan="7">No hay personas con este estado en el servicio.</td></tr>';
       document.getElementById('contadorCursoExplorador').textContent=`${total?inicio+1:0}–${Math.min(inicio+FILAS_CURSO_EXPLORADOR,total)} de ${total} personas · Página ${paginaCursoExplorador} de ${paginas}`;
       document.getElementById('cursoPaginaAnterior').disabled=paginaCursoExplorador<=1;
       document.getElementById('cursoPaginaSiguiente').disabled=paginaCursoExplorador>=paginas;
@@ -3150,6 +3155,7 @@ controlVideoLogin.setAttribute("aria-pressed", String(videoPausadoUsuario));
 
 </body>
 </html>
+
 
 
 
