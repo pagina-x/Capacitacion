@@ -3790,6 +3790,8 @@ inicializarBase()
     console.log("Sincronización padrón Walmart:", JSON.stringify(resumenPadron));
     const resumenPresencial=await WALMART_PRESENCIAL.importar(pool);
     console.log("Importación presencial Walmart:",JSON.stringify(resumenPresencial));
+    const resumenOctubre=await WALMART_PRESENCIAL.importarOctubre(pool);
+    console.log("Importación presencial Control de Accesos octubre:",JSON.stringify(resumenOctubre));
     app.listen(PORT, () => {
       console.log(
         `Servidor corriendo en el puerto ${PORT}.`
