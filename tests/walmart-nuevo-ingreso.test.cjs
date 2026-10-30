@@ -21,3 +21,31 @@ test('padrón conserva sus 70 fechas reales y la versión no reactiva accesos',(
 test('ambos paneles tienen JavaScript válido y el explorador conserva excluidos visibles',()=>{
  for(const name of ['admin.html','admin-walmart.html']){const html=fs.readFileSync(require('node:path').join(__dirname,'..',name),'utf8');for(const m of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);if(name==='admin-walmart.html'){assert.ok(html.includes('NUEVO INGRESO · FUERA DEL PORCENTAJE'));assert.ok(html.includes('basePorcentaje'));assert.ok(html.includes('...excluidosCurso'));}}
 });
+
+test('referencias históricas para Félix Cuevas, extintor y Control de Accesos',()=>{
+ const base=[persona('1','2026-04-01'),persona('2','2026-10-09'),persona('3','2026-10-27')];
+ const cases=[
+  ['Consignas específicas — Walmart Félix Cuevas','2026-09-18',['2','3']],
+  ['Uso correcto del extintor','2026-08-21',['2','3']],
+  ['Control de Accesos — Walmart','2026-10-27',[]]
+ ];
+ for(const [nombre,fecha,excluidos] of cases){
+  const data=construirSeguimiento(base,[{numero_empleado:'1',curso:nombre}], [{nombre}],()=>true).servicios[0].cursos[0];
+  assert.equal(data.fecha_corte,fecha);
+  assert.deepEqual(data.excluidos_nuevo_ingreso,excluidos);
+  assert.equal(data.realizados,1);
+  assert.equal(data.total,base.length-excluidos.length);
+  assert.equal(data.porcentaje,Math.round(100/data.total));
+  assert.equal(data.tipo_fecha_referencia,'ultima_evidencia_documentada');
+ }
+});
+test('el ingreso posterior capacitado cuenta, pero el pendiente posterior no; no altera acceso',()=>{
+ const nombre='Consignas específicas — Walmart Félix Cuevas';
+ const input=[persona('1','2026-04-01'),persona('2','2026-10-09'),persona('3','2026-10-23'),persona('4','2026-10-27')];
+ const history=[{numero_empleado:'1',curso:nombre,modalidad:'PRESENCIAL'},{numero_empleado:'2',curso:nombre,modalidad:'E-LEARNING'}];
+ const before=input.map(p=>({id:p.numero_empleado,activo:p.activo}));
+ const data=construirSeguimiento(input,history,[{nombre}],()=>true).servicios[0].cursos[0];
+ assert.equal(data.realizados,2);assert.equal(data.total,2);assert.equal(data.porcentaje,100);
+ assert.deepEqual(data.excluidos_nuevo_ingreso,['3','4']);
+ assert.deepEqual(input.map(p=>({id:p.numero_empleado,activo:p.activo})),before);
+});
