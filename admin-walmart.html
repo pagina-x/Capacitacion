@@ -3137,7 +3137,9 @@ controlVideoLogin.setAttribute("aria-pressed", String(videoPausadoUsuario));
       document.getElementById("resumenServicioElegido").textContent=`${cursos.length} cursos asignados. Selecciona uno para consultar al personal.`;
       document.getElementById("listaCursosExplorador").innerHTML=cursos.length?cursos.map((curso,i)=>{
         const datos=participacionWalmart(servicioExplorador,curso),porcentaje=obtenerPorcentaje(datos.realizados,datos.total);
-        return `<button class="curso-explorador" type="button" data-curso-explorador="${i}" aria-pressed="${curso===cursoExplorador}"><span class="curso-numero">${String(i+1).padStart(2,"0")}</span><span><b>${escaparHtml(curso)}</b><small>${datos.realizados}/${datos.total} personas realizaron el curso</small></span><span class="curso-porcentaje">${porcentaje}%</span></button>`;
+        const seguimientoCurso=((seguimientoWalmart?.servicios||[]).find(s=>s.servicio===servicioExplorador)?.cursos||[]).find(c=>c.nombre===curso);
+        const excluidos=seguimientoCurso?.excluidos_nuevo_ingreso?.length||0;
+        return `<button class="curso-explorador" type="button" data-curso-explorador="${i}" aria-pressed="${curso===cursoExplorador}"><span class="curso-numero">${String(i+1).padStart(2,"0")}</span><span><b>${escaparHtml(curso)}</b><small>${datos.realizados}/${datos.total} personas realizaron el curso${excluidos?' · '+excluidos+' nuevos ingresos fuera del porcentaje':''}</small></span><span class="curso-porcentaje">${porcentaje}%</span></button>`;
       }).join(""):'<p class="explorador-vacio">Este servicio aún no tiene evaluaciones registradas.</p>';
       document.querySelectorAll("[data-curso-explorador]").forEach(b=>b.addEventListener("click",()=>{cursoExplorador=cursos[Number(b.dataset.cursoExplorador)];paginaCursoExplorador=1;estadoCursoExplorador="todos";renderizarCursosExplorador();}));
       if(cursoExplorador&&cursos.includes(cursoExplorador))renderizarResultadosExplorador();
