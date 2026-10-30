@@ -51,4 +51,48 @@ function combinar(resultados,asistencias){
  const existentes=new Set(resultados.filter(r=>r.modalidad==='PRESENCIAL').map(clave));
  return resultados.concat(asistencias.filter(r=>!existentes.has(clave(r)))).sort((a,b)=>new Date(b.fecha)-new Date(a.fecha)||Number(b.id)-Number(a.id));
 }
-module.exports={importar,listar,combinar,resolverPersona,validarArchivo};
+
+/**
+ * Importación aditiva, auditable e idempotente de las hojas firmadas de octubre.
+ * Nunca modifica calificaciones e-learning ni un registro presencial existente.
+ */
+async function importarOctubre(pool){
+ const archivo=require('./padron/walmart-control-accesos-oct-2026.json');
+ const registros=archivo.registros;
+ if(archivo.version!=='walmart-control-accesos-oct-2026-v1'||!Array.isArray(registros)||registros.length!==40)throw Error('Padrón presencial octubre incompleto.');
+ const claves=new Set();
+ for(const r of registros){
+  if(!r.clave||claves.has(r.clave)||!r.nombre||r.curso!=='Control de Accesos — Walmart'||!/^2026-10-(16|23|27)$/.test(r.fecha)||!/^WALMART /.test(r.servicio)||r.calificacion!==null&&(!Number.isInteger(r.calificacion)||r.calificacion<0||r.calificacion>100)||r.aprobado!==(r.calificacion===null?null:Number(r.calificacion>=80)))throw Error('Asistencia octubre inválida: '+r.clave);
+  claves.add(r.clave);
+ }
+ const c=await pool.getConnection();let bloqueo=false;
+ try{
+  const [[candado]]=await c.query("SELECT GET_LOCK('walmart_importacion_presencial_octubre',30) AS obtenido");
+  if(Number(candado.obtenido)!==1)throw Error('No fue posible bloquear importación octubre.');
+  bloqueo=true;
+  await c.beginTransaction();
+  const [personas]=await c.query('SELECT numero_empleado,nombre FROM participantes');
+  const [historicos]=await c.query('SELECT DISTINCT numero_empleado,nombre FROM resultados_capacitacion');
+  const resumen={version:archivo.version,total:registros.length,con_numero:0,sin_numero:0,sin_calificacion:0,nuevas:0,existentes:0};
+  for(const r of registros){
+   const p=resolverPersona(r,personas.concat(historicos));
+   if(r.numero_empleado&&(!p||String(p.numero_empleado)!==String(r.numero_empleado)))throw Error('Identidad no confirmada para '+r.clave);
+   if(p)resumen.con_numero++;else resumen.sin_numero++;
+   if(r.calificacion===null)resumen.sin_calificacion++;
+   const [ins]=await c.query(
+     `INSERT INTO asistencias_presenciales_walmart
+      (clave,version,numero_empleado,nombre,servicio,curso,fecha,calificacion,aprobado,documento)
+      VALUES (?,?,?,?,?,?,?,?,?,?)
+      ON DUPLICATE KEY UPDATE clave=clave`,
+     [r.clave,archivo.version,p?String(p.numero_empleado):null,p?p.nombre:r.nombre,r.servicio,r.curso,r.fecha,r.calificacion,r.aprobado,JSON.stringify(r)]
+   );
+   if(Number(ins.affectedRows)===1)resumen.nuevas++;else resumen.existentes++;
+  }
+  const [[verificado]]=await c.query('SELECT COUNT(*) AS total FROM asistencias_presenciales_walmart WHERE version=?',[archivo.version]);
+  if(Number(verificado.total)!==registros.length)throw Error('Importación octubre incompleta.');
+  await c.commit();
+  return resumen;
+ }catch(e){await c.rollback();throw e}finally{if(bloqueo)await c.query("SELECT RELEASE_LOCK('walmart_importacion_presencial_octubre')");c.release();}
+}
+
+module.exports={importar,listar,combinar,resolverPersona,validarArchivo,importarOctubre};
