@@ -3157,18 +3157,20 @@ controlVideoLogin.setAttribute("aria-pressed", String(videoPausadoUsuario));
     }
     function renderizarResultadosExplorador() {
       const cursoSeguimiento=(seguimientoWalmart?.servicios||[]).find(s=>s.servicio===servicioExplorador)?.cursos.find(c=>c.nombre===cursoExplorador);
-      const baseCurso=new Set(cursoSeguimiento?.asignados||[]);
+      const excluidosCurso=new Set(cursoSeguimiento?.excluidos_nuevo_ingreso||[]);
+      const baseCurso=new Set([...(cursoSeguimiento?.asignados||[]),...excluidosCurso]);
       const personal=construirPersonalCurso((seguimientoWalmart?.plantilla||[]).filter(p=>baseCurso.has(String(p.numero_empleado).trim())),gruposOriginales,servicioExplorador,cursoExplorador);
-      gruposCursoExplorador=personal.filter(p=>estadoCursoExplorador==='todos'||(estadoCursoExplorador==='pendiente'?p.pendiente:!p.pendiente));
+      personal.forEach(p=>p.excluidoNuevoIngreso=excluidosCurso.has(String(p.numero_empleado).trim()));
+      gruposCursoExplorador=personal.filter(p=>estadoCursoExplorador==='todos'||(estadoCursoExplorador==='pendiente'?p.pendiente&&!p.excluidoNuevoIngreso:!p.pendiente));
       const total=gruposCursoExplorador.length,paginas=Math.max(1,Math.ceil(total/FILAS_CURSO_EXPLORADOR));
       paginaCursoExplorador=Math.max(1,Math.min(paginaCursoExplorador,paginas));
       const inicio=(paginaCursoExplorador-1)*FILAS_CURSO_EXPLORADOR;
       document.getElementById('estadoPersonalCurso').value=estadoCursoExplorador;
       document.getElementById('resultadosCursoExplorador').classList.remove('oculto');
       document.getElementById('nombreCursoElegido').textContent=cursoExplorador;
-      const realizados=personal.filter(p=>!p.pendiente).length,pendientes=personal.length-realizados;
-      document.getElementById('resumenCursoElegido').textContent=`${servicioExplorador} · ${realizados}/${personal.length} personas realizaron el curso (${obtenerPorcentaje(realizados,personal.length)}%). ${pendientes} sin realizar. Una fila por persona; se muestra su evaluación más reciente.`;
-      document.getElementById('tablaCursoExplorador').innerHTML=gruposCursoExplorador.slice(inicio,inicio+FILAS_CURSO_EXPLORADOR).map((g,i)=>`<tr><td>${escaparHtml(g.nombre)}${Number(g.activo)===0?' <small>Inactivo · sin acceso</small>':''}</td><td>${escaparHtml(g.numero_empleado)}</td><td>${g.pendiente?'—':escaparHtml(g.modalidad==='PRESENCIAL'?'Curso presencial':g.modalidad)}</td><td>${g.pendiente?'—':formatearCalificacion(g.ultimo)}</td><td>${g.pendiente?'<span class="estado-pendiente-curso">SIN REALIZAR</span>':'<span class="estado-realizado-curso">REALIZADO</span> '+obtenerEtiquetaEstado(Number(g.ultimo.aprobado)===1,g.ultimo)}</td><td>${g.pendiente?'—':formatearFecha(g.ultimo.fecha)}</td><td>${g.pendiente?'<span class="sin-registro-curso">Sin evaluación registrada</span>':`<button type="button" class="boton-historial" data-detalle-explorador="${inicio+i}">Ver historial ↓</button>`}</td></tr>`).join('')||'<tr><td colspan="7">No hay personas con este estado en el servicio.</td></tr>';
+      const basePorcentaje=cursoSeguimiento?.total??personal.length,realizados=cursoSeguimiento?.realizados??personal.filter(p=>!p.pendiente).length,pendientes=basePorcentaje-realizados;
+      document.getElementById('resumenCursoElegido').textContent=`${servicioExplorador} · ${realizados}/${basePorcentaje} personas realizaron el curso (${obtenerPorcentaje(realizados,basePorcentaje)}%). ${pendientes} pendientes en la base. ${excluidosCurso.size} nuevos ingresos fuera del porcentaje. ${cursoSeguimiento?.fecha_corte?'Cierre de campaña: '+formatearFecha(cursoSeguimiento.fecha_corte)+'.':'Fecha de campaña sin confirmar: no se excluye personal por fecha de alta.'} Una fila por persona; se muestra su evaluación más reciente.`;
+      document.getElementById('tablaCursoExplorador').innerHTML=gruposCursoExplorador.slice(inicio,inicio+FILAS_CURSO_EXPLORADOR).map((g,i)=>`<tr><td>${escaparHtml(g.nombre)}${Number(g.activo)===0?' <small>Inactivo · sin acceso</small>':''}</td><td>${escaparHtml(g.numero_empleado)}</td><td>${g.pendiente?'—':escaparHtml(g.modalidad==='PRESENCIAL'?'Curso presencial':g.modalidad)}</td><td>${g.pendiente?'—':formatearCalificacion(g.ultimo)}</td><td>${g.excluidoNuevoIngreso?'<span class="badge">NUEVO INGRESO · FUERA DEL PORCENTAJE</span>':g.pendiente?'<span class="estado-pendiente-curso">SIN REALIZAR</span>':'<span class="estado-realizado-curso">REALIZADO</span> '+obtenerEtiquetaEstado(Number(g.ultimo.aprobado)===1,g.ultimo)}</td><td>${g.pendiente?'—':formatearFecha(g.ultimo.fecha)}</td><td>${g.excluidoNuevoIngreso?'<span class="sin-registro-curso">Alta posterior a la campaña</span>':g.pendiente?'<span class="sin-registro-curso">Sin evaluación registrada</span>':`<button type="button" class="boton-historial" data-detalle-explorador="${inicio+i}">Ver historial ↓</button>`}</td></tr>`).join('')||'<tr><td colspan="7">No hay personas con este estado en el servicio.</td></tr>';
       document.getElementById('contadorCursoExplorador').textContent=`${total?inicio+1:0}–${Math.min(inicio+FILAS_CURSO_EXPLORADOR,total)} de ${total} personas · Página ${paginaCursoExplorador} de ${paginas}`;
       document.getElementById('cursoPaginaAnterior').disabled=paginaCursoExplorador<=1;
       document.getElementById('cursoPaginaSiguiente').disabled=paginaCursoExplorador>=paginas;
@@ -3209,6 +3211,7 @@ controlVideoLogin.setAttribute("aria-pressed", String(videoPausadoUsuario));
 
 </body>
 </html>
+
 
 
 

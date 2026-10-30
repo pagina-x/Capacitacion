@@ -21,6 +21,15 @@ async function sincronizarPadron(pool,padron,esWalmart){
   await conn.query('INSERT INTO sincronizaciones_padron (version,resumen) VALUES (?,?)',[padron.version,JSON.stringify(resumen)]);await conn.commit();return resumen;
  }catch(e){await conn.rollback();throw e}finally{if(bloqueo)await conn.query("SELECT RELEASE_LOCK('galeam_padron_walmart')");conn.release()}
 }
+// Cierre de las campañas documentadas: junio PDF hasta el 26; julio e-learning hasta el 28; agosto hasta el 27.
+// Sin fecha comprobada no se excluye personal por antigüedad.
+const CORTES_CAPACITACION={
+ 'INGENIERIA SOCIAL LLAMADA DE EXTORSION':'2026-06-26',
+ 'ATENCION AL CLIENTE':'2026-07-28',
+ 'MANEJO DE CONFLICTOS Y COMUNICACION ASERTIVA':'2026-08-27'
+};
+function fechaCorte(c){return CORTES_CAPACITACION[normalizar(c.nombre)]||null}
+function esPosterior(p,c){const corte=fechaCorte(c);return Boolean(corte&&/^\d{4}-\d{2}-\d{2}$/.test(p.fecha_alta||'')&&p.fecha_alta>corte)}
 function construirSeguimiento(participantes,resultados,cursos,puedeAcceder){
  const idPersona=p=>String(p.numero_empleado).trim();
  const personas=[...new Map(participantes.map(p=>[idPersona(p),p])).values()];
@@ -38,7 +47,8 @@ function construirSeguimiento(participantes,resultados,cursos,puedeAcceder){
   const personal=plantilla.filter(p=>p.servicio===servicio);
   const asignados=cursos.filter(c=>puedeAcceder({servicio},c)||personal.some(p=>tieneCurso(p,c))).map(c=>{
    // Una baja solo participa en la base de los cursos que realmente realizó.
-   const base=personal.filter(p=>(Number(p.activo)===1&&puedeAcceder(p,c))||tieneCurso(p,c));
+   const excluidos=personal.filter(p=>Number(p.activo)===1&&puedeAcceder(p,c)&&esPosterior(p,c)&&!tieneCurso(p,c));
+   const base=personal.filter(p=>(Number(p.activo)===1&&puedeAcceder(p,c)&&!esPosterior(p,c))||tieneCurso(p,c));
    const empleados=[],porModalidad={'E-LEARNING':[],'PRESENCIAL':[]};
    for(const p of base){
     const rs=(porPersona.get(idPersona(p))||[]).filter(r=>normalizar(r.curso)===normalizar(c.nombre));
@@ -46,7 +56,7 @@ function construirSeguimiento(participantes,resultados,cursos,puedeAcceder){
     for(const modo of Object.keys(porModalidad))if(rs.some(r=>String(r.modalidad||'E-LEARNING').toUpperCase()===modo))porModalidad[modo].push(idPersona(p));
    }
    const total=base.length;
-   return {nombre:c.nombre,slug:c.slug,total,asignados:base.map(idPersona),realizados:empleados.length,pendientes:total-empleados.length,porcentaje:total?Math.round(empleados.length/total*100):0,empleados,por_modalidad:porModalidad};
+   return {nombre:c.nombre,slug:c.slug,fecha_corte:fechaCorte(c),excluidos_nuevo_ingreso:excluidos.map(idPersona),total,asignados:base.map(idPersona),realizados:empleados.length,pendientes:total-empleados.length,porcentaje:total?Math.round(empleados.length/total*100):0,empleados,por_modalidad:porModalidad};
   });
   const conEvaluacion=new Set(asignados.flatMap(c=>c.empleados));
   const base=new Set(asignados.flatMap(c=>c.asignados));
@@ -54,6 +64,7 @@ function construirSeguimiento(participantes,resultados,cursos,puedeAcceder){
   return {servicio,total:base.size,activos,historicos:personal.length-activos,realizados:conEvaluacion.size,pendientes:base.size-conEvaluacion.size,porcentaje:base.size?Math.round(conEvaluacion.size/base.size*100):0,cursos:asignados};
  });
  const activos=plantilla.filter(p=>Number(p.activo)===1).length;
- return {criterio:'Personal activo asignado más personas inactivas que realizaron el curso; cada persona se cuenta una vez, sin exigir aprobación. Las bajas conservan su acceso bloqueado.',plantilla:plantilla.map(({numero_empleado,nombre,servicio,activo})=>({numero_empleado,nombre,servicio,activo:Number(activo)})),servicios,total:plantilla.length,activos,historicos:plantilla.length-activos};
+ return {criterio:'Cada curso excluye del porcentaje a quienes ingresaron después del cierre documentado de su campaña y aún no lo realizaron. Se conserva a quienes sí realizaron el curso, incluidas las bajas sin acceso. Sin fecha de curso o alta confirmada no se excluye personal.',plantilla:plantilla.map(({numero_empleado,nombre,servicio,activo,fecha_alta})=>({numero_empleado,nombre,servicio,activo:Number(activo),fecha_alta:fecha_alta||null})),servicios,total:plantilla.length,activos,historicos:plantilla.length-activos};
 }
 module.exports={validarPadron,sincronizarPadron,construirSeguimiento};
+

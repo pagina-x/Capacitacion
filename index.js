@@ -2320,7 +2320,8 @@ app.get(
 app.get(["/api/admin/walmart/seguimiento", "/api/walmart/seguimiento"], requerirAdministrador, async (req,res,next)=>{
  try {
   const [personas]=await pool.query('SELECT numero_empleado,nombre,servicio,activo FROM participantes');
-  const plantilla=personas.filter(p=>CONTROL_ACCESOS.servicioPermitido(p.servicio));
+  const fechasAlta=new Map(PADRON_WALMART.participantes.map(p=>[String(p.numero_empleado),p.fecha_alta]));
+  const plantilla=personas.filter(p=>CONTROL_ACCESOS.servicioPermitido(p.servicio)).map(p=>({...p,fecha_alta:fechasAlta.get(String(p.numero_empleado))||null}));
   const [evaluaciones]=await pool.query('SELECT numero_empleado,curso,modalidad FROM resultados_capacitacion');
   const resultados=WALMART_PRESENCIAL.combinar(evaluaciones,await WALMART_PRESENCIAL.listar(pool));
   const [catalogo]=await pool.query('SELECT nombre,slug FROM cursos_capacitacion WHERE activo=1 ORDER BY orden,nombre');
@@ -3815,6 +3816,7 @@ inicializarBase()
 
     process.exit(1);
   });
+
 
 
 
