@@ -21,14 +21,28 @@ async function sincronizarPadron(pool,padron,esWalmart){
   await conn.query('INSERT INTO sincronizaciones_padron (version,resumen) VALUES (?,?)',[padron.version,JSON.stringify(resumen)]);await conn.commit();return resumen;
  }catch(e){await conn.rollback();throw e}finally{if(bloqueo)await conn.query("SELECT RELEASE_LOCK('galeam_padron_walmart')");conn.release()}
 }
-// Cierre de las campañas documentadas: junio PDF hasta el 26; julio e-learning hasta el 28; agosto hasta el 27.
-// Sin fecha comprobada no se excluye personal por antigüedad.
+// Fechas de referencia para medir la participación histórica. No son fechas de caducidad
+// ni bloquean el acceso a los cursos: solo excluyen del denominador a quien ingresó
+// después y nunca tomó el curso. Los participantes posteriores sí se conservan.
+// Junio–agosto: cierres documentados de las campañas originales.
+// Extintor: última evaluación de agosto conservada en Control-capacitacion-walmart_CURSOS_FECHA_HORA.xlsx.
+// Consignas Félix Cuevas: resultados presenciales/e-learning del 17 y 18 de septiembre (exportación histórica).
+// Control de Accesos: últimas listas presenciales firmadas el 27 de octubre.
 const CORTES_CAPACITACION={
  'INGENIERIA SOCIAL LLAMADA DE EXTORSION':'2026-06-26',
  'ATENCION AL CLIENTE':'2026-07-28',
- 'MANEJO DE CONFLICTOS Y COMUNICACION ASERTIVA':'2026-08-27'
+ 'MANEJO DE CONFLICTOS Y COMUNICACION ASERTIVA':'2026-08-27',
+ 'USO CORRECTO DEL EXTINTOR':'2026-08-21',
+ 'CONSIGNAS ESPECIFICAS WALMART FELIX CUEVAS':'2026-09-18',
+ 'CONTROL DE ACCESOS WALMART':'2026-10-27'
 };
+const FECHAS_DE_CIERRE_CONFIRMADAS=new Set([
+ 'INGENIERIA SOCIAL LLAMADA DE EXTORSION',
+ 'ATENCION AL CLIENTE',
+ 'MANEJO DE CONFLICTOS Y COMUNICACION ASERTIVA'
+]);
 function fechaCorte(c){return CORTES_CAPACITACION[normalizar(c.nombre)]||null}
+function tipoFechaReferencia(c){return fechaCorte(c)?(FECHAS_DE_CIERRE_CONFIRMADAS.has(normalizar(c.nombre))?'cierre_documentado':'ultima_evidencia_documentada'):null}
 function esPosterior(p,c){const corte=fechaCorte(c);return Boolean(corte&&/^\d{4}-\d{2}-\d{2}$/.test(p.fecha_alta||'')&&p.fecha_alta>corte)}
 function construirSeguimiento(participantes,resultados,cursos,puedeAcceder){
  const idPersona=p=>String(p.numero_empleado).trim();
@@ -56,7 +70,7 @@ function construirSeguimiento(participantes,resultados,cursos,puedeAcceder){
     for(const modo of Object.keys(porModalidad))if(rs.some(r=>String(r.modalidad||'E-LEARNING').toUpperCase()===modo))porModalidad[modo].push(idPersona(p));
    }
    const total=base.length;
-   return {nombre:c.nombre,slug:c.slug,fecha_corte:fechaCorte(c),excluidos_nuevo_ingreso:excluidos.map(idPersona),total,asignados:base.map(idPersona),realizados:empleados.length,pendientes:total-empleados.length,porcentaje:total?Math.round(empleados.length/total*100):0,empleados,por_modalidad:porModalidad};
+   return {nombre:c.nombre,slug:c.slug,fecha_corte:fechaCorte(c),tipo_fecha_referencia:tipoFechaReferencia(c),excluidos_nuevo_ingreso:excluidos.map(idPersona),total,asignados:base.map(idPersona),realizados:empleados.length,pendientes:total-empleados.length,porcentaje:total?Math.round(empleados.length/total*100):0,empleados,por_modalidad:porModalidad};
   });
   const conEvaluacion=new Set(asignados.flatMap(c=>c.empleados));
   const base=new Set(asignados.flatMap(c=>c.asignados));
@@ -64,7 +78,7 @@ function construirSeguimiento(participantes,resultados,cursos,puedeAcceder){
   return {servicio,total:base.size,activos,historicos:personal.length-activos,realizados:conEvaluacion.size,pendientes:base.size-conEvaluacion.size,porcentaje:base.size?Math.round(conEvaluacion.size/base.size*100):0,cursos:asignados};
  });
  const activos=plantilla.filter(p=>Number(p.activo)===1).length;
- return {criterio:'Cada curso excluye del porcentaje a quienes ingresaron después del cierre documentado de su campaña y aún no lo realizaron. Se conserva a quienes sí realizaron el curso, incluidas las bajas sin acceso. Sin fecha de curso o alta confirmada no se excluye personal.',plantilla:plantilla.map(({numero_empleado,nombre,servicio,activo,fecha_alta})=>({numero_empleado,nombre,servicio,activo:Number(activo),fecha_alta:fecha_alta||null})),servicios,total:plantilla.length,activos,historicos:plantilla.length-activos};
+ return {criterio:'Cada curso excluye del porcentaje a quienes ingresaron después de su fecha histórica de referencia y aún no lo realizaron. Algunas fechas son cierres de campaña confirmados y otras corresponden a la última evidencia documentada disponible. Se conserva a quienes sí realizaron el curso, incluidas las bajas sin acceso. Sin fecha o alta confirmada no se excluye personal.',plantilla:plantilla.map(({numero_empleado,nombre,servicio,activo,fecha_alta})=>({numero_empleado,nombre,servicio,activo:Number(activo),fecha_alta:fecha_alta||null})),servicios,total:plantilla.length,activos,historicos:plantilla.length-activos};
 }
 module.exports={validarPadron,sincronizarPadron,construirSeguimiento};
 
