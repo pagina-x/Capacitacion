@@ -1403,9 +1403,18 @@ async function guardarResultado({
           ) AS ultimo_intento
          FROM resultados_capacitacion
          WHERE numero_empleado = ?
-           AND curso = ?`,
-        [numeroEmpleado, curso]
+           AND curso = ?
+           AND (? <> 'E-LEARNING' OR modalidad = 'E-LEARNING')`,
+        [numeroEmpleado, curso, modalidad]
       );
+
+    // El bloqueo por persona y curso evita dos envíos simultáneos.
+    // Un reenvío idéntico ya se resolvió antes mediante envioId.
+    if (modalidad === "E-LEARNING" && Number(filasPrevias[0].ultimo_intento) > 0) {
+      const error = new Error("Ya realizaste tu único intento de este curso. Consulta tu resultado en el portal.");
+      error.codigo = 409;
+      throw error;
+    }
 
     const intento =
       Number(
@@ -2816,22 +2825,9 @@ app.get(
             curso.nombre.toLowerCase()
           ) || [];
 
-        const esAzcapotzalco =
-          [
-            AZCAPOTZALCO.SLUG,
-            AZCAPOTZALCO_PATRULLEROS.SLUG
-          ].includes(curso.slug);
-
-        // Para Azcapotzalco el portal presenta un solo intento:
-        // el resultado más reciente, sin eliminar el historial de la base.
-        if (
-          esAzcapotzalco &&
-          historial.length > 1
-        ) {
-          historial = [
-            historial[historial.length - 1]
-          ];
-        }
+        // El portal muestra el último resultado como intento único.
+        // El historial completo permanece disponible para administración.
+        historial = historial.slice(-1);
 
         const ultimo =
           historial[
@@ -2888,11 +2884,7 @@ app.get(
             historial.map(item => ({
               id: item.id,
               intento:
-                esAzcapotzalco
-                  ? 1
-                  : Number(
-                      item.intento || 0
-                    ),
+                1,
               calificacion: Number(
                 item.calificacion || 0
               ),
@@ -3856,6 +3848,7 @@ inicializarBase()
 
     process.exit(1);
   });
+
 
 
 
