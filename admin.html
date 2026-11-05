@@ -2078,43 +2078,33 @@
         });
     }
 
+    function cursosParaServicio(grupos, seguimiento, servicio) {
+      const resultados = grupos.filter(grupo => !servicio || grupo.servicio === servicio);
+      const asignaciones = (seguimiento?.servicios || []).filter(item => !servicio || item.servicio === servicio);
+      return [...new Set([
+        ...resultados.map(grupo => grupo.curso),
+        ...asignaciones.flatMap(item => (item.cursos || []).map(curso => curso.nombre))
+      ].filter(Boolean))].sort();
+    }
+
+    function actualizarFiltroCursos() {
+      const seleccionAnterior = filtroCurso.value;
+      const cursos = cursosParaServicio(gruposOriginales, seguimientoWalmart, filtroServicio.value);
+      filtroCurso.innerHTML = '<option value="">Todos los cursos</option>' +
+        cursos.map(curso => '<option value="' + escaparHtml(curso) + '">' + escaparHtml(curso) + '</option>').join("");
+      filtroCurso.value = cursos.includes(seleccionAnterior) ? seleccionAnterior : "";
+    }
+
     function llenarFiltros() {
       const servicioSeleccionado = filtroServicio.value;
-      const cursoSeleccionado = filtroCurso.value;
-
-      const servicios = [
-        ...new Set(
-          [...gruposOriginales.map(grupo => grupo.servicio), ...(seguimientoWalmart?.servicios||[]).map(s=>s.servicio)].filter(Boolean)
-        )
-      ].sort();
-
-      const cursos = [
-        ...new Set(
-          [...gruposOriginales.map(grupo => grupo.curso), ...(seguimientoWalmart?.servicios||[]).flatMap(s=>s.cursos.map(c=>c.nombre))].filter(Boolean)
-        )
-      ].sort();
-
-      filtroServicio.innerHTML = `<option value="">Todos los servicios</option>`;
-      filtroCurso.innerHTML = `<option value="">Todos los cursos</option>`;
-
-      servicios.forEach(servicio => {
-        filtroServicio.innerHTML += `
-          <option value="${escaparHtml(servicio)}">
-            ${escaparHtml(servicio)}
-          </option>
-        `;
-      });
-
-      cursos.forEach(curso => {
-        filtroCurso.innerHTML += `
-          <option value="${escaparHtml(curso)}">
-            ${escaparHtml(curso)}
-          </option>
-        `;
-      });
-
-      filtroServicio.value = servicioSeleccionado;
-      filtroCurso.value = cursoSeleccionado;
+      const servicios = [...new Set([
+        ...gruposOriginales.map(grupo => grupo.servicio),
+        ...(seguimientoWalmart?.servicios || []).map(item => item.servicio)
+      ].filter(Boolean))].sort();
+      filtroServicio.innerHTML = '<option value="">Todos los servicios</option>' +
+        servicios.map(servicio => '<option value="' + escaparHtml(servicio) + '">' + escaparHtml(servicio) + '</option>').join("");
+      filtroServicio.value = servicios.includes(servicioSeleccionado) ? servicioSeleccionado : "";
+      actualizarFiltroCursos();
     }
 
     function actualizarResumen(grupos = gruposOriginales) {
@@ -2181,6 +2171,7 @@
     }
 
     function aplicarFiltros() {
+      actualizarFiltroCursos();
       const textoBusqueda = buscador.value.trim().toLowerCase();
       const servicioSeleccionado = filtroServicio.value;
       const modalidadSeleccionada = filtroModalidad.value;
