@@ -2,7 +2,7 @@
 function normalizar(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
 function validarPadron(padron,esWalmart){
  const filas=padron?.participantes;
- if(padron?.ambito!=='WALMART'||!padron.version||!Array.isArray(filas)||filas.length!==70)throw Error('El padrón Walmart debe contener las 70 personas verificadas.');
+ if(padron?.ambito!=='WALMART'||!padron.version||!Array.isArray(filas)||filas.length!==69)throw Error('El padrón Walmart debe contener las 69 personas vigentes.');
  const ids=new Set();for(const p of filas){if(!/^\d+$/.test(p.numero_empleado)||!p.nombre?.trim()||p.nombre.length>150||!esWalmart(p.servicio)||ids.has(p.numero_empleado))throw Error('Padrón Walmart inválido o duplicado.');ids.add(p.numero_empleado)}return filas;
 }
 async function sincronizarPadron(pool,padron,esWalmart){
