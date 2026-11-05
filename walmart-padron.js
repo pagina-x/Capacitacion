@@ -59,7 +59,9 @@ function construirSeguimiento(participantes,resultados,cursos,puedeAcceder){
  const nombres=[...new Set(plantilla.map(p=>p.servicio))].sort();
  const servicios=nombres.map(servicio=>{
   const personal=plantilla.filter(p=>p.servicio===servicio);
-  const asignados=cursos.filter(c=>puedeAcceder({servicio},c)||personal.some(p=>tieneCurso(p,c))).map(c=>{
+  // Las consignas pertenecen a su servicio. El historial de una persona
+  // trasladada no convierte las consignas anteriores en una asignación actual.
+  const asignados=cursos.filter(c=>puedeAcceder({servicio},c)||(!/\bCONSIGNAS?\b/.test(normalizar(c.nombre+' '+(c.slug||'')))&&personal.some(p=>tieneCurso(p,c)))).map(c=>{
    // Una baja solo participa en la base de los cursos que realmente realizó.
    const excluidos=personal.filter(p=>Number(p.activo)===1&&puedeAcceder(p,c)&&esPosterior(p,c)&&!tieneCurso(p,c));
    const base=personal.filter(p=>(Number(p.activo)===1&&puedeAcceder(p,c)&&!esPosterior(p,c))||tieneCurso(p,c));
@@ -81,4 +83,5 @@ function construirSeguimiento(participantes,resultados,cursos,puedeAcceder){
  return {criterio:'Cada curso excluye del porcentaje a quienes ingresaron después de su fecha histórica de referencia y aún no lo realizaron. Algunas fechas son cierres de campaña confirmados y otras corresponden a la última evidencia documentada disponible. Se conserva a quienes sí realizaron el curso, incluidas las bajas sin acceso. Sin fecha o alta confirmada no se excluye personal.',plantilla:plantilla.map(({numero_empleado,nombre,servicio,activo,fecha_alta})=>({numero_empleado,nombre,servicio,activo:Number(activo),fecha_alta:fecha_alta||null})),servicios,total:plantilla.length,activos,historicos:plantilla.length-activos};
 }
 module.exports={validarPadron,sincronizarPadron,construirSeguimiento};
+
 

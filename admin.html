@@ -2081,10 +2081,11 @@
     function cursosParaServicio(grupos, seguimiento, servicio) {
       const resultados = grupos.filter(grupo => !servicio || grupo.servicio === servicio);
       const asignaciones = (seguimiento?.servicios || []).filter(item => !servicio || item.servicio === servicio);
+      const consignasAsignadas = new Set(asignaciones.flatMap(item => (item.cursos || []).map(curso => curso.nombre)));
       return [...new Set([
         ...resultados.map(grupo => grupo.curso),
         ...asignaciones.flatMap(item => (item.cursos || []).map(curso => curso.nombre))
-      ].filter(Boolean))].sort();
+      ].filter(curso => curso && (!servicio || !/\bconsignas?\b/i.test(curso) || consignasAsignadas.has(curso))))].sort();
     }
 
     function actualizarFiltroCursos() {
@@ -2839,6 +2840,7 @@
 
 </body>
 </html>
+
 
 
 

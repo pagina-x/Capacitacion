@@ -1,0 +1,34 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const path=require('node:path');
+const {construirSeguimiento}=require('../walmart-padron');
+const servicio='WALMART DIAMANTE';
+const propia='Consignas específicas — Walmart Diamante';
+const ajenas=['Consignas específicas — Walmart Félix Cuevas','Consignas específicas — Walmart La Naranja','Consignas específicas — Walmart NET y VET'];
+const general='Curso histórico retirado';
+const personas=[{numero_empleado:'1',servicio,activo:1},{numero_empleado:'2',servicio,activo:0}];
+const resultados=[propia,...ajenas,general].map(curso=>({numero_empleado:'1',curso,modalidad:'E-LEARNING'})).concat({numero_empleado:'2',curso:propia,modalidad:'PRESENCIAL'});
+const catalogo=[propia,...ajenas,general].map(nombre=>({nombre}));
+const permite=(p,c)=>c.nombre===propia;
+test('historial de otros servicios no asigna sus consignas a Diamante; conserva bajas y cursos generales históricos',()=>{
+ const original=structuredClone(resultados);
+ const seguimiento=construirSeguimiento(personas,resultados,catalogo,permite);
+ const cursos=seguimiento.servicios[0].cursos;
+ assert.deepEqual(cursos.map(c=>c.nombre),[propia,general]);
+ assert.equal(cursos[0].realizados,2);
+ assert.deepEqual(cursos[0].por_modalidad.PRESENCIAL,['2']);
+ assert.equal(seguimiento.historicos,1);
+ assert.deepEqual(resultados,original);
+});
+for(const page of ['admin.html','admin-walmart.html'])test(page+': filtro del servicio excluye consignas ajenas incluso con historial',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'..',page),'utf8');
+ const start=html.indexOf('    function cursosParaServicio(');
+ const end=html.indexOf('    function actualizarFiltroCursos',start);
+ const c=vm.createContext({});vm.runInContext(html.slice(start,end),c);
+ const grupos=resultados.map(r=>({servicio,curso:r.curso}));
+ const seguimiento=construirSeguimiento(personas,resultados,catalogo,permite);
+ assert.deepEqual(Array.from(c.cursosParaServicio(grupos,seguimiento,servicio)),[propia,general].sort());
+ assert.ok(ajenas.every(curso=>c.cursosParaServicio(grupos,seguimiento,'').includes(curso)));
+});
