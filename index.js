@@ -304,6 +304,20 @@ function participantePuedeAccederCurso(
   participante,
   curso
 ) {
+  // Central de Documentos solo recibe sus propias consignas, incluso si
+  // un registro histórico usa otro slug o una variante del título.
+  const esCentralDocs = [
+    CENTRAL_DOCS_SERVICIO, "WALMART CENTRAL DE DOCUMENTOS",
+    "WALMART CENTRAL DOCUMENTOS", "CENTRAL DE DOCUMENTOS", "CENTRAL DOCS"
+  ].includes(normalizarNombre(participante?.servicio));
+  const identidadCurso = normalizarNombre(
+    [curso?.slug, curso?.nombre].filter(Boolean).join(" ")
+  );
+  if (esCentralDocs && /\bCONSIGNAS?\b/.test(identidadCurso)) {
+    return curso?.slug === CENTRAL_DOCS_SLUG ||
+      normalizarNombre(curso?.nombre) === normalizarNombre(CENTRAL_DOCS_NOMBRE);
+  }
+
   if (
     curso?.slug === CENTRAL_DOCS_SLUG ||
     curso?.nombre === CENTRAL_DOCS_NOMBRE
@@ -3389,6 +3403,7 @@ app.post(
         await pool.query(
           `SELECT
             nombre,
+            slug,
             calificacion_aprobatoria,
             calificacion_maxima_origen
            FROM cursos_capacitacion
@@ -3848,6 +3863,7 @@ inicializarBase()
 
     process.exit(1);
   });
+
 
 
 

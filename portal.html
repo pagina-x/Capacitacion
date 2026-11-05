@@ -1452,6 +1452,14 @@
       return Array.isArray(curso.serviciosPermitidos)&&curso.serviciosPermitidos.some(valor=>normalizar(valor)===normalizar(servicio));
     }
 
+    function consignasPermitidasCentral(curso,participante){
+      const normalizar=valor=>String(valor||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();
+      const esCentral=["WALMART CENTRAL DOCS","WALMART CENTRAL DE DOCUMENTOS","WALMART CENTRAL DOCUMENTOS","CENTRAL DE DOCUMENTOS","CENTRAL DOCS"].includes(normalizar(participante?.servicio));
+      const identidad=normalizar([curso?.id,curso?.slug,curso?.nombre,curso?.curso,curso?.clave_resultados].filter(Boolean).join(" "));
+      if(!esCentral||!/\bCONSIGNAS?\b/.test(identidad))return true;
+      return [curso?.id,curso?.slug].includes("consignas-walmart-central-documentos")||[curso?.nombre,curso?.curso].some(nombre=>normalizar(nombre)==="CONSIGNAS ESPECIFICAS WALMART CENTRAL DE DOCUMENTOS");
+    }
+
     function combinarCursos(cursosServidor,cursosCatalogo,participante){
       const servidor=Array.isArray(cursosServidor)?cursosServidor:[];
       const catalogo=Array.isArray(cursosCatalogo)?cursosCatalogo:[];
@@ -1505,7 +1513,7 @@
         });
       });
 
-      return combinados.sort((a,b)=>Number(a.orden||9999)-Number(b.orden||9999)||String(a.nombre).localeCompare(String(b.nombre),"es"));
+      return combinados.filter(curso=>consignasPermitidasCentral(curso,participante)).sort((a,b)=>Number(a.orden||9999)-Number(b.orden||9999)||String(a.nombre).localeCompare(String(b.nombre),"es"));
     }
     async function cargarCursos(){
       const [respuesta,catalogo]=await Promise.all([
@@ -1543,5 +1551,6 @@
   </script>
 </body>
 </html>
+
 
 
