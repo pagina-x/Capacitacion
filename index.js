@@ -1404,7 +1404,7 @@ async function guardarResultado({
         }
         const guardado = typeof anterior.resultado === 'string' ? JSON.parse(anterior.resultado) : anterior.resultado;
         await conexion.commit(); transaccionIniciada = false;
-        return guardado;
+        return { ...guardado, intento: 1 };
       }
     }
 
@@ -1417,9 +1417,8 @@ async function guardarResultado({
           ) AS ultimo_intento
          FROM resultados_capacitacion
          WHERE numero_empleado = ?
-           AND curso = ?
-           AND modalidad = ?`,
-        [numeroEmpleado, curso, modalidad]
+           AND curso = ?`,
+        [numeroEmpleado, curso]
       );
 
     // El bloqueo por persona y curso evita dos envíos simultáneos.
@@ -2775,7 +2774,6 @@ app.get(
           fecha
          FROM resultados_capacitacion
          WHERE numero_empleado = ?
-           AND modalidad = 'E-LEARNING'
          ORDER BY fecha ASC,
                   id ASC`,
         [

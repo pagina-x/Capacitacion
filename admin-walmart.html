@@ -2120,11 +2120,7 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
         .trim()
         .toLowerCase();
 
-      const modalidad = String(resultado.modalidad || "E-LEARNING")
-        .trim()
-        .toUpperCase();
-
-      return `${numeroEmpleado || resultado.identidad_presencial || resultado.nombre}__${curso}__${modalidad}`;
+      return `${numeroEmpleado || resultado.identidad_presencial || resultado.nombre}__${curso}`;
     }
 
     function crearGrupos(resultados) {
@@ -2147,7 +2143,7 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
             return diferencia || Number(a.id || 0) - Number(b.id || 0);
           });
 
-          // Un resultado vigente por persona, curso y modalidad en todos los servicios.
+          // Un resultado vigente por persona y curso en todos los servicios.
           // Los registros previos se conservan en la base para recuperación.
           historial = historial.slice(-1);
           historial.forEach(resultado => {
