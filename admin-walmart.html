@@ -1639,21 +1639,21 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
 <article class="kpi-ejecutivo"><small>PERSONAL EN SEGUIMIENTO</small><strong id="kpiPersonal">—</strong><span>Activos e inactivos con historial</span></article>
 <article class="kpi-ejecutivo"><small>CON EVALUACIONES</small><strong id="kpiParticipacion">—</strong><span id="kpiParticipacionNota">Incluye historial de bajas</span></article>
 <article class="kpi-ejecutivo atencion"><small>SIN EVALUACIONES</small><strong id="kpiSinEvaluacion">—</strong><span>Personal activo por atender</span></article>
-<article class="kpi-ejecutivo"><small>PERSONAL CON EVALUACIONES</small><strong id="kpiAprobacion">—</strong><span>Según filtros seleccionados</span></article>
+<article class="kpi-ejecutivo"><small>AVANCE DE CURSOS</small><strong id="kpiAprobacion">—</strong><span>Según filtros seleccionados</span></article>
 <article class="kpi-ejecutivo"><small>EVALUACIONES VISIBLES</small><strong id="kpiEvaluaciones">—</strong><span>Persona, curso y modalidad</span></article>
 </section>
 <details class="plantilla-detalle"><summary>Personal activo sin evaluaciones registradas</summary><p id="coberturaWalmart"></p><div id="sinEvaluacionWalmart"></div></details>
 <section id="filtrosGlobales" class="filtros-globales" aria-label="Filtros del panel"><p class="filtros-titulo">FILTRAR RESULTADOS · Aplica a las gráficas y a la tabla</p></section>
 <div class="analitica-grid">
     <p id="participacionRealWalmart" class="nota-participacion">Actualizando participación Walmart…</p>
-    <details id="detallePersonalWalmart" class="nota-participacion"><summary id="tituloPersonalWalmart">Ver personal según participación</summary><div id="listaPersonalWalmart"></div></details>
+    <details id="detallePersonalWalmart" class="nota-participacion"><summary id="tituloPersonalWalmart">Ver cursos realizados y pendientes</summary><div id="listaPersonalWalmart"></div></details>
     <section class="seccion-ejecutiva">
 
       <article class="panel panel-servicios-banner">
         <div class="panel-encabezado banner-encabezado">
           <div>
             <span class="banner-kicker">Panorama de capacitación</span>
-            <h2>Walmart · Participación por servicio</h2>
+            <h2>Walmart · Avance de cursos por servicio</h2>
           </div>
           <span>Selecciona un servicio para ver el detalle</span>
         </div>
@@ -1858,13 +1858,15 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
     function verPersonalWalmart(conEvaluacion) {
       const wm=location.pathname.startsWith('/admin-walmart')||(seguimientoWalmart?.servicios||[]).some(s=>s.servicio===filtroServicio.value);
       if(!wm){filtrarPorEstado(conEvaluacion?'aprobado':'no-aprobado');return;}
-      const datos=participacionWalmart(filtroServicio.value,filtroCurso.value,filtroModalidad.value);
-      const seleccion=new Map(datos.servicios.map(s=>[s.servicio,new Set(s.empleados)]));
-      const bases=new Map(datos.servicios.map(s=>[s.servicio,new Set(s.asignados)]));
-      const personas=(seguimientoWalmart?.plantilla||[]).filter(p=>bases.get(p.servicio)?.has(String(p.numero_empleado).trim())&&seleccion.get(p.servicio).has(String(p.numero_empleado).trim())===conEvaluacion);
+      const datos=avanceCursosWalmart(filtroServicio.value,filtroCurso.value,filtroModalidad.value);
+      const personas=new Map((seguimientoWalmart?.plantilla||[]).map(p=>[String(p.numero_empleado).trim(),p]));
+      const filas=datos.servicios.flatMap(s=>s.evaluaciones).filter(r=>r.realizado===conEvaluacion);
       const detalle=document.getElementById('detallePersonalWalmart');detalle.open=true;
-      document.getElementById('tituloPersonalWalmart').textContent=`${personas.length} personas ${conEvaluacion?'con':'sin'} evaluación según el servicio, curso y modalidad seleccionados`;
-      document.getElementById('listaPersonalWalmart').innerHTML=personas.map(p=>`<p>${escaparHtml(p.nombre)} · ${escaparHtml(p.numero_empleado)} · ${escaparHtml(p.servicio)}${Number(p.activo)===0?" · Inactivo (sin acceso)":""}</p>`).join('')||'<p>No hay personas en esta selección.</p>';
+      document.getElementById('tituloPersonalWalmart').textContent=`${filas.length} cursos ${conEvaluacion?'realizados':'pendientes'} según los filtros seleccionados`;
+      document.getElementById('listaPersonalWalmart').innerHTML=filas.map(r=>{
+        const p=personas.get(r.numero_empleado);
+        return `<p>${escaparHtml(p?.nombre||r.numero_empleado)} · ${escaparHtml(r.numero_empleado)} · ${escaparHtml(r.servicio)} · ${escaparHtml(r.curso)}${Number(p?.activo)===0?" · Inactivo (sin acceso)":""}</p>`;
+      }).join('')||'<p>No hay cursos en esta selección.</p>';
       detalle.scrollIntoView({behavior:'smooth',block:'center'});
     }
 
@@ -1879,20 +1881,44 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
       }).filter(Boolean);
       return {servicios:lista,total:lista.reduce((a,s)=>a+s.total,0),realizados:lista.reduce((a,s)=>a+s.realizados,0)};
     }
+    function porcentajeAvanceCursos(realizados,total) {
+      if(!total)return 0;
+      return realizados>=total?100:Math.min(99,obtenerPorcentaje(realizados,total));
+    }
+    function avanceCursosWalmart(servicio='',curso='',modalidad='') {
+      const datos=participacionWalmart(servicio,curso,modalidad);
+      const servicios=datos.servicios.map(s=>{
+        const evaluaciones=new Map();
+        for(const c of s.cursos){
+          const hechos=new Set((modalidad?(c.por_modalidad[modalidad]||[]):c.empleados).map(n=>String(n).trim()));
+          for(const numero of c.asignados||[]){
+            const numeroEmpleado=String(numero).trim();
+            evaluaciones.set(JSON.stringify([numeroEmpleado,c.nombre]),{numero_empleado:numeroEmpleado,curso:c.nombre,servicio:s.servicio,realizado:hechos.has(numeroEmpleado)});
+          }
+        }
+        const filas=[...evaluaciones.values()],total=filas.length,realizados=filas.filter(r=>r.realizado).length;
+        return {...s,evaluaciones:filas,total,realizados,porcentaje:porcentajeAvanceCursos(realizados,total)};
+      });
+      const total=servicios.reduce((a,s)=>a+s.total,0),realizados=servicios.reduce((a,s)=>a+s.realizados,0);
+      return {servicios,total,realizados,porcentaje:porcentajeAvanceCursos(realizados,total)};
+    }
+
     function pintarServiciosWalmart(lista,contenedor) {
-      contenedor.innerHTML=lista.map(s=>`<button type="button" class="servicio-item" data-servicio="${escaparHtml(s.servicio)}"><div class="servicio-info"><strong>${escaparHtml(s.servicio)}</strong><span class="servicio-porcentaje">${s.porcentaje}%</span></div><span class="servicio-detalle">${s.realizados}/${s.total} personas con evaluación</span><progress class="avance-real" max="100" value="${s.porcentaje}" aria-label="${s.porcentaje}% del personal con evaluación"></progress></button>`).join('')||'<p class="sin-datos">No hay personal activo asignado a este curso.</p>';
+      contenedor.innerHTML=lista.map(s=>`<button type="button" class="servicio-item" data-servicio="${escaparHtml(s.servicio)}"><div class="servicio-info"><strong>${escaparHtml(s.servicio)}</strong><span class="servicio-porcentaje">${s.porcentaje}%</span></div><span class="servicio-detalle">${s.realizados}/${s.total} cursos realizados</span><progress class="avance-real" max="100" value="${s.porcentaje}" aria-label="${s.porcentaje}% de cursos realizados"></progress></button>`).join('')||'<p class="sin-datos">No hay personal activo asignado a este curso.</p>';
       contenedor.querySelectorAll('[data-servicio]').forEach(b=>b.addEventListener('click',()=>{filtroServicio.value=b.dataset.servicio;aplicarFiltros();}));
     }
     function actualizarParticipacionGlobalWalmart() {
-      const datos=participacionWalmart(filtroServicio.value,filtroCurso.value,filtroModalidad.value);
+      const datos=avanceCursosWalmart(filtroServicio.value,filtroCurso.value,filtroModalidad.value);
       const wmSeleccionado=(seguimientoWalmart?.servicios||[]).some(s=>s.servicio===filtroServicio.value);
       const bloque=document.getElementById('participacionRealWalmart');
-      if(bloque)bloque.textContent=`Walmart: ${datos.realizados} de ${datos.total} personas con evaluación (${obtenerPorcentaje(datos.realizados,datos.total)}%). Incluye el historial de bajas sin habilitar su acceso; cada persona cuenta una vez.`;
+      if(bloque)bloque.textContent=`Walmart: ${datos.realizados} de ${datos.total} cursos realizados (${datos.porcentaje}%). Porcentaje = cursos realizados ÷ cursos asignados. Cada curso cuenta una vez por persona; se respetan las exclusiones de nuevos ingresos y el historial de bajas sin acceso.`;
       if(location.pathname.startsWith('/admin-walmart')||wmSeleccionado){
-        actualizarGrafica(datos.realizados,Math.max(0,datos.total-datos.realizados),obtenerPorcentaje(datos.realizados,datos.total));
-        document.querySelector('.grafica-centro span').textContent='Participación';
-        document.getElementById('leyendaAprobadosTexto').textContent=`${datos.realizados} con evaluación`;
-        document.getElementById('leyendaReprobadosTexto').textContent=`${Math.max(0,datos.total-datos.realizados)} sin evaluación`;
+        actualizarGrafica(datos.realizados,Math.max(0,datos.total-datos.realizados),datos.porcentaje);
+        document.getElementById('graficaPastel').setAttribute('aria-label',`${datos.realizados} cursos realizados y ${Math.max(0,datos.total-datos.realizados)} pendientes`);
+        document.getElementById('graficaPastel').title='Mostrar cursos pendientes';
+        document.querySelector('.grafica-centro span').textContent='Avance';
+        document.getElementById('leyendaAprobadosTexto').textContent=`${datos.realizados} cursos realizados`;
+        document.getElementById('leyendaReprobadosTexto').textContent=`${Math.max(0,datos.total-datos.realizados)} cursos pendientes`;
       }
       return datos;
     }
@@ -2215,7 +2241,7 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
 
     function actualizarResumen(grupos = gruposOriginales) {
       const datos=actualizarParticipacionGlobalWalmart();
-      document.getElementById('kpiAprobacion').textContent=datos.total?obtenerPorcentaje(datos.realizados,datos.total)+'%':'—';
+      document.getElementById('kpiAprobacion').textContent=datos.total?datos.porcentaje+'%':'—';
       document.getElementById('kpiEvaluaciones').textContent=grupos.length;
       pintarServiciosWalmart(datos.servicios,document.getElementById('resumenServicios'));
       const nombres=[...new Set(datos.servicios.flatMap(s=>s.cursos.map(c=>c.nombre)))];
@@ -3180,6 +3206,7 @@ controlVideoLogin.setAttribute("aria-pressed", String(videoPausadoUsuario));
 
 </body>
 </html>
+
 
 
 
