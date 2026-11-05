@@ -1418,22 +1418,19 @@ async function guardarResultado({
          FROM resultados_capacitacion
          WHERE numero_empleado = ?
            AND curso = ?
-           AND (? <> 'E-LEARNING' OR modalidad = 'E-LEARNING')`,
+           AND modalidad = ?`,
         [numeroEmpleado, curso, modalidad]
       );
 
     // El bloqueo por persona y curso evita dos envíos simultáneos.
     // Un reenvío idéntico ya se resolvió antes mediante envioId.
-    if (modalidad === "E-LEARNING" && Number(filasPrevias[0].ultimo_intento) > 0) {
+    if (Number(filasPrevias[0].ultimo_intento) > 0) {
       const error = new Error("Ya realizaste tu único intento de este curso. Consulta tu resultado en el portal.");
       error.codigo = 409;
       throw error;
     }
 
-    const intento =
-      Number(
-        filasPrevias[0].ultimo_intento
-      ) + 1;
+    const intento = 1;
 
     const [resultado] =
       await conexion.query(
@@ -3863,6 +3860,7 @@ inicializarBase()
 
     process.exit(1);
   });
+
 
 
 

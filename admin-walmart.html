@@ -2147,33 +2147,12 @@ progress.avance-real{display:block;appearance:none;-webkit-appearance:none;width
             return diferencia || Number(a.id || 0) - Number(b.id || 0);
           });
 
-          const servicioNormalizado = String(
-            historial[historial.length - 1]?.servicio || ""
-          )
-            .trim()
-            .toUpperCase();
-
-          const esAzcapotzalco = [
-            "WALMART AZCAPOTZALCO",
-            "AZCAPOTZALCO"
-          ].includes(servicioNormalizado);
-
-          // Para Azcapotzalco se presenta un solo intento por persona/curso.
-          // Conservamos únicamente el resultado más reciente en la vista;
-          // los registros históricos de la base no se eliminan.
-          if (esAzcapotzalco && historial.length > 1 && !historial.some(r=>r.origen==='lista-presencial')) {
-            historial = [historial[historial.length - 1]];
-          }
-
-          historial.forEach((resultado, indice) => {
-            const intentoGuardado = Number(resultado.intento);
-
-            resultado.intento_visible =
-              esAzcapotzalco
-                ? 1
-                : Number.isInteger(intentoGuardado) && intentoGuardado > 0
-                  ? intentoGuardado
-                  : indice + 1;
+          // Un resultado vigente por persona, curso y modalidad en todos los servicios.
+          // Los registros previos se conservan en la base para recuperación.
+          historial = historial.slice(-1);
+          historial.forEach(resultado => {
+            resultado.intento_visible = 1;
+            resultado.intento = 1;
           });
 
           const ultimo = historial[historial.length - 1];
