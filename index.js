@@ -3,6 +3,7 @@ const WALMART_PRESENCIAL = require("./walmart-presencial");
 const WALMART_PADRON = require("./walmart-padron");
 const PADRON_WALMART = require("./padron/walmart-2026-10-28.json");
 const CONTROL_ACCESOS = require("./control-accesos-evaluation");
+const CODIGOS_EMERGENCIA = require("./codigos-emergencia-evaluation");
 const FELIX = require("./felix-evaluation");
 const AZCAPOTZALCO = require("./azcapotzalco-evaluation");
 const AZCAPOTZALCO_PATRULLEROS = require("./azcapotzalco-patrulleros-evaluation");
@@ -328,6 +329,7 @@ function participantePuedeAccederCurso(
     );
   }
 
+  if(curso?.slug==="codigos-emergencia-walmart"||curso?.nombre==="Códigos de emergencia — Walmart")return CONTROL_ACCESOS.servicioPermitido(participante?.servicio);
   if(curso?.slug==="control-accesos-walmart"||curso?.nombre==="Control de Accesos — Walmart")return CONTROL_ACCESOS.servicioPermitido(participante?.servicio);
   if(curso?.slug===NET_VET_SLUG||curso?.nombre===NET_VET_NOMBRE)return servicioNetVet(participante?.servicio);
   if(curso?.slug===FELIX.SLUG||curso?.nombre===FELIX.NOMBRE)return FELIX.servicioPermitido(participante?.servicio);
@@ -2996,7 +2998,7 @@ app.use(
         return res
           .status(403)
           .send(
-            "Este curso está disponible únicamente para el servicio REUNION."
+            "Este curso no está asignado a tu servicio."
           );
       }
 
@@ -3206,6 +3208,38 @@ app.post(
   }
 );
 
+// Códigos de emergencia: calificación y respuestas verificadas en el servidor.
+app.post('/api/portal/codigos-emergencia/resultados', requerirParticipante, limiteResultados, async (req, res) => {
+  try {
+    if (req.sesionEvaluacion) return res.status(403).json({ mensaje: 'Ingresa al portal para realizar este curso.' });
+    if (!CONTROL_ACCESOS.servicioPermitido(req.participante.servicio)) return res.status(403).json({ mensaje: 'Curso disponible únicamente para servicios Walmart.' });
+    if (String(req.body.numero_empleado_sesion || '') !== String(req.participante.numero_empleado)) return res.status(409).json({ mensaje: 'Cambió la sesión. Ingresa con la cuenta que inició el examen.' });
+    const envioId = String(req.body.envio_id || '');
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(envioId)) return res.status(400).json({ mensaje: 'El identificador del intento no es válido.' });
+    const nota = CODIGOS_EMERGENCIA.calificar(req.body.respuestas);
+    const huellaEnvio = crypto.createHash('sha256').update(JSON.stringify(req.body.respuestas)).digest('hex');
+    const resultado = await guardarResultado({
+      nombre: req.participante.nombre,
+      numeroEmpleado: req.participante.numero_empleado,
+      servicio: req.participante.servicio,
+      curso: CODIGOS_EMERGENCIA.NOMBRE,
+      calificacionRecibida: nota.calificacion,
+      calificacionMaximaRecibida: 100,
+      totalPreguntasRecibido: CODIGOS_EMERGENCIA.TOTAL_PREGUNTAS,
+      erroresRecibidos: nota.errores,
+      respuestasCompletasRecibidas: nota.respuestas,
+      modalidadRecibida: 'E-LEARNING',
+      calificacionAprobatoria: 80,
+      envioId,
+      huellaEnvio
+    });
+    return res.status(201).json({ mensaje: 'Calificación guardada correctamente.', ...resultado });
+  } catch (error) {
+    console.error('Error al guardar Códigos de emergencia:', error);
+    return res.status(error.codigo || 500).json({ mensaje: error.codigo ? error.message : 'No fue posible guardar. Conservamos tus respuestas para reintentar.' });
+  }
+});
+
 // Evaluación de Control de Accesos para todos los servicios Walmart.
 app.post('/api/portal/control-accesos/resultados',requerirParticipante,limiteResultados,async(req,res)=>{
  try{
@@ -3388,6 +3422,7 @@ app.post(
         150
       );
 
+      if(slug==="codigos-emergencia-walmart")return res.status(400).json({mensaje:"Usa el envío de respuestas de Códigos de emergencia."});
       if(slug===CONTROL_ACCESOS.SLUG)return res.status(400).json({mensaje:"Usa el envío de respuestas de Control de Accesos."});
       if(slug===NET_VET_SLUG)return res.status(400).json({mensaje:"Usa el envío de respuestas de la evaluación NET y VET."});
       if(slug===FELIX.SLUG)return res.status(400).json({mensaje:'Usa el envío de respuestas de la evaluación Félix Cuevas.'});
@@ -3567,6 +3602,7 @@ app.post(
       );
 
       if(curso===FELIX.NOMBRE&&String(req.body.modalidad||'E-LEARNING').trim().toUpperCase()!=='PRESENCIAL')return res.status(401).json({mensaje:'El curso e-learning Félix Cuevas requiere una sesión y el envío de sus respuestas.'});
+      if(curso==="Códigos de emergencia — Walmart")return res.status(401).json({mensaje:"Códigos de emergencia requiere una sesión válida y el envío de respuestas."});
       if(curso===CONTROL_ACCESOS.NOMBRE)return res.status(401).json({mensaje:"Control de Accesos requiere una sesión válida y el envío de respuestas."});
       if(curso===AZCAPOTZALCO.NOMBRE)return res.status(401).json({mensaje:'Walmart Azcapotzalco requiere una sesión válida y el envío de respuestas desde su evaluación.'});
       if(curso===NET_VET_NOMBRE)return res.status(401).json({mensaje:"NET y VET requiere una sesión y el envío de respuestas desde su evaluación."});
@@ -3858,6 +3894,7 @@ inicializarBase()
 
     process.exit(1);
   });
+
 
 
 

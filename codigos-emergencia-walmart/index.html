@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102d40">
+  <meta name="description" content="Los 12 códigos de emergencia Walmart para personal de seguridad: protocolos, equipo y ejercicios prácticos.">
+  <title>Códigos de emergencia · Walmart</title>
+  <link rel="stylesheet" href="curso.css">
+  <script defer src="curso.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ir al contenido</a>
+  <header class="topbar">
+    <a class="brand" href="/portal"><strong>Capacitación</strong><span>FORMACIÓN PROFESIONAL</span></a>
+    <a class="back" href="/portal">← Mi capacitación</a>
+  </header>
+  <div class="layout">
+    <aside>
+      <p class="eyebrow">CURSO COMÚN WALMART</p>
+      <p class="side-title">Códigos de<br> emergencia</p>
+      <p id="participant">Validando tu sesión…</p>
+      <div class="progress-box">
+        <div><span>Tu recorrido</span><strong id="progress-count">0 %</strong></div>
+        <progress id="progress" max="14" value="0" aria-label="Temas revisados"></progress>
+        <p id="progress-label">0 de 14 temas revisados</p>
+        <p id="practice-progress">0 de 4 ejercicios completados</p>
+      </div>
+      <details id="contents">
+        <summary>Contenido del curso</summary>
+        <nav aria-label="Temas del curso">
+          <button type="button" data-page="0"><span>01</span>Bienvenida</button>
+          <button type="button" data-page="1"><span>02</span>Los 12 códigos</button>
+          <button type="button" data-page="2"><span>03</span>Rojo y Naranja</button>
+          <button type="button" data-page="3"><span>04</span>Blanco y Negro</button>
+          <button type="button" data-page="4"><span>05</span>Gris y Ámbar</button>
+          <button type="button" data-page="5"><span>06</span>Café y Azul</button>
+          <button type="button" data-page="6"><span>07</span>Verde y Violeta</button>
+          <button type="button" data-page="7"><span>08</span>Oro y Adam</button>
+          <button type="button" data-page="8"><span>09</span>Equipo por emergencia</button>
+          <button type="button" data-page="9"><span>10</span>Ejercicio: identifica</button>
+          <button type="button" data-page="10"><span>11</span>Ejercicio: derrame</button>
+          <button type="button" data-page="11"><span>12</span>Ejercicio: equipo</button>
+          <button type="button" data-page="12"><span>13</span>Ejercicio: maleta</button>
+          <button type="button" data-page="13"><span>14</span>Antes de la evaluación</button>
+          <button type="button" id="exam-nav" disabled><span>15</span>Evaluación final</button>
+        </nav>
+      </details>
+      <p class="side-note">10 preguntas · Un solo intento<br>Aprobación: 80/100</p>
+    </aside>
+    <main id="main">
+      <div id="auth" class="notice" hidden>
+        <h2>Ingresa para continuar</h2>
+        <p id="auth-message">Abre el portal con tu nombre y número de empleado.</p>
+        <a class="button" href="/portal" target="_blank" rel="noopener">Ingresar al portal</a>
+        <button id="check-session" type="button">Ya ingresé, continuar</button>
+      </div>
+      <p id="status" role="status" aria-live="polite">Preparando tu curso…</p>
+
+      <section class="lesson" hidden>
+        <p class="eyebrow">PERSONAL DE SEGURIDAD · WALMART</p>
+        <h1 tabindex="-1">Códigos de emergencia</h1>
+        <div class="hero">
+          <div><p class="lead">Identifica el código.<br>Conoce cómo actuar.</p><p>Revisa los 12 códigos de color, el equipo que corresponde a cada emergencia y la coordinación con Gerencia.</p><a class="text-link" href="#pagina-2" data-jump="1">Explorar los 12 códigos →</a></div>
+          <div class="hero-art"><img src="assets/walmart.png" alt="Walmart" width="686" height="447"><div class="spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>12 CÓDIGOS DE COLOR</p></div>
+        </div>
+        <div class="intro-line"><p><strong>Aprende.</strong> Revisa cada tema y su equipo.</p><p><strong>Practica.</strong> Completa los cuatro ejercicios con retroalimentación.</p><p><strong>Evalúate.</strong> Responde 10 preguntas. Tu resultado se guardará en el portal.</p></div>
+        <div class="callout">Actúa dentro de las funciones que te correspondan y sigue las indicaciones de Gerencia y de las brigadas.</div>
+      </section>
+
+      <section class="lesson" hidden>
+        <p class="eyebrow">EL SISTEMA</p><h1 tabindex="-1">Los 12 códigos de color</h1>
+        <p>Cada código identifica una emergencia y un protocolo. Selecciona uno para revisar su significado.</p>
+        <div class="code-grid">
+          <button type="button" data-jump="2"><img src="assets/rojo.png" alt="Código Rojo" width="708" height="128"><span>Incendio en la unidad</span></button>
+          <button type="button" data-jump="2"><img src="assets/naranja.png" alt="Código Naranja" width="708" height="128"><span>Fugas o derrames químicos</span></button>
+          <button type="button" data-jump="3"><img src="assets/blanco.png" alt="Código Blanco" width="708" height="128"><span>Lesionado o emergencia médica</span></button>
+          <button type="button" data-jump="3"><img src="assets/negro.png" alt="Código Negro" width="708" height="128"><span>Desastre natural</span></button>
+          <button type="button" data-jump="4"><img src="assets/gris.png" alt="Código Gris" width="708" height="128"><span>Asalto en la unidad</span></button>
+          <button type="button" data-jump="4"><img src="assets/ambar.png" alt="Código Ámbar" width="708" height="128"><span>Motines o alborotos populares</span></button>
+          <button type="button" data-jump="5"><img src="assets/cafe.png" alt="Código Café" width="708" height="128"><span>Disparos dentro o cerca de la unidad</span></button>
+          <button type="button" data-jump="5"><img src="assets/azul.png" alt="Código Azul" width="708" height="128"><span>Amenaza de bomba</span></button>
+          <button type="button" data-jump="6"><img src="assets/verde.png" alt="Código Verde" width="708" height="128"><span>Situación de rehenes</span></button>
+          <button type="button" data-jump="6"><img src="assets/violeta.png" alt="Código Violeta" width="708" height="128"><span>Amenaza nuclear</span></button>
+          <button type="button" data-jump="7"><img src="assets/oro.png" alt="Código Oro" width="708" height="128"><span>Secuestro con demanda de rescate</span></button>
+          <button type="button" data-jump="7"><img src="assets/adam.png" alt="Código Adam" width="708" height="128"><span>Niño extraviado en la unidad</span></button>
+        </div>
+      </section>
+
+      <section class="lesson" hidden>
+        <p class="eyebrow">INCENDIO Y DERRAMES</p><h1 tabindex="-1">Rojo y Naranja</h1>
+        <div class="pair">
+          <article><img class="code-banner" src="assets/rojo.png" alt="Código Rojo" width="708" height="128"><h2>Incendio en la unidad</h2><h3>Equipo y atención</h3><ul><li>Radio, equipo de protección personal (EPP) de bombero y extintores.</li><li>Con extintores: al menos dos brigadistas.</li><li>Con hidrantes: dos equipos de cuatro personas.</li></ul><p>En cada equipo de hidrantes: pitonero, ayudante, controlador de válvulas y coordinador.</p></article>
+          <article><img class="code-banner" src="assets/naranja.png" alt="Código Naranja" width="708" height="128"><h2>Fugas o derrames de productos químicos peligrosos</h2><p>Gas LP, gas natural, diésel, gasolina o amoniaco.</p><h3>Equipo</h3><ul><li>Material de absorción o contención.</li><li>Conos, barricadas temporales, cinta y areneros.</li></ul></article>
+        </div>
+      </section>
+
+      <section class="lesson" hidden>
+        <p class="eyebrow">MÉDICA Y DESASTRE NATURAL</p><h1 tabindex="-1">Blanco y Negro</h1>
+        <div class="pair">
+          <article><img class="code-banner" src="assets/blanco.png" alt="Código Blanco" width="708" height="128"><h2>Persona lesionada o emergencia médica</h2><p>La atiende la brigada de primeros auxilios.</p><h3>Equipo</h3><p>Botiquín, guantes de látex, radio y chaleco.</p></article>
+          <article><img class="code-banner" src="assets/negro.png" alt="Código Negro" width="708" height="128"><h2>Desastre natural</h2><h3>Equipo y actuación</h3><ul><li>Botiquín, radio portátil con pilas y EPP de bombero.</li><li>Actúa según las indicaciones de Gerencia.</li><li>Identifica zonas seguras dentro de la unidad.</li></ul></article>
+        </div>
+      </section>
+
+      <section class="lesson" hidden>
+        <p class="eyebrow">ASALTO Y DISTURBIOS</p><h1 tabindex="-1">Gris y Ámbar</h1>
+        <div class="pair">
+          <article><img class="code-banner" src="assets/gris.png" alt="Código Gris" width="708" height="128"><h2>Asalto en el interior de la unidad</h2><p>Con la emergencia controlada y si hay lesionados, prepara radio, chaleco, guantes de látex y botiquín.</p></article>
+          <article><img class="code-banner" src="assets/ambar.png" alt="Código Ámbar" width="708" height="128"><h2>Motines o alborotos populares</h2><p>Con la emergencia controlada y si hay lesionados, prepara radio, chaleco, guantes de látex y botiquín.</p></article>
+        </div><div class="callout">En estos códigos, el material indica preparar la atención a lesionados cuando la emergencia esté controlada.</div>
+      </section>
+
+      <section class="lesson" hidden>
+        <p class="eyebrow">DISPAROS Y BOMBA</p><h1 tabindex="-1">Café y Azul</h1>
+        <div class="pair">
+          <article><img class="code-banner" src="assets/cafe.png" alt="Código Café" width="708" height="128"><h2>Disparos de armas</h2><p>Disparos dentro o cerca de la unidad.</p><p>Con la emergencia controlada y si hay lesionados, prepara radio, chaleco, guantes de látex y botiquín.</p></article>
+          <article><img class="code-banner" src="assets/azul.png" alt="Código Azul" width="708" height="128"><h2>Amenaza de bomba</h2><p>Bolsa, caja o maleta sospechosa.</p><ul><li>Actúa según las indicaciones de Gerencia.</li><li>Participa en la coordinación de la evaluación de la unidad.</li></ul></article>
+        </div><div class="callout">El ejercicio de la presentación recuerda que mover o abrir un objeto sospechoso es peligroso.</div>
+      </section>
+
+      <section class="lesson" hidden>
+        <p class="eyebrow">REHENES Y AMENAZA NUCLEAR</p><h1 tabindex="-1">Verde y Violeta</h1>
+        <div class="pair">
+          <article><img class="code-banner" src="assets/verde.png" alt="Código Verde" width="708" height="128"><h2>Situación de rehenes</h2><ul><li>Ten tu radio a la mano.</li><li>Controlada la emergencia y con lesionados: chaleco, guantes de látex y botiquín.</li></ul></article>
+          <article><img class="code-banner" src="assets/violeta.png" alt="Código Violeta" width="708" height="128"><h2>Amenaza nuclear</h2><ul><li>Gerencia designa a un jefe de departamento.</li><li>Trabaja con Policía, Protección Civil y Bomberos si el incidente afecta directamente la unidad.</li></ul></article>
+        </div>
+      </section>
+
+      <section class="lesson" hidden>
+        <p class="eyebrow">SECUESTRO Y NIÑO EXTRAVIADO</p><h1 tabindex="-1">Oro y Adam</h1>
+        <div class="pair">
+          <article><img class="code-banner" src="assets/oro.png" alt="Código Oro" width="708" height="128"><h2>Secuestro con demanda de rescate</h2><p>Actúa según las indicaciones de Gerencia.</p></article>
+          <article><img class="code-banner" src="assets/adam.png" alt="Código Adam" width="708" height="128"><h2>Niño extraviado en la unidad</h2><p>Participa en la coordinación de la búsqueda del menor.</p></article>
+        </div>
+      </section>
+
+      <section class="lesson" hidden>
+        <p class="eyebrow">RESUMEN DE EQUIPO</p><h1 tabindex="-1">Equipo por tipo de emergencia</h1>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Equipo por emergencia"><table><thead><tr><th scope="col">Código y situación</th><th scope="col">Equipo o coordinación</th></tr></thead><tbody>
+          <tr><th scope="row">Rojo · Incendio</th><td>Radio, EPP de bombero y extintores. Hidrantes: dos equipos de cuatro.</td></tr>
+          <tr><th scope="row">Blanco · Lesionados</th><td>Botiquín, guantes de látex, radio y chaleco.</td></tr>
+          <tr><th scope="row">Gris, Ámbar, Café y Verde</th><td>Con la emergencia controlada y lesionados: radio, chaleco, guantes de látex y botiquín.</td></tr>
+          <tr><th scope="row">Naranja · Derrames</th><td>Material de absorción o contención: conos, barricadas, cinta y areneros.</td></tr>
+          <tr><th scope="row">Negro · Desastre natural</th><td>Botiquín, radio portátil con pilas y EPP de bombero.</td></tr>
+          <tr><th scope="row">Azul, Violeta y Oro</th><td>Actúa según las indicaciones de Gerencia y participa en la coordinación que corresponda.</td></tr>
+          <tr><th scope="row">Adam · Niño extraviado</th><td>Participa en la coordinación de la búsqueda del menor.</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="lesson" hidden>
+        <p class="eyebrow">EJERCICIO 1 DE 4</p><h1 tabindex="-1">Identifica el código</h1>
+        <p class="scenario">Un cliente se desploma en el pasillo y no responde. Una persona grita pidiendo ayuda.</p>
+        <div class="practice" data-practice="0" role="group" aria-label="Selecciona el código">
+          <button type="button" data-answer="0"><b>A</b> Código Rojo</button><button type="button" data-answer="1"><b>B</b> Código Blanco</button><button type="button" data-answer="2"><b>C</b> Código Gris</button>
+          <div class="feedback" role="status" aria-live="polite" hidden></div>
+        </div><p class="practice-note">Estos ejercicios son de práctica. Puedes corregir tu respuesta.</p>
+      </section>
+
+      <section class="lesson" hidden>
+        <p class="eyebrow">EJERCICIO 2 DE 4</p><h1 tabindex="-1">Derrame sin fuego</h1>
+        <p class="scenario">Se rompe la manguera de una pipa y comienza a derramarse diésel en el patio de maniobras. No hay fuego.</p>
+        <div class="practice" data-practice="1" role="group" aria-label="Selecciona el código">
+          <button type="button" data-answer="0"><b>A</b> Código Rojo</button><button type="button" data-answer="1"><b>B</b> Código Naranja</button><button type="button" data-answer="2"><b>C</b> Código Negro</button>
+          <div class="feedback" role="status" aria-live="polite" hidden></div>
+        </div><p class="practice-note">Estos ejercicios son de práctica. Puedes corregir tu respuesta.</p>
+      </section>
+
+      <section class="lesson" hidden>
+        <p class="eyebrow">EJERCICIO 3 DE 4</p><h1 tabindex="-1">El equipo correcto</h1>
+        <p class="scenario">Se activa el Código Blanco. ¿Qué equipo debes llevar?</p>
+        <div class="practice" data-practice="2" role="group" aria-label="Selecciona el equipo">
+          <button type="button" data-answer="0"><b>A</b> Botiquín de primeros auxilios, guantes de látex, radio y chaleco.</button><button type="button" data-answer="1"><b>B</b> EPP de bombero y extintores.</button><button type="button" data-answer="2"><b>C</b> Material de absorción: conos, barricadas, cinta y areneros.</button>
+          <div class="feedback" role="status" aria-live="polite" hidden></div>
+        </div><p class="practice-note">Estos ejercicios son de práctica. Puedes corregir tu respuesta.</p>
+      </section>
+
+      <section class="lesson" hidden>
+        <p class="eyebrow">EJERCICIO 4 DE 4</p><h1 tabindex="-1">Maleta sospechosa</h1>
+        <p class="scenario">Encuentras una maleta sin dueño en el acceso. Un cliente dice que la dejó un desconocido.</p>
+        <div class="practice" data-practice="3" role="group" aria-label="Selecciona la actuación">
+          <button type="button" data-answer="0"><b>A</b> Código Azul: aviso a Gerencia, sigo sus indicaciones y participo en la evaluación de la unidad.</button><button type="button" data-answer="1"><b>B</b> Código Negro: la levanto y la llevo a la bodega.</button><button type="button" data-answer="2"><b>C</b> Código Gris: la abro para ver qué contiene.</button>
+          <div class="feedback" role="status" aria-live="polite" hidden></div>
+        </div><p class="practice-note">Estos ejercicios son de práctica. Puedes corregir tu respuesta.</p>
+      </section>
+
+      <section class="lesson" hidden>
+        <p class="eyebrow">ANTES DE LA EVALUACIÓN</p><h1 tabindex="-1">Repasa lo aprendido</h1>
+        <ol class="recap"><li><strong>Identifica la emergencia.</strong> Relaciona lo que observas con el código correspondiente.</li><li><strong>Reconoce el equipo.</strong> Distingue incendio, derrames, atención médica y desastres naturales.</li><li><strong>Recuerda la coordinación.</strong> Sigue las indicaciones de Gerencia y de las brigadas.</li></ol>
+        <div class="callout">Completa los cuatro ejercicios antes de iniciar. La evaluación final tiene 10 preguntas y permite un solo intento. Necesitas 8 respuestas correctas para aprobar.</div>
+        <button class="button" type="button" id="review-exam">Ir a evaluación →</button>
+      </section>
+
+      <section id="exam" hidden>
+        <p class="eyebrow">EVALUACIÓN FINAL</p><h1 tabindex="-1">Códigos de emergencia</h1>
+        <p>10 preguntas · 10 puntos por respuesta correcta · Aprobación: 80/100.</p>
+        <p>Un solo intento. Dispones de 15 minutos desde que inicies. Al terminar el tiempo se enviarán las respuestas que hayas contestado.</p>
+        <button id="begin" class="button" type="button">Iniciar mi único intento →</button>
+        <p id="timer" class="timer" role="timer" aria-label="Tiempo restante" hidden></p>
+        <form id="exam-form" hidden><div id="questions"></div><button id="submit" class="button" type="submit">Finalizar y guardar evaluación</button></form>
+        <div id="result" class="result" tabindex="-1" hidden></div>
+        <button id="retry" class="button" type="button" hidden>Reintentar guardado</button>
+      </section>
+      <footer id="navigation" hidden><button id="prev" type="button">← Anterior</button><span id="page-label"></span><button id="next" class="button" type="button">Siguiente →</button></footer>
+      <div class="footnote">Material: Códigos de Emergencia · Walmart</div>
+    </main>
+  </div>
+</body>
+</html>

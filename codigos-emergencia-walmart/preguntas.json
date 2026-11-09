@@ -1,0 +1,42 @@
+[
+  {
+    "q": "Se presenta un incendio en la unidad. ¿Qué código corresponde?",
+    "options": ["Código Gris", "Código Rojo", "Código Blanco", "Código Negro"]
+  },
+  {
+    "q": "Se derrama diésel en el patio de maniobras y no hay fuego. ¿Qué código y material corresponden?",
+    "options": ["Naranja: material de absorción o contención, conos, barricadas, cinta y areneros", "Rojo: únicamente extintores", "Negro: radio portátil con pilas", "Adam: equipo para la búsqueda de un menor"]
+  },
+  {
+    "q": "Se activa el Código Blanco por una emergencia médica. ¿Qué equipo señala el material?",
+    "options": ["EPP de bombero y extintores", "Conos, barricadas y areneros", "Botiquín, guantes de látex, radio y chaleco", "Solo radio portátil con pilas"]
+  },
+  {
+    "q": "¿Qué código corresponde a un desastre natural y qué indicación debe seguirse?",
+    "options": ["Oro: coordinar la búsqueda de un menor", "Negro: seguir las indicaciones de Gerencia e identificar zonas seguras", "Ámbar: atender un derrame químico", "Verde: atender un incendio"]
+  },
+  {
+    "q": "¿Qué relación entre código y emergencia es correcta?",
+    "options": ["Gris: disturbios; Ámbar: asalto", "Gris: emergencia médica; Ámbar: incendio", "Gris: amenaza de bomba; Ámbar: niño extraviado", "Gris: asalto en la unidad; Ámbar: motines o alborotos populares"]
+  },
+  {
+    "q": "Se reportan disparos de armas dentro o cerca de la unidad. ¿Qué código corresponde?",
+    "options": ["Código Café", "Código Naranja", "Código Blanco", "Código Oro"]
+  },
+  {
+    "q": "Encuentras una maleta sospechosa sin dueño. ¿Qué opción coincide con la presentación?",
+    "options": ["Negro: mover la maleta a la bodega", "Gris: abrir la maleta para revisarla", "Azul: avisar a Gerencia, seguir sus indicaciones y participar en la evaluación de la unidad", "Adam: iniciar la búsqueda de un menor"]
+  },
+  {
+    "q": "¿Qué indica el Código Verde y cuándo se prepara el equipo para atender lesionados?",
+    "options": ["Indica incendio y siempre se inicia con hidrantes", "Indica rehenes; con la emergencia controlada y lesionados se prepara chaleco, guantes de látex y botiquín", "Indica desastre natural y se prepara material de absorción", "Indica secuestro con rescate y se inicia la búsqueda de un menor"]
+  },
+  {
+    "q": "¿Qué indica el Código Violeta y quién designa al jefe de departamento?",
+    "options": ["Amenaza nuclear; Gerencia designa al jefe de departamento", "Amenaza de bomba; lo designa un cliente", "Motines; lo designa cualquier visitante", "Persona lesionada; lo designa el proveedor"]
+  },
+  {
+    "q": "¿Qué relación es correcta para los códigos Oro y Adam?",
+    "options": ["Oro: niño extraviado; Adam: secuestro con rescate", "Oro: asalto; Adam: emergencia médica", "Oro: incendio; Adam: desastre natural", "Oro: secuestro con demanda de rescate; Adam: niño extraviado en la unidad"]
+  }
+]

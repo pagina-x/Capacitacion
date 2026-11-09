@@ -8,7 +8,8 @@
     "generar-hash": "node generar-hash.js",
     "audit:la-naranja": "node tests/la-naranja-server.test.cjs",
     "audit:azcapotzalco": "node tests/azcapotzalco-server.test.cjs",
-    "audit:control-accesos": "node tests/control-accesos-server.test.cjs && node tests/control-accesos-client.test.cjs && node tests/control-accesos-admin.test.cjs"
+    "audit:control-accesos": "node tests/control-accesos-server.test.cjs && node tests/control-accesos-client.test.cjs && node tests/control-accesos-admin.test.cjs",
+    "audit:codigos-emergencia": "node --test tests/codigos-emergencia-server.test.cjs tests/codigos-emergencia-client.test.cjs"
   },
   "author": "",
   "license": "ISC",
@@ -25,3 +26,4 @@
     "mysql2": "3.22.6"
   }
 }
+

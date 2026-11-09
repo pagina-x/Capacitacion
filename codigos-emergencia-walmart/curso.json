@@ -1,0 +1,13 @@
+{
+  "id": "codigos-emergencia-walmart",
+  "nombre": "Códigos de emergencia — Walmart",
+  "curso": "Códigos de emergencia — Walmart",
+  "descripcion": "Los 12 códigos de emergencia, el equipo por incidente y cuatro ejercicios prácticos para personal de seguridad Walmart.",
+  "ruta": "codigos-emergencia-walmart/",
+  "archivo_html": "index.html",
+  "solo_walmart": true,
+  "activo": true,
+  "orden": 56,
+  "calificacion_aprobatoria": 80,
+  "calificacion_maxima_origen": 100
+}
