@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montachoques | Capacitación</title>
+<style>
+:root {color-scheme:light; --ink:#132941; --blue:#145cc8; --muted:#4e647b; --line:#d5e1ef; background:#eef4fb; color:var(--ink); font: 16px/1.55 system-ui,sans-serif}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0}
+main {max-width:960px; margin:auto; padding:32px 18px 56px}
+nav ol {list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; padding:0}
+nav li {padding:7px 15px; background:#fff; color:var(--muted); border:1px solid var(--line); border-radius:100px}
+nav [aria-current] {background:#173a65; color:#fff; border-color:#173a65}
+section {padding:clamp(22px,5vw,50px); background:white; border:1px solid var(--line); border-radius:22px; box-shadow:0 14px 40px #183a6112}
+.hero {display:grid; grid-template-columns:1.05fr 1fr; gap:24px; align-items:center}
+.hero img,video {width:100%; display:block; border-radius:14px; background:#10253f}
+h1,h2 {line-height:1.13; margin:0 0 16px; letter-spacing:-.035em}
+h1 {font-size:clamp(38px,6vw,63px)}
+h2 {font-size:clamp(25px,4vw,38px)}
+p {color:var(--muted)}
+.kicker {font-weight:750; color:var(--blue); margin:0 0 10px}
+button {cursor:pointer; border:0; border-radius:10px; background:var(--blue); color:#fff; padding:12px 18px; font:inherit; font-weight:700}
+button.secondary {background:#e7effb; color:#142f50}
+button:disabled {opacity:.5;cursor:default}
+:focus-visible {outline:3px solid #2872d2; outline-offset:3px}
+.actions {display:flex; flex-wrap:wrap; gap:12px; margin-top:22px}
+.quizbar {display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:16px}
+#clock {background:#eef5ff; padding:5px 12px; border-radius:8px; font-weight:800; font-variant-numeric:tabular-nums}
+#clock.urgent {background:#ffefed; color:#941e18}
+progress {width:100%; height:10px; accent-color:var(--blue)}
+fieldset {padding:0; margin:20px 0 0; border:0; min-width:0}
+legend {font-size:1.2rem; font-weight:750; margin-bottom:12px}
+label {display:flex; align-items:flex-start; gap:10px; margin:9px 0; padding:12px; border:1px solid var(--line); border-radius:10px; cursor:pointer}
+label:has(:checked) {background:#eef5ff; border-color:var(--blue)}
+input {margin-top:6px; accent-color:var(--blue)}
+#score {font-size:2.4rem; font-weight:800; color:var(--blue); margin:0}
+#review li {padding:8px 0}
+@media(max-width:640px) {.hero {grid-template-columns:1fr} main {padding-top:18px}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Etapas del curso"><ol>
+<li aria-current="step">Bienvenida</li><li>Video</li><li>Cuestionario</li><li>Resultado</li>
+</ol></nav>
+<section id="welcome">
+<div class="hero">
+<div>
+<p class="kicker">Bienvenida al curso</p>
+<h1 tabindex="-1">Montachoques</h1>
+<p><strong>Identifica las señales y prevén el riesgo.</strong></p>
+<p>Aprende a reconocer una posible extorsión vial y a aplicar medidas de conducción preventiva durante el servicio.</p>
+<p>Video de 5 minutos · 10 preguntas · 10 minutos de evaluación</p>
+<button id="watch">Ver el video</button>
+</div>
+<img src="portada.jpg" alt="">
+</div>
+</section>
+<section id="lesson" hidden>
+<h2 tabindex="-1">Video del curso</h2>
+<video id="video" controls playsinline preload="metadata" poster="portada.jpg" src="montachoques.mp4"></video>
+<p id="video-error" role="alert" hidden>El video no se pudo cargar. Comprueba que montachoques.mp4 esté en la misma carpeta que index.html.</p>
+<p id="lesson-note" role="status">Reproduce el video hasta el final para habilitar el cuestionario.</p>
+<button id="begin" disabled>Comenzar cuestionario</button>
+</section>
+<section id="quiz" hidden>
+<h2 tabindex="-1">Cuestionario</h2>
+<div class="quizbar"><span id="position"></span><span>Tiempo restante <span id="clock" role="timer">10:00</span></span></div>
+<progress id="progress" max="10" value="1" aria-label="Avance del cuestionario"></progress>
+<form id="exam">
+<fieldset><legend id="prompt" tabindex="-1"></legend><div id="options"></div></fieldset>
+<div class="actions">
+<button class="secondary" type="button" id="previous">Anterior</button>
+<button type="button" id="next">Siguiente</button>
+<button class="secondary" type="submit">Entregar</button>
+</div>
+</form>
+</section>
+<section id="result" hidden>
+<h2 tabindex="-1">Resultado</h2>
+<p id="score"></p>
+<p id="status"></p>
+<details id="feedback" hidden><summary>Revisar respuestas</summary><ol id="review"></ol></details>
+<div class="actions"><button id="retry" hidden>Reintentar envío</button><a href="/portal">Volver al portal</a></div>
+</section>
+</main>
+<script>
+let questions = [];
+const byId = id => document.getElementById(id);
+const stages = ["welcome", "lesson", "quiz", "result"];
+const steps = document.querySelectorAll("nav li");
+const answers = Array(10).fill(null);
+let participantNumber;
+let submissionId;
+let expiredAtSubmission;
+const duration = 10 * 60;
+const passScore = 8;
+let index = 0;
+let deadline = 0;
+let interval;
+let finished = false;
+
+function show(stage) {
+  stages.forEach((id, i) => {
+    byId(id).hidden = id !== stage;
+    if (id === stage) steps[i].setAttribute("aria-current", "step");
+    else steps[i].removeAttribute("aria-current");
+  });
+  byId(stage).querySelector("h1,h2").focus();
+}
+
+function renderQuestion() {
+  const [prompt, options] = questions[index];
+  byId("position").textContent = `Pregunta ${index + 1} de ${questions.length} · ${answers.filter(a => a !== null).length} respondidas`;
+  byId("progress").value = index + 1;
+  byId("prompt").textContent = prompt;
+  byId("options").replaceChildren(...options.map((option, value) => {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = "answer";
+    input.checked = answers[index] === value;
+    input.addEventListener("change", () => {
+      if (Date.now() >= deadline) return tick();
+      answers[index] = value;
+      byId("position").textContent = `Pregunta ${index + 1} de ${questions.length} · ${answers.filter(a => a !== null).length} respondidas`;
+    });
+    label.append(input, option);
+    return label;
+  }));
+  byId("previous").disabled = index === 0;
+  byId("next").disabled = index === questions.length - 1;
+  byId("prompt").focus();
+}
+
+function finish(expired) {
+  if (finished) return;
+  finished = true;
+  expiredAtSubmission = expired;
+  clearInterval(interval);
+  show("result");
+  saveResult();
+}
+
+async function saveResult() {
+  byId("retry").hidden = true;
+  byId("status").textContent = "Guardando calificación…";
+  try {
+    const response = await fetch("/api/portal/montachoques-turma/resultados", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        numero_empleado_sesion: participantNumber,
+        envio_id: submissionId,
+        respuestas: answers
+      })
+    });
+    const result = await response.json();
+    if (!response.ok) {
+      byId("status").textContent = result.mensaje;
+      byId("retry").hidden = response.status < 500 && response.status !== 429;
+      return;
+    }
+    byId("score").textContent = `${result.calificacion / 10} / ${questions.length}`;
+    byId("status").textContent = `${expiredAtSubmission ? "Tiempo agotado. " : ""}${result.aprobado ? "Aprobado." : "No aprobado."} Mínimo aprobatorio: ${passScore} de ${questions.length}.`;
+    result.respuestas.forEach(answer => {
+      const item = document.createElement("li");
+      const heading = document.createElement("strong");
+      heading.textContent = answer.pregunta;
+      const feedback = answer.correcta ? "Correcta." : `Tu respuesta: ${answer.respuesta_usuario}. Correcta: ${answer.respuesta_correcta}`;
+      item.append(heading, document.createElement("br"), feedback);
+      byId("review").append(item);
+    });
+    byId("feedback").hidden = false;
+  } catch {
+    byId("status").textContent = "No se confirmó el guardado. Reintenta el envío.";
+    byId("retry").hidden = false;
+  }
+}
+byId("retry").onclick = saveResult;
+
+function tick() {
+  const seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+  byId("clock").textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+  byId("clock").classList.toggle("urgent", seconds <= 60);
+  if (!seconds) finish(true);
+}
+
+byId("watch").onclick = () => show("lesson");
+byId("video").addEventListener("ended", () => {
+  byId("begin").disabled = false;
+  byId("lesson-note").textContent = "El reloj inicia al pulsar «Comenzar cuestionario». Tienes 10 minutos y necesitas 8 aciertos para aprobar.";
+});
+byId("video").addEventListener("error", () => { byId("video-error").hidden = false; });
+byId("begin").onclick = async () => {
+  if (deadline || byId("begin").disabled) return;
+  byId("begin").disabled = true;
+  try {
+    const [session, bank] = await Promise.all([
+      fetch("/api/portal/session", {cache: "no-store"}),
+      fetch("preguntas.json", {cache: "no-store"})
+    ]);
+    if (!session.ok || !bank.ok) throw new Error();
+    const {participante} = await session.json();
+    questions = await bank.json();
+    if (!participante?.numero_empleado || questions.length !== answers.length) throw new Error();
+    participantNumber = participante.numero_empleado;
+    submissionId = crypto.randomUUID();
+  } catch {
+    byId("lesson-note").textContent = "No se pudo iniciar el cuestionario. Reintenta o vuelve a ingresar desde el portal.";
+    byId("begin").disabled = false;
+    return;
+  }
+  byId("video").pause();
+  deadline = Date.now() + duration * 1000;
+  show("quiz");
+  renderQuestion();
+  tick();
+  interval = setInterval(tick, 250);
+};
+byId("previous").onclick = () => { index--; renderQuestion(); };
+byId("next").onclick = () => { index++; renderQuestion(); };
+byId("exam").onsubmit = event => {
+  event.preventDefault();
+  if (Date.now() >= deadline) return tick();
+  const unanswered = answers.filter(a => a === null).length;
+  if (!unanswered || confirm(`Preguntas sin responder: ${unanswered}. ¿Quieres entregar de todos modos?`)) {
+    finish(Date.now() >= deadline);
+  }
+};
+</script>
+</body>
+</html>

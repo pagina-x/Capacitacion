@@ -3,6 +3,7 @@ const WALMART_PRESENCIAL = require("./walmart-presencial");
 const WALMART_PADRON = require("./walmart-padron");
 const PADRON_WALMART = require("./padron/walmart-2026-10-28.json");
 const CONTROL_ACCESOS = require("./control-accesos-evaluation");
+const MONTOCHOQUES_TURMA = require("./montachoques-turma-evaluation");
 const CODIGOS_EMERGENCIA = require("./codigos-emergencia-evaluation");
 const FELIX = require("./felix-evaluation");
 const AZCAPOTZALCO = require("./azcapotzalco-evaluation");
@@ -305,6 +306,10 @@ function participantePuedeAccederCurso(
   participante,
   curso
 ) {
+  if (curso?.slug === MONTOCHOQUES_TURMA.SLUG || curso?.nombre === MONTOCHOQUES_TURMA.NOMBRE) {
+    return normalizarNombre(participante?.servicio) === "TURMA";
+  }
+
   // Central de Documentos solo recibe sus propias consignas, incluso si
   // un registro histórico usa otro slug o una variante del título.
   const esCentralDocs = [
@@ -3139,7 +3144,7 @@ app.use(
 
       res.set(
         "Cache-Control",
-        "private, max-age=3600"
+        curso.slug === MONTOCHOQUES_TURMA.SLUG ? "no-store" : "private, max-age=3600"
       );
 
       return res.sendFile(
@@ -3207,6 +3212,37 @@ app.post(
     }
   }
 );
+
+app.post('/api/portal/montachoques-turma/resultados', requerirParticipante, limiteResultados, async (req, res) => {
+  try {
+    if (req.sesionEvaluacion) return res.status(403).json({ mensaje: 'Ingresa al portal para realizar este curso.' });
+    if (!participantePuedeAccederCurso(req.participante, { slug: MONTOCHOQUES_TURMA.SLUG })) return res.status(403).json({ mensaje: 'Curso disponible únicamente para el servicio TURMA.' });
+    if (String(req.body.numero_empleado_sesion || '') !== String(req.participante.numero_empleado)) return res.status(409).json({ mensaje: 'Cambió la sesión. Ingresa con la cuenta que inició el examen.' });
+    const envioId = String(req.body.envio_id || '');
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(envioId)) return res.status(400).json({ mensaje: 'El identificador del intento no es válido.' });
+    const nota = MONTOCHOQUES_TURMA.calificar(req.body.respuestas);
+    const huellaEnvio = crypto.createHash('sha256').update(JSON.stringify(req.body.respuestas)).digest('hex');
+    const resultado = await guardarResultado({
+      nombre: req.participante.nombre,
+      numeroEmpleado: req.participante.numero_empleado,
+      servicio: req.participante.servicio,
+      curso: MONTOCHOQUES_TURMA.NOMBRE,
+      calificacionRecibida: nota.calificacion,
+      calificacionMaximaRecibida: 100,
+      totalPreguntasRecibido: MONTOCHOQUES_TURMA.TOTAL_PREGUNTAS,
+      erroresRecibidos: nota.errores,
+      respuestasCompletasRecibidas: nota.respuestas,
+      modalidadRecibida: 'E-LEARNING',
+      calificacionAprobatoria: 80,
+      envioId,
+      huellaEnvio
+    });
+    return res.status(201).json({ mensaje: 'Calificación guardada correctamente.', ...resultado, respuestas: nota.respuestas });
+  } catch (error) {
+    console.error('Error al guardar Montachoques:', error);
+    return res.status(error.codigo || 500).json({ mensaje: error.codigo ? error.message : 'No fue posible guardar. Conservamos tus respuestas para reintentar.' });
+  }
+});
 
 // Códigos de emergencia: calificación y respuestas verificadas en el servidor.
 app.post('/api/portal/codigos-emergencia/resultados', requerirParticipante, limiteResultados, async (req, res) => {
@@ -3422,6 +3458,7 @@ app.post(
         150
       );
 
+      if(slug === MONTOCHOQUES_TURMA.SLUG) return res.status(400).json({mensaje:"Usa el envío de respuestas de Montachoques."});
       if(slug==="codigos-emergencia-walmart")return res.status(400).json({mensaje:"Usa el envío de respuestas de Códigos de emergencia."});
       if(slug===CONTROL_ACCESOS.SLUG)return res.status(400).json({mensaje:"Usa el envío de respuestas de Control de Accesos."});
       if(slug===NET_VET_SLUG)return res.status(400).json({mensaje:"Usa el envío de respuestas de la evaluación NET y VET."});
@@ -3894,13 +3931,3 @@ inicializarBase()
 
     process.exit(1);
   });
-
-
-
-
-
-
-
-
-
-

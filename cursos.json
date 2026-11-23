@@ -185,5 +185,19 @@
     "orden": 56,
     "calificacion_aprobatoria": 80,
     "calificacion_maxima_origen": 100
+  },
+  {
+    "id": "montachoques-turma",
+    "nombre": "Montachoques — TURMA",
+    "descripcion": "Identifica las señales de una posible extorsión vial y aplica medidas de conducción preventiva.",
+    "ruta": "montachoques-turma/",
+    "archivo_html": "index.html",
+    "serviciosPermitidos": [
+      "TURMA"
+    ],
+    "activo": true,
+    "orden": 120,
+    "calificacion_aprobatoria": 80,
+    "calificacion_maxima_origen": 100
   }
 ]
