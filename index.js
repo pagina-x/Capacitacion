@@ -3213,6 +3213,29 @@ app.post(
   }
 );
 
+app.get("/api/portal/montachoques-turma/certificado", requerirParticipante, async (req, res) => {
+  if (!participantePuedeAccederCurso(req.participante, { slug: MONTOCHOQUES_TURMA.SLUG })) {
+    return res.status(403).json({ mensaje: "Certificado disponible únicamente para el servicio TURMA." });
+  }
+
+  const [filas] = await pool.query(
+    `SELECT nombre, fecha FROM resultados_capacitacion
+     WHERE numero_empleado = ? AND curso = ? AND aprobado = 1 AND calificacion >= 80
+     ORDER BY fecha DESC, id DESC LIMIT 1`,
+    [req.participante.numero_empleado, MONTOCHOQUES_TURMA.NOMBRE]
+  );
+  if (!filas.length) return res.status(404).json({ mensaje: "Aún no hay un resultado aprobado." });
+
+  const { nombre, fecha } = filas[0];
+  return res.json({
+    nombre,
+    fecha: new Intl.DateTimeFormat("es-MX", {
+      dateStyle: "long",
+      timeZone: "America/Mexico_City"
+    }).format(new Date(fecha))
+  });
+});
+
 app.post('/api/portal/montachoques-turma/resultados', requerirParticipante, limiteResultados, async (req, res) => {
   try {
     if (req.sesionEvaluacion) return res.status(403).json({ mensaje: 'Ingresa al portal para realizar este curso.' });
