@@ -3919,6 +3919,58 @@ async function emitirReportePendientesTemporal(){
  if(sinPadron.length)console.log('PENDIENTES_WALMART_TEMP_UNMATCHED '+JSON.stringify(sinPadron));
 }
 
+async function importarAltasTurma() {
+  const raw = process.env.TURMA_ALTA_IMPORT_20261123;
+  if (!raw) return;
+  const rows = JSON.parse(raw);
+  const ids = rows.map(([id]) => id);
+  if (ids.length !== 76 || new Set(ids).size !== 76 ||
+      rows.some(([id, name]) => !/^\d{4}$/.test(id) || typeof name !== "string" || !name.trim() || name.length > 150)) {
+    throw new TypeError("Padrón inválido");
+  }
+
+  const connection = await pool.getConnection();
+  const counts = { nuevos: 0, actualizados: 0, existentes: 0, conflictos: [] };
+  try {
+    await connection.beginTransaction();
+    for (const [id, name] of rows) {
+      const normalized = normalizarNombre(name);
+      const [[existing]] = await connection.query(
+        "SELECT nombre_normalizado, servicio, activo FROM participantes WHERE numero_empleado = ? FOR UPDATE",
+        [id]
+      );
+      if (!existing) {
+        await connection.query(
+          "INSERT INTO participantes (numero_empleado, nombre, nombre_normalizado, servicio, activo) VALUES (?, ?, ?, 'TURMA', 1)",
+          [id, name, normalized]
+        );
+        counts.nuevos++;
+      } else if (existing.nombre_normalizado !== normalized) {
+        counts.conflictos.push(id);
+      } else if (existing.servicio !== "TURMA" || !existing.activo) {
+        await connection.query("UPDATE participantes SET servicio = 'TURMA', activo = 1 WHERE numero_empleado = ?", [id]);
+        counts.actualizados++;
+      } else {
+        counts.existentes++;
+      }
+    }
+    const [verified] = await connection.query(
+      "SELECT numero_empleado, nombre_normalizado FROM participantes WHERE numero_empleado IN (?) AND servicio = 'TURMA' AND activo = 1",
+      [ids]
+    );
+    const expected = new Map(rows.map(([id, name]) => [id, normalizarNombre(name)]));
+    counts.verificados = verified.filter(row => expected.get(String(row.numero_empleado)) === row.nombre_normalizado).length;
+    if (counts.verificados + counts.conflictos.length !== ids.length) throw new Error("Verificación incompleta");
+    await connection.commit();
+    console.log("TURMA_ALTA_IMPORT_OK", JSON.stringify(counts));
+  } catch (error) {
+    await connection.rollback();
+    throw error;
+  } finally {
+    connection.release();
+  }
+}
+
 inicializarBase()
   .then(async () => {
     const resumenPadron = await WALMART_PADRON.sincronizarPadron(pool, PADRON_WALMART, CONTROL_ACCESOS.servicioPermitido);
@@ -3928,6 +3980,7 @@ inicializarBase()
     const resumenOctubre=await WALMART_PRESENCIAL.importarOctubre(pool);
     console.log("Importación presencial Control de Accesos octubre:",JSON.stringify(resumenOctubre));
     await emitirReportePendientesTemporal().catch(e=>console.error('Reporte temporal de pendientes falló:',e.message));
+    await importarAltasTurma().catch(error => console.error("TURMA_ALTA_IMPORT_ERROR", error.code || error.name));
     app.listen(PORT, () => {
       console.log(
         `Servidor corriendo en el puerto ${PORT}.`
