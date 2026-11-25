@@ -14,7 +14,7 @@ const bcrypt = require("bcryptjs");
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
-const { rateLimit } = require("express-rate-limit");
+const { MemoryStore, rateLimit } = require("express-rate-limit");
 const mysql = require("mysql2/promise");
 
 
@@ -238,22 +238,18 @@ const limiteLoginAdmin = rateLimit({
   }
 });
 
+function claveLimiteParticipante(numeroEmpleado) {
+  const numero = String(numeroEmpleado || "SIN_NUMERO").trim().toUpperCase();
+  return crypto.createHash("sha256").update(`participante:${numero}`).digest("hex");
+}
+
+const intentosLoginParticipante = new MemoryStore();
+
 const limiteLoginParticipante = rateLimit({
-windowMs: 15 * 60 * 1000,
+  windowMs: 15 * 60 * 1000,
   limit: 10,
-
-  keyGenerator(req) {
-    const numeroEmpleado = String(
-      req.body?.numero_empleado || "SIN_NUMERO"
-    )
-      .trim()
-      .toUpperCase();
-
-    return crypto
-      .createHash("sha256")
-      .update(`participante:${numeroEmpleado}`)
-      .digest("hex");
-  },
+  store: intentosLoginParticipante,
+  keyGenerator: req => claveLimiteParticipante(req.body?.numero_empleado),
 
   standardHeaders: "draft-8",
   legacyHeaders: false,
@@ -2434,6 +2430,39 @@ app.post(
               : "No fue posible guardar al participante."
         });
     }
+  }
+);
+
+app.post(
+  "/api/admin/participantes/:id/desbloquear-acceso",
+  requerirAdministrador,
+  (req, res, next) => {
+    if (req.administrador.rol !== "administrador" ||
+        req.administrador.usuario.toLowerCase() !== "admin_galeam") {
+      return res.status(403).json({ mensaje: "Tu cuenta no tiene permiso para desbloquear accesos." });
+    }
+    if (!req.is("application/json")) {
+      return res.status(415).json({ mensaje: "Solicitud de desbloqueo no válida." });
+    }
+    next();
+  },
+  async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isSafeInteger(id) || id < 1) {
+      return res.status(400).json({ mensaje: "Participante no válido." });
+    }
+
+    const [filas] = await pool.query(
+      "SELECT numero_empleado FROM participantes WHERE id = ? AND activo = 1 LIMIT 1",
+      [id]
+    );
+    if (!filas.length) {
+      return res.status(404).json({ mensaje: "No se encontró un participante activo." });
+    }
+
+    const numero = filas[0].numero_empleado;
+    await intentosLoginParticipante.resetKey(claveLimiteParticipante(numero));
+    res.json({ mensaje: `Se restablecieron los intentos de acceso del empleado ${numero}.` });
   }
 );
 

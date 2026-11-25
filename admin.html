@@ -2659,11 +2659,38 @@
       if (!revisarAutenticacion(r)) return;
       const datos = await r.json();
       const contenedor = document.getElementById("listaParticipantes");
+      const puedeDesbloquear = sesionAdminActual?.usuario?.toLowerCase() === "admin_galeam";
       contenedor.innerHTML = datos.length ? datos.map(item => `
         <div class="gestion-item">
           <div><strong>${escaparHtml(item.nombre)}</strong><small>${escaparHtml(item.numero_empleado)} · ${escaparHtml(item.servicio || "Sin servicio")} · ${Number(item.activo)===1?"Activo":"Inactivo"}</small></div>
-          <button class="boton-mini" type="button" data-participante-id="${item.id}" data-activo="${Number(item.activo)===1?0:1}">${Number(item.activo)===1?"Desactivar":"Activar"}</button>
+          <div class="gestion-acciones">
+            ${puedeDesbloquear && Number(item.activo) === 1
+              ? `<button class="boton-mini" type="button" data-desbloquear-id="${item.id}">Desbloquear acceso</button>`
+              : ""}
+            <button class="boton-mini" type="button" data-participante-id="${item.id}" data-activo="${Number(item.activo)===1?0:1}">${Number(item.activo)===1?"Desactivar":"Activar"}</button>
+          </div>
         </div>`).join("") : '<p class="sin-datos">No hay participantes.</p>';
+      contenedor.querySelectorAll("[data-desbloquear-id]").forEach(boton => {
+        boton.addEventListener("click", async () => {
+          boton.disabled = true;
+          mensajeGestion("mensajeParticipantes", "");
+          try {
+            const respuesta = await fetch(`/api/admin/participantes/${boton.dataset.desbloquearId}/desbloquear-acceso`, {
+              method: "POST",
+              credentials: "same-origin",
+              headers: { "Content-Type": "application/json" },
+              body: "{}"
+            });
+            if (!revisarAutenticacion(respuesta)) return;
+            const datos = await respuesta.json().catch(() => ({}));
+            mensajeGestion("mensajeParticipantes", datos.mensaje || "No fue posible restablecer los intentos.", !respuesta.ok);
+          } catch {
+            mensajeGestion("mensajeParticipantes", "No fue posible conectar con el servidor.", true);
+          } finally {
+            boton.disabled = false;
+          }
+        });
+      });
       contenedor.querySelectorAll("[data-participante-id]").forEach(btn => btn.addEventListener("click", async () => {
         await fetch(`/api/admin/participantes/${btn.dataset.participanteId}/estado`, { method:"PATCH", credentials:"same-origin", headers:{"Content-Type":"application/json"}, body:JSON.stringify({activo:Number(btn.dataset.activo)}) });
         await cargarParticipantes();
