@@ -1483,7 +1483,7 @@
         ].filter(Boolean);
         const ficha=claves.map(clave=>fichasPorClave.get(clave)).find(Boolean)||null;
         if(ficha)fichasUsadas.add(ficha);
-        if(ficha?.enlace_externo===true&&!servicioPermitido(ficha,participante?.servicio))return null;
+        if(ficha?.enlace_externo===true&&(!participante?.solo_consulta&&!servicioPermitido(ficha,participante?.servicio)))return null;
         const ordenServidor=Number.isFinite(Number(curso.orden))?Number(curso.orden):2000+indice;
         const ordenFicha=Number.isFinite(Number(ficha?.orden))?Number(ficha.orden):ordenServidor;
 
@@ -1500,7 +1500,7 @@
 
       // Solo los enlaces externos explícitos pueden aparecer sin una ficha del servidor.
       catalogo.forEach(ficha=>{
-        if(ficha.activo===false||ficha.enlace_externo!==true||fichasUsadas.has(ficha)||!servicioPermitido(ficha,participante?.servicio))return;
+        if(ficha.activo===false||ficha.enlace_externo!==true||fichasUsadas.has(ficha)||(!participante?.solo_consulta&&!servicioPermitido(ficha,participante?.servicio)))return;
         combinados.push({
           ...ficha,
           nombre:ficha.nombre||ficha.curso,
@@ -1513,7 +1513,7 @@
         });
       });
 
-      return combinados.filter(curso=>consignasPermitidasCentral(curso,participante)).sort((a,b)=>Number(a.orden||9999)-Number(b.orden||9999)||String(a.nombre).localeCompare(String(b.nombre),"es"));
+      return combinados.filter(curso=>participante?.solo_consulta||consignasPermitidasCentral(curso,participante)).sort((a,b)=>Number(a.orden||9999)-Number(b.orden||9999)||String(a.nombre).localeCompare(String(b.nombre),"es"));
     }
     async function cargarCursos(){
       const [respuesta,catalogo]=await Promise.all([
@@ -1539,7 +1539,7 @@
       lista.innerHTML=datos.cursos.map((curso,indice)=>{
         const historial=[...(Array.isArray(curso.historial)?curso.historial:[])].reverse().map(item=>`<tr><td>${escapar(item.intento||"—")}</td><td>${escapar(item.calificacion)} / ${escapar(item.calificacion_maxima)}</td><td>${item.aprobado?"Aprobado":"No aprobado"}</td><td>${fecha(item.fecha)}</td></tr>`).join("");
         const url=curso.url&&curso.url!=="#"?escapar(curso.url):"#";
-        const boton=curso.intentos?'<span class="btn abrir" aria-disabled="true" style="opacity:.65;cursor:not-allowed">Intento realizado</span>':url==="#"?'<span class="btn abrir" aria-disabled="true" style="opacity:.55;cursor:not-allowed">Ruta pendiente</span>':`<a class="btn abrir" href="${url}">Comenzar curso</a>`;
+        const boton=curso.intentos?'<span class="btn abrir" aria-disabled="true" style="opacity:.65;cursor:not-allowed">Intento realizado</span>':url==="#"?'<span class="btn abrir" aria-disabled="true" style="opacity:.55;cursor:not-allowed">Ruta pendiente</span>':`<a class="btn abrir" href="${url}">${datos.participante.solo_consulta?"Consultar curso":"Comenzar curso"}</a>`;
         return `<article class="curso"><div class="curso-top"><div><h3>${escapar(curso.nombre)}</h3><p>${escapar(curso.descripcion||"")}</p></div>${etiqueta(curso.estado)}</div><div class="datos-curso"><div class="dato"><strong>${curso.intentos||0}</strong><span>Intentos</span></div><div class="dato"><strong>${curso.ultima_calificacion===null||curso.ultima_calificacion===undefined?"—":curso.ultima_calificacion+"%"}</strong><span>Última calificación</span></div><div class="dato"><strong>${curso.mejor_calificacion===null||curso.mejor_calificacion===undefined?"—":curso.mejor_calificacion+"%"}</strong><span>Mejor calificación</span></div></div><div class="acciones">${boton}${curso.intentos?`<button class="historial-btn" type="button" data-historial="${indice}">Ver historial</button>`:""}</div>${curso.intentos?`<div id="historial-${indice}" class="historial oculto"><table><thead><tr><th>Intento</th><th>Calificación</th><th>Estado</th><th>Fecha</th></tr></thead><tbody>${historial}</tbody></table></div>`:""}</article>`;
       }).join("");
       document.querySelectorAll("[data-historial]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.historial;const h=document.getElementById(`historial-${id}`);h.classList.toggle("oculto");b.textContent=h.classList.contains("oculto")?"Ver historial":"Ocultar historial"}));
