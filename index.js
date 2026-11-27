@@ -302,6 +302,7 @@ function participantePuedeAccederCurso(
   participante,
   curso
 ) {
+  if (participante?.solo_consulta === true) return true;
   if (curso?.slug === MONTOCHOQUES_TURMA.SLUG || curso?.nombre === MONTOCHOQUES_TURMA.NOMBRE) {
     return normalizarNombre(participante?.servicio) === "TURMA";
   }
@@ -562,6 +563,20 @@ function requerirRolAdministrador(req, res, next) {
   next();
 }
 
+const NOMBRE_CONSULTA_CURSOS = "REVISIÓN DE CURSOS";
+const HASH_CONSULTA_CURSOS = process.env.PORTAL_CONSULTA_CLAVE_SHA256 || "";
+const CONSULTA_CURSOS_HABILITADA = /^[a-f0-9]{64}$/.test(HASH_CONSULTA_CURSOS);
+const VERSION_CONSULTA_CURSOS = crypto.createHash("sha256").update(HASH_CONSULTA_CURSOS).digest("hex");
+
+function perfilConsultaCursos() {
+  return {
+    nombre: NOMBRE_CONSULTA_CURSOS,
+    numero_empleado: "Consulta",
+    servicio: "Todos los servicios",
+    solo_consulta: true
+  };
+}
+
 async function obtenerParticipanteDesdeSesion(req) {
   const tokenCookie =
     obtenerCookies(req)[COOKIE_PARTICIPANTE];
@@ -579,6 +594,16 @@ async function obtenerParticipanteDesdeSesion(req) {
     String(req.originalUrl || "")
       .split("?")[0]
   );
+
+  const sesionConsulta = CONSULTA_CURSOS_HABILITADA
+    ? verificarTokenSesion(tokenCookie, "consulta_cursos")
+    : null;
+  if (sesionConsulta && compararSeguro(
+    sesionConsulta.version,
+    VERSION_CONSULTA_CURSOS
+  )) {
+    return perfilConsultaCursos();
+  }
 
   const sesionCookie = verificarTokenSesion(
     tokenCookie,
@@ -652,6 +677,16 @@ async function requerirParticipante(req, res, next) {
     }
 
     res.set("Cache-Control", "no-store");
+    if (participante.solo_consulta && !["GET", "HEAD"].includes(req.method)) {
+      return res.status(403).json({
+        mensaje: "La cuenta de consulta permite revisar materiales. Usa una cuenta de participante para enviar evaluaciones."
+      });
+    }
+
+    if (participante.solo_consulta && req.baseUrl !== "/curso" && req.path !== "/api/portal/cursos") {
+      return res.status(403).json({ mensaje: "Esta función requiere una cuenta de participante." });
+    }
+
     req.participante = participante;
     next();
   } catch (error) {
@@ -2632,6 +2667,20 @@ app.post(
           50
         );
 
+      if (normalizarNombre(nombre) === normalizarNombre(NOMBRE_CONSULTA_CURSOS)) {
+        const hash = crypto.createHash("sha256").update(numeroEmpleado).digest("hex");
+        if (!CONSULTA_CURSOS_HABILITADA || !compararSeguro(hash, HASH_CONSULTA_CURSOS)) {
+          return res.status(401).json({ mensaje: "Credencial de consulta incorrecta." });
+        }
+
+        const token = crearTokenSesion("consulta_cursos", {
+          version: VERSION_CONSULTA_CURSOS
+        }, SESION_PARTICIPANTE_MINUTOS);
+        res.cookie(COOKIE_PARTICIPANTE, token, opcionesCookie(SESION_PARTICIPANTE_MINUTOS));
+        res.set("Cache-Control", "no-store");
+        return res.json({ mensaje: "Acceso autorizado.", participante: perfilConsultaCursos() });
+      }
+
       const [filas] =
         await pool.query(
           `SELECT
@@ -2799,7 +2848,7 @@ app.get(
     });
 
     const [resultados] =
-      await pool.query(
+      req.participante.solo_consulta ? [[]] : await pool.query(
         `SELECT
           id,
           curso,
@@ -2849,8 +2898,8 @@ app.get(
     const respuesta =
       cursosPermitidos.map(curso => {
         const requiereTokenEvaluacion =
-          [DIAMANTE_SLUG, LA_NARANJA_SLUG]
-            .includes(curso.slug);
+          !req.participante.solo_consulta &&
+          [DIAMANTE_SLUG, LA_NARANJA_SLUG].includes(curso.slug);
 
         const tokenEvaluacion =
           requiereTokenEvaluacion
@@ -2898,7 +2947,7 @@ app.get(
           slug: curso.slug,
           descripcion:
             curso.descripcion,
-          url:curso.slug===DIAMANTE_SLUG?`${DIAMANTE_URL.replace("#portada", "")}#token=${encodeURIComponent(tokenEvaluacion)}`:curso.slug===LA_NARANJA_SLUG?`${LA_NARANJA_URL.replace("#portada", "")}#token=${encodeURIComponent(tokenEvaluacion)}`:curso.slug===NET_VET_SLUG?NET_VET_URL:curso.slug===CENTRAL_DOCS_SLUG?CENTRAL_DOCS_URL:`/curso/${encodeURIComponent(curso.slug)}/`,
+          url:curso.slug===DIAMANTE_SLUG?(tokenEvaluacion ? `${DIAMANTE_URL.replace("#portada", "")}#token=${encodeURIComponent(tokenEvaluacion)}` : DIAMANTE_URL):curso.slug===LA_NARANJA_SLUG?(tokenEvaluacion ? `${LA_NARANJA_URL.replace("#portada", "")}#token=${encodeURIComponent(tokenEvaluacion)}` : LA_NARANJA_URL):curso.slug===NET_VET_SLUG?NET_VET_URL:curso.slug===CENTRAL_DOCS_SLUG?CENTRAL_DOCS_URL:`/curso/${encodeURIComponent(curso.slug)}/`,
           estado: !ultimo
             ? "no_iniciado"
             : Number(
