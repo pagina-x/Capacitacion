@@ -598,6 +598,9 @@
         animation-duration: .01ms !important;
       }
     }
+    .content-card details { margin: 1rem 0; }
+    .content-card summary { cursor: pointer; font-weight: 700; }
+    .content-card a { color: inherit; text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -613,7 +616,7 @@
         <div class="hero">
           <p class="eyebrow">Capacitación de seguridad</p>
           <h1>Uso correcto del extintor</h1>
-          <p>Aprende cómo actuar de forma segura ante un fuego pequeño o incipiente.</p>
+          <p>Identifica riesgos durante el rondín, aplica el plan de emergencia y aprende cuándo usar un extintor ante un fuego incipiente.</p>
           <button class="primary" id="startButton" type="button">Comenzar capacitación</button>
         </div>
       </section>
@@ -621,39 +624,64 @@
       <section class="screen" data-screen="lesson">
         <article class="content-card">
           <span class="step">1</span>
-          <h2>¿Cuándo puedes intervenir?</h2>
-          <ul class="key-list">
-            <li>Utiliza un extintor únicamente ante un fuego pequeño o incipiente.</li>
-            <li>Mantén una ruta de escape libre detrás de ti.</li>
-            <li>Nunca combatas un fuego tú solo: avisa y solicita apoyo.</li>
-          </ul>
-          <div class="alert">Si el fuego crece o se propaga, evacúa y llama a los servicios de emergencia.</div>
+          <h2>Prevención y protección contra incendios</h2>
+          <p>La NOM-002-STPS-2010 establece medidas de prevención y protección contra incendios en los centros de trabajo. Durante el turno, ubica el croquis, las rutas, los equipos contra incendio y los puntos de reunión. Sigue las instrucciones del área y participa en la capacitación y los simulacros.</p><p>Un fuego necesita combustible, oxígeno y una fuente de ignición. Un fuego incipiente está en su etapa inicial y puede controlarse con equipos de extinción convencionales. El plan del centro de trabajo establece quién puede intervenir y cómo.</p>
         </article>
       </section>
 
       <section class="screen" data-screen="lesson">
         <article class="content-card">
           <span class="step">2</span>
-          <h2>Revisa el extintor</h2>
-          <ul class="key-list">
-            <li>Confirma en la etiqueta que sea adecuado para la clase de fuego.</li>
-            <li>Comprueba que el manómetro indique presión adecuada.</li>
-            <li>Recuerda: los extintores de CO₂ normalmente no tienen manómetro.</li>
-          </ul>
-          <div class="alert">No utilices un extintor dañado, descargado o que no corresponda al riesgo.</div>
+          <h2>Clases de fuego y elección del extintor</h2>
+          <ul class="key-list"><li><strong>A.</strong> Sólidos como cartón, papel y madera.</li><li><strong>B.</strong> Líquidos combustibles o inflamables y gases inflamables.</li><li><strong>C.</strong> Equipos e instalaciones eléctricas energizadas.</li><li><strong>D.</strong> Metales combustibles, como magnesio.</li><li><strong>K.</strong> Aceites y grasas de cocina.</li></ul><p>Lee la etiqueta antes de elegir el equipo. El polvo químico seco ABC cubre las clases que indica su nombre. Un extintor de CO₂ suele indicar clases B y C. Para un metal combustible hace falta un agente clase D compatible con ese metal. En una freidora, busca la clasificación K. Usar agua sobre aceite caliente o equipo energizado puede agravar la emergencia.</p><details><summary>Practica con el caso de una freidora</summary><p>Si arde el aceite de una freidora, se trata de un fuego clase K. Activa el alertamiento del servicio. El equipo indicado para ese combustible debe llevar la clasificación K en su etiqueta.</p></details>
         </article>
       </section>
 
       <section class="screen" data-screen="lesson">
         <article class="content-card">
           <span class="step">3</span>
-          <h2>Trabaja con seguridad</h2>
-          <ul class="key-list">
-            <li>Transpórtalo con cuidado y sin correr.</li>
-            <li>En exteriores, colócate a favor del viento.</li>
-            <li>Inicia aproximadamente a 3 metros y sigue las indicaciones de la etiqueta.</li>
-            <li>Después de apagarlo, vigila el área por si vuelve a encenderse.</li>
-          </ul>
+          <h2>Riesgo de incendio y medidas del centro de trabajo</h2>
+          <p>El centro de trabajo clasifica el riesgo como ordinario o alto según la superficie construida y el inventario de materiales. El Apéndice A también considera el efecto combinado de los inventarios. El riesgo alto requiere medidas adicionales, como sistemas fijos, alarmas y brigada contra incendios.</p><p>Como mínimo por superficie, se contempla un extintor por cada 300 m² o fracción en riesgo ordinario y uno por cada 200 m² o fracción en riesgo alto. También se deben considerar la clase de fuego, los recorridos reales y las condiciones que prevé la norma para sistemas automáticos de supresión.</p><details><summary>Practica con un local de 700 m² y riesgo ordinario</summary><p>El mínimo por superficie es de tres extintores. Los primeros dos tramos representan 600 m² y la fracción restante cuenta como otro tramo. La ubicación final también depende de los recorridos y las clases de fuego.</p></details>
+        </article>
+      </section>
+
+      <section class="screen" data-screen="lesson">
+        <article class="content-card">
+          <span class="step">4</span>
+          <h2>Prevención durante el rondín</h2>
+          <p>Mantén libres los equipos contra incendio, respeta las señales sobre fumar o generar chispas y reporta condiciones como conexiones quemadas o cables dañados. Las revisiones de instalaciones eléctricas y de gas corresponden al personal capacitado y autorizado según el procedimiento del centro.</p><p>El centro de trabajo debe contar con instrucciones por área, un croquis y un plan de atención. Revisa a quién avisar por radio, qué datos transmitir y cómo guiar a visitantes según tu función.</p>
+        </article>
+      </section>
+
+      <section class="screen" data-screen="lesson">
+        <article class="content-card">
+          <span class="step">5</span>
+          <h2>Revisión del extintor y reporte</h2>
+          <ul class="key-list"><li>Verifica su ubicación, señalización y acceso. Revisa que la etiqueta sea legible y el sello esté intacto.</li><li>Busca golpes, corrosión, fugas o daños en manguera, boquilla y palanca. Si el modelo tiene manómetro, verifica que marque la zona operable. Para CO₂, la revisión formal verifica la capacidad nominal conforme a la etiqueta.</li><li>Registra fecha, ubicación, hallazgo y a quién se reportó. El centro programa revisiones mensuales, mantenimiento al menos anual y recarga después del uso.</li></ul><details><summary>Practica con un manómetro en la zona roja</summary><p>Reporta el hallazgo de inmediato para que el personal responsable gestione el retiro y la sustitución. Registra dónde está el equipo y el seguimiento.</p></details>
+        </article>
+      </section>
+
+      <section class="screen" data-screen="lesson">
+        <article class="content-card">
+          <span class="step">6</span>
+          <h2>Alertamiento, evacuación y punto de reunión</h2>
+          <p>Activa el procedimiento de alertamiento del servicio y reporta por radio el lugar exacto y lo que observas. Sigue la ruta señalizada, evita los elevadores, orienta a visitantes según el plan y dirígete al punto de reunión. Regresa cuando el responsable autorice el acceso.</p><p>Durante el rondín verifica que los pasillos estén despejados y que las salidas de emergencia puedan abrirse desde dentro durante el turno. Reporta cualquier condición que pueda impedir la evacuación.</p><details><summary>Practica con cajas en un pasillo y una salida con candado</summary><p>Reporta ambos hallazgos de inmediato. Las cajas entorpecen el recorrido y el candado impide usar la salida durante el turno.</p></details>
+        </article>
+      </section>
+
+      <section class="screen" data-screen="lesson">
+        <article class="content-card">
+          <span class="step">7</span>
+          <h2>Cuándo intervenir y cuándo retirarte</h2>
+          <p>Activa el alertamiento primero. Solo considera usar el extintor si el plan del servicio te autoriza, tienes capacitación, el fuego sigue en su etapa inicial, cuentas con el equipo adecuado y tienes una ruta de escape libre. Si hay humo que dificulta ver o respirar, el fuego se propaga o tu salida deja de ser segura, retírate y sigue el procedimiento de emergencia.</p><p>Cuando corresponda intervenir, sigue la distancia y las indicaciones de la etiqueta. Si se agota el extintor y el fuego sigue activo, evacúa. Reporta el uso del equipo y sigue las indicaciones de la brigada o del responsable del servicio.</p>
+        </article>
+      </section>
+
+      <section class="screen" data-screen="lesson">
+        <article class="content-card">
+          <span class="step">8</span>
+          <h2>Recorrido práctico en tu servicio</h2>
+          <ol class="key-list"><li>Ubica el croquis, un extintor, la alarma, la salida y el punto de reunión.</li><li>Observa el acceso, señalización y condiciones visibles del extintor. Recorre la ruta y detecta posibles obstáculos.</li><li>Registra y comunica lo que encontraste según el procedimiento de tu servicio.</li></ol><div class="alert">Haz el recorrido como observación. Mantén los equipos y alarmas sin activar.</div><p>En los simulacros practica el alertamiento y la evacuación según tu función. La NOM prevé al menos un simulacro anual para riesgo ordinario y dos para riesgo alto.</p><p><a href="https://dof.gob.mx/normasOficiales/4228/stps/stps.htm">Consulta la NOM-002-STPS-2010 en el Diario Oficial de la Federación</a>.</p>
         </article>
       </section>
 
@@ -721,7 +749,7 @@
           <div class="question-count">Pregunta 2 de 3</div>
           <h2>¿Qué debes comprobar antes de utilizar un extintor?</h2>
           <div class="answers">
-            <button class="answer" data-value="a" type="button">Que sea el adecuado y tenga presión</button>
+            <button class="answer" data-value="a" type="button">Que la etiqueta indique la clase de fuego y que el equipo esté en condiciones de uso</button>
             <button class="answer" data-value="b" type="button">Que sea el extintor más cercano, sin revisar la etiqueta</button>
             <button class="answer" data-value="c" type="button">Únicamente que el cilindro sea rojo</button>
           </div>
@@ -790,7 +818,10 @@
 
       const API_URL = "https://capacitacion-production-3120.up.railway.app";
       const COURSE_SLUG = "uso-correcto-extintor";
-      const correctAnswers = { 5: "b", 6: "a", 7: "c" };
+      const quizScreens = screens.filter(screen => screen.dataset.screen === "quiz");
+      const firstQuiz = screens.indexOf(quizScreens[0]);
+      const lastQuiz = screens.indexOf(quizScreens.at(-1));
+      const correctAnswers = ["b", "a", "c"];
       const answers = {};
       let current = 0;
       let submitted = false;
@@ -934,7 +965,7 @@
       }
 
       function updateNext() {
-        if (current === 4) {
+        if (screens[current]?.dataset.screen === "video") {
           next.disabled = !videoConfirmed.checked;
           next.textContent = "Ir a evaluación";
           return;
@@ -943,7 +974,7 @@
           next.disabled = !answers[current] || savingResult;
           next.textContent = savingResult
             ? "Guardando..."
-            : current === 7
+            : current === lastQuiz
               ? "Finalizar y guardar"
               : "Siguiente";
           return;
@@ -961,9 +992,9 @@
       }
 
       function calculate() {
-        const correct = Object.entries(correctAnswers)
-          .filter(([screenIndex, value]) => answers[screenIndex] === value).length;
-        return Math.round((correct / 3) * 100);
+        const correct = correctAnswers
+          .filter((value, index) => answers[firstQuiz + index] === value).length;
+        return Math.round((correct / correctAnswers.length) * 100);
       }
 
       function showSaveStatus(message, type = "") {
@@ -1020,7 +1051,7 @@
             curso_slug: COURSE_SLUG,
             calificacion: score,
             calificacion_maxima: 100,
-            total_preguntas: 3
+            total_preguntas: correctAnswers.length
           })
         });
 
@@ -1056,7 +1087,7 @@
             : "Tu resultado fue registrado correctamente. Repasa el contenido e inténtalo nuevamente.";
           retry.classList.toggle("hidden", passed);
           saveStatus.className = "save-status";
-          show(8);
+          show(screens.length - 1);
         } catch (error) {
           submitted = false;
           showSaveStatus(
@@ -1077,7 +1108,7 @@
       prev.addEventListener("click", () => show(current - 1));
 
       next.addEventListener("click", async () => {
-        if (current === 7) await saveAndShowResult();
+        if (current === lastQuiz) await saveAndShowResult();
         else show(current + 1);
       });
 
@@ -1092,7 +1123,7 @@
         document.querySelectorAll(".answer.selected").forEach(item => item.classList.remove("selected"));
         submitted = false;
         saveStatus.className = "save-status";
-        show(5);
+        show(firstQuiz);
       });
 
       finish.addEventListener("click", () => {
