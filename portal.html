@@ -4,6 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mi Capacitación</title>
+  <meta name="theme-color" content="#0c1f2f">
+  <link rel="manifest" href="/pwa/portal.webmanifest">
+  <link rel="apple-touch-icon" href="/pwa/icono-180.png">
+  <script src="/pwa/instalar.js" defer></script>
+  <style nonce="__CSP_NONCE__">
+    .instalar-app { margin-top: 1rem; color: var(--texto); }
+    .instalar-app summary { cursor: pointer; color: var(--dorado2); padding: .5rem 0; }
+    .instalar-app p { margin-top: .4rem; font-size: .875rem; line-height: 1.5; }
+    @media (display-mode: standalone) {
+      .instalar-app { display: none; }
+    }
+  </style>
   <style nonce="__CSP_NONCE__">
 
     :root {
@@ -1329,6 +1341,12 @@
           Si no puedes entrar, solicita a Recursos Humanos que verifique tus datos.
         </p>
       </form>
+      <details id="instalarApp" class="instalar-app">
+        <summary>Instalar la app</summary>
+        <p>En Android, abre el menú de Chrome y elige «Instalar app» o «Añadir a pantalla de inicio».</p>
+        <p>En iPhone o iPad, usa Safari: Compartir → Añadir a pantalla de inicio. Si aparece «Abrir como app web», actívalo.</p>
+        <p>En computadora, busca la opción de instalación en Chrome o Edge. También puedes seguir usando el portal desde el navegador.</p>
+      </details>
     </div>
   </section>
 

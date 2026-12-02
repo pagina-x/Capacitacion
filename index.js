@@ -1875,6 +1875,8 @@ app.get("/admin.html", (req, res) => {
   res.redirect(302, "/admin");
 });
 
+app.use("/pwa", express.static(path.join(__dirname, "pwa"), { index: false }));
+
 app.get("/portal", (req, res) => {
   enviarHtmlConNonce(
     res,

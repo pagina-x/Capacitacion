@@ -1,0 +1,15 @@
+{
+  "id": "/portal",
+  "name": "Hoplon Capacitación",
+  "short_name": "Capacitación",
+  "lang": "es-MX",
+  "start_url": "/portal",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0c1f2f",
+  "background_color": "#0c1f2f",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
