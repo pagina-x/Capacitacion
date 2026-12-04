@@ -640,6 +640,23 @@
     @keyframes scene-highlight {
       40% { outline: 3px solid #ff736f; outline-offset: 2px; }
     }
+    .practice-confetti {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .practice-confetti span {
+      position: absolute;
+      top: -16px;
+      width: 7px;
+      height: 13px;
+      animation: confetti-fall 1.55s ease-in both;
+    }
+    @keyframes confetti-fall {
+      to { transform: translate(var(--drift), 95vh) rotate(510deg); opacity: 0; }
+    }
     .practice-case { min-width: 0; margin: 18px 0 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
     .practice-case legend { font-weight: 750; }
     .practice-feedback { margin: 12px 0 0; line-height: 1.45; }
@@ -1323,6 +1340,28 @@
 
       videoConfirmed.addEventListener("change", updateNext);
 
+      function celebratePracticeAnswer() {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        document.querySelector(".practice-confetti")?.remove();
+        const confetti = document.createElement("div");
+        confetti.className = "practice-confetti";
+        confetti.setAttribute("aria-hidden", "true");
+        const colors = ["#ff595e", "#ffca3a", "#6ee7b7", "#5cc8ff", "#c4a7ff"];
+
+        for (let index = 0; index < 36; index++) {
+          const piece = document.createElement("span");
+          piece.style.left = `${Math.random() * 100}%`;
+          piece.style.backgroundColor = colors[index % colors.length];
+          piece.style.animationDelay = `${Math.random() * 240}ms`;
+          piece.style.setProperty("--drift", `${Math.random() * 100 - 50}px`);
+          confetti.appendChild(piece);
+        }
+
+        document.body.appendChild(confetti);
+        window.setTimeout(() => confetti.remove(), 1850);
+      }
+
       document.querySelectorAll(".practice-case").forEach(practiceCase => {
         const options = [...practiceCase.querySelectorAll(".answer")];
         const feedback = practiceCase.querySelector(".practice-feedback");
@@ -1333,9 +1372,11 @@
               button.classList.toggle("selected", button === option);
               button.setAttribute("aria-pressed", String(button === option));
             });
-            feedback.textContent = index === Number(practiceCase.dataset.correct)
+            const correct = index === Number(practiceCase.dataset.correct);
+            feedback.textContent = correct
               ? "Correcto. " + feedback.dataset.explanation
               : "Intenta nuevamente. " + feedback.dataset.hint;
+            if (correct) celebratePracticeAnswer();
           });
         });
       });
