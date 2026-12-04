@@ -605,8 +605,9 @@
       border-radius: 14px;
       background: #10162d;
     }
+    .practice-scene img { display: block; width: 100%; height: auto; border-radius: 8px; }
     .practice-scene figcaption { margin-top: 10px; color: var(--muted); }
-    .scene-floor, .scene-hall {
+    .scene-floor {
       position: relative;
       display: flex;
       align-items: center;
@@ -625,20 +626,11 @@
       animation: scene-scan 2.6s ease-out 1;
       opacity: 0;
     }
-    .scene-floor strong, .scene-hall span { position: relative; }
-    .scene-hall { justify-content: space-between; padding: 10px; gap: 6px; }
-    .scene-route { border-bottom: 4px dashed #e0e7f7; flex: 1; min-width: 12px; }
-    .scene-boxes, .scene-exit { padding: 6px; text-align: center; font-size: .9rem; font-weight: 800; }
-    .scene-boxes { background: #84501e; border: 2px solid #efb970; border-radius: 4px; }
-    .scene-exit { background: #234364; border: 2px solid #b2c9e5; border-radius: 4px; }
-    .scene-boxes, .scene-exit { animation: scene-highlight 2.6s ease-out 1; }
+    .scene-floor strong { position: relative; }
     @keyframes scene-scan {
       0% { opacity: 0; transform: translateX(-80%); }
       35% { opacity: 1; }
       100% { opacity: 0; transform: translateX(90%); }
-    }
-    @keyframes scene-highlight {
-      40% { outline: 3px solid #ff736f; outline-offset: 2px; }
     }
     .practice-confetti {
       position: fixed;
@@ -696,7 +688,11 @@
         <article class="content-card">
           <span class="step">2</span>
           <h2>Clases de fuego y elección del extintor</h2>
-          <ul class="key-list"><li><strong>A.</strong> Sólidos como cartón, papel y madera.</li><li><strong>B.</strong> Líquidos combustibles o inflamables y gases inflamables.</li><li><strong>C.</strong> Equipos e instalaciones eléctricas energizadas.</li><li><strong>D.</strong> Metales combustibles, como magnesio.</li><li><strong>K.</strong> Aceites y grasas de cocina.</li></ul><p>Lee la etiqueta antes de elegir el equipo. El polvo químico seco ABC cubre las clases que indica su nombre. Un extintor de CO₂ suele indicar clases B y C. Para un metal combustible hace falta un agente clase D compatible con ese metal. En una freidora, busca la clasificación K. Usar agua sobre aceite caliente o equipo energizado puede agravar la emergencia.</p><details><summary>Practica con el caso de una freidora</summary><p>Si arde el aceite de una freidora, se trata de un fuego clase K. Activa el alertamiento del servicio. El equipo indicado para ese combustible debe llevar la clasificación K en su etiqueta.</p></details>
+          <ul class="key-list"><li><strong>A.</strong> Sólidos como cartón, papel y madera.</li><li><strong>B.</strong> Líquidos combustibles o inflamables y gases inflamables.</li><li><strong>C.</strong> Equipos e instalaciones eléctricas energizadas.</li><li><strong>D.</strong> Metales combustibles, como magnesio.</li><li><strong>K.</strong> Aceites y grasas de cocina.</li></ul><p>Lee la etiqueta antes de elegir el equipo. El polvo químico seco ABC cubre las clases que indica su nombre. Un extintor de CO₂ suele indicar clases B y C. Para un metal combustible hace falta un agente clase D compatible con ese metal. En una freidora, busca la clasificación K. Usar agua sobre aceite caliente o equipo energizado puede agravar la emergencia.</p><details><summary>Practica con el caso de una freidora</summary>
+            <figure class="practice-scene">
+              <img src="assets/incendio-en-freidora-clase-k.gif" width="760" height="430" loading="lazy" alt="Aceite en llamas en una freidora, aviso al servicio y extintor con etiqueta clase K">
+            </figure>
+            <p>Si arde el aceite de una freidora, se trata de un fuego clase K. Activa el alertamiento del servicio. El equipo indicado para ese combustible debe llevar la clasificación K en su etiqueta.</p></details>
         </article>
       </section>
 
@@ -746,13 +742,7 @@
           <p>Activa el procedimiento de alertamiento del servicio y reporta por radio el lugar exacto y lo que observas. Sigue la ruta señalizada, evita los elevadores, orienta a visitantes según el plan y dirígete al punto de reunión. Regresa cuando el responsable autorice el acceso.</p><p>Durante el rondín verifica que los pasillos estén despejados y que las salidas de emergencia puedan abrirse desde dentro durante el turno. Reporta cualquier condición que pueda impedir la evacuación.</p><details>
             <summary>Practica con cajas en un pasillo y una salida con candado</summary>
             <figure class="practice-scene">
-              <div class="scene-hall" aria-hidden="true">
-                <span class="scene-route"></span>
-                <span class="scene-boxes">📦 Cajas</span>
-                <span class="scene-route"></span>
-                <span class="scene-exit">🔒 Salida</span>
-              </div>
-              <figcaption>Pasillo de evacuación con cajas en el recorrido y una salida cerrada con candado.</figcaption>
+              <img src="assets/pasillo-de-evacuacion.gif" width="760" height="430" loading="lazy" alt="Cajas en la ruta de evacuación y salida de emergencia cerrada con candado">
             </figure>
             <fieldset class="practice-case" data-correct="2">
               <legend>Durante el rondín ves cajas en la ruta de evacuación y una salida de emergencia cerrada con candado. ¿Qué debes hacer?</legend>
