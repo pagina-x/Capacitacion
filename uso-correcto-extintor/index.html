@@ -606,6 +606,25 @@
       background: #10162d;
     }
     .practice-scene img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    .practice-error {
+      position: fixed; inset: 0; z-index: 11; display: grid; place-items: center;
+      overflow: hidden; pointer-events: none;
+      background: linear-gradient(0deg, #a5252660, transparent 60%);
+    }
+    .practice-error strong {
+      color: #ffe599; font-size: clamp(3rem, 16vw, 9rem); line-height: 1;
+      text-shadow: 0 3px #a6291c, 0 0 18px #ff4b20, 0 0 40px #ff781f;
+    }
+    .practice-flames {
+      position: absolute; inset: auto 0 0; display: flex; justify-content: space-around;
+      font-size: clamp(2rem, 9vw, 6.5rem); line-height: 1;
+    }
+    .practice-flames span { animation: practice-flame-rise .7s ease-in-out 2 alternate; }
+    .practice-flames span:nth-child(even) { animation-delay: .12s; }
+    @keyframes practice-flame-rise {
+      from { transform: translateY(30%); }
+      to { transform: translateY(-10%); }
+    }
     .practice-confetti {
       position: fixed;
       inset: 0;
@@ -701,7 +720,7 @@
           <h2>Clases de fuego y elección del extintor</h2>
           <ul class="key-list"><li><strong>A.</strong> Sólidos como cartón, papel y madera.</li><li><strong>B.</strong> Líquidos combustibles o inflamables y gases inflamables.</li><li><strong>C.</strong> Equipos e instalaciones eléctricas energizadas.</li><li><strong>D.</strong> Metales combustibles, como magnesio.</li><li><strong>K.</strong> Aceites y grasas de cocina.</li></ul><p>Lee la etiqueta antes de elegir el equipo. El polvo químico seco ABC cubre las clases que indica su nombre. Un extintor de CO₂ suele indicar clases B y C. Para un metal combustible hace falta un agente clase D compatible con ese metal. En una freidora, busca la clasificación K. Usar agua sobre aceite caliente o equipo energizado puede agravar la emergencia.</p><details><summary>Practica con el caso de una freidora</summary>
             <figure class="practice-scene">
-              <img src="assets/incendio-en-freidora-clase-k.gif" width="760" height="430" loading="lazy" alt="Aceite en llamas en una freidora, aviso al servicio y extintor con etiqueta clase K">
+              <img src="assets/freidora-con-fuego.gif" width="596" height="378" loading="lazy" alt="Freidora con aceite en llamas">
             </figure>
             <fieldset class="practice-case" data-correct="1">
               <legend>El aceite de una freidora está ardiendo y el alertamiento ya se activó. ¿Qué etiqueta identifica el extintor adecuado para ese combustible?</legend>
@@ -1347,6 +1366,17 @@
 
       videoConfirmed.addEventListener("change", updateNext);
 
+      function showPracticeError() {
+        document.querySelector(".practice-error")?.remove();
+        const overlay = document.createElement("div");
+        overlay.className = "practice-error";
+        overlay.setAttribute("aria-hidden", "true");
+        overlay.innerHTML = '<strong>ERROR</strong><div class="practice-flames">' +
+          '<span>🔥</span>'.repeat(7) + '</div>';
+        document.body.appendChild(overlay);
+        window.setTimeout(() => overlay.remove(), 1300);
+      }
+
       function celebratePracticeAnswer() {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -1383,7 +1413,13 @@
           feedback.textContent = correct
             ? "Correcto. " + feedback.dataset.explanation
             : "Intenta nuevamente. " + feedback.dataset.hint;
-          if (correct) celebratePracticeAnswer();
+          if (correct) {
+            document.querySelector(".practice-error")?.remove();
+            celebratePracticeAnswer();
+          } else {
+            document.querySelector(".practice-confetti")?.remove();
+            showPracticeError();
+          }
         }
 
         function overTarget(event) {
