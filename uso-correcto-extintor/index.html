@@ -598,6 +598,48 @@
         animation-duration: .01ms !important;
       }
     }
+    .practice-scene {
+      margin: 14px 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #10162d;
+    }
+    .practice-scene figcaption { margin-top: 10px; color: var(--muted); }
+    .scene-floor, .scene-hall {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 120px;
+      overflow: hidden;
+      border: 2px solid #8799bf;
+      border-radius: 8px;
+      background: repeating-linear-gradient(90deg, #1a2748 0 27px, #202e51 27px 28px);
+    }
+    .scene-floor::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, #668ad74d, transparent);
+      animation: scene-scan 2.6s ease-out 1;
+      opacity: 0;
+    }
+    .scene-floor strong, .scene-hall span { position: relative; }
+    .scene-hall { justify-content: space-between; padding: 10px; gap: 6px; }
+    .scene-route { border-bottom: 4px dashed #e0e7f7; flex: 1; min-width: 12px; }
+    .scene-boxes, .scene-exit { padding: 6px; text-align: center; font-size: .9rem; font-weight: 800; }
+    .scene-boxes { background: #84501e; border: 2px solid #efb970; border-radius: 4px; }
+    .scene-exit { background: #234364; border: 2px solid #b2c9e5; border-radius: 4px; }
+    .scene-boxes, .scene-exit { animation: scene-highlight 2.6s ease-out 1; }
+    @keyframes scene-scan {
+      0% { opacity: 0; transform: translateX(-80%); }
+      35% { opacity: 1; }
+      100% { opacity: 0; transform: translateX(90%); }
+    }
+    @keyframes scene-highlight {
+      40% { outline: 3px solid #ff736f; outline-offset: 2px; }
+    }
     .practice-case { min-width: 0; margin: 18px 0 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
     .practice-case legend { font-weight: 750; }
     .practice-feedback { margin: 12px 0 0; line-height: 1.45; }
@@ -647,6 +689,10 @@
           <h2>Riesgo de incendio y medidas del centro de trabajo</h2>
           <p>El centro de trabajo clasifica el riesgo como ordinario o alto según la superficie construida y el inventario de materiales. El Apéndice A también considera el efecto combinado de los inventarios. El riesgo alto requiere medidas adicionales, como sistemas fijos, alarmas y brigada contra incendios.</p><p>Como mínimo por superficie, se contempla un extintor por cada 300 m² o fracción en riesgo ordinario y uno por cada 200 m² o fracción en riesgo alto. También se deben considerar la clase de fuego, los recorridos reales y las condiciones que prevé la norma para sistemas automáticos de supresión.</p><details>
             <summary>Practica con un local de 700 m² y riesgo ordinario</summary>
+            <figure class="practice-scene">
+              <div class="scene-floor" aria-hidden="true"><strong>700 m²</strong></div>
+              <figcaption>Plano del local de 700 m². Riesgo ordinario.</figcaption>
+            </figure>
             <fieldset class="practice-case" data-correct="1">
               <legend>Si corresponde un extintor por cada 300 m² o fracción, ¿cuál es el mínimo por superficie para este local?</legend>
               <div class="answers">
@@ -682,6 +728,15 @@
           <h2>Alertamiento, evacuación y punto de reunión</h2>
           <p>Activa el procedimiento de alertamiento del servicio y reporta por radio el lugar exacto y lo que observas. Sigue la ruta señalizada, evita los elevadores, orienta a visitantes según el plan y dirígete al punto de reunión. Regresa cuando el responsable autorice el acceso.</p><p>Durante el rondín verifica que los pasillos estén despejados y que las salidas de emergencia puedan abrirse desde dentro durante el turno. Reporta cualquier condición que pueda impedir la evacuación.</p><details>
             <summary>Practica con cajas en un pasillo y una salida con candado</summary>
+            <figure class="practice-scene">
+              <div class="scene-hall" aria-hidden="true">
+                <span class="scene-route"></span>
+                <span class="scene-boxes">📦 Cajas</span>
+                <span class="scene-route"></span>
+                <span class="scene-exit">🔒 Salida</span>
+              </div>
+              <figcaption>Pasillo de evacuación con cajas en el recorrido y una salida cerrada con candado.</figcaption>
+            </figure>
             <fieldset class="practice-case" data-correct="2">
               <legend>Durante el rondín ves cajas en la ruta de evacuación y una salida de emergencia cerrada con candado. ¿Qué debes hacer?</legend>
               <div class="answers">
