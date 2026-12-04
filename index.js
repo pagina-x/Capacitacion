@@ -734,7 +734,8 @@ function enviarHtmlConNonce(res, ruta, tipo = "app") {
           ]
         : [
             "default-src 'self'",
-            `script-src 'self' 'nonce-${nonce}'`,
+            `script-src 'self' 'nonce-${nonce}'${tipo === "admin" ? " https://www.youtube.com https://s.ytimg.com" : ""}`,
+            ...(tipo === "admin" ? ["frame-src https://www.youtube.com"] : []),
             `style-src 'self' 'nonce-${nonce}'`,
             "img-src 'self' data:",
             "connect-src 'self'",
@@ -1866,9 +1867,44 @@ app.get(["/admin-walmart", "/admin-walmart/"], (req,res) => {
 app.get("/admin", (req, res) => {
   enviarHtmlConNonce(
     res,
-    path.join(__dirname, "admin.html")
+    path.join(__dirname, "admin.html"),
+    "admin"
   );
 });
+
+app.get(
+  "/api/admin/musica/buscar",
+  requerirAdministrador,
+  rateLimit({ windowMs: 60_000, limit: 10 }),
+  async (req, res) => {
+    res.set("Cache-Control", "no-store");
+    const consulta = String(req.query.q || "").trim();
+    if (!consulta || consulta.length > 100) return res.status(400).json({ mensaje: "Escribe una canción o un artista." });
+    const clave = process.env.YOUTUBE_DATA_API_KEY;
+    if (!clave) return res.json({ disponible: false, resultados: [] });
+
+    try {
+      const url = new URL("https://www.googleapis.com/youtube/v3/search");
+      url.search = new URLSearchParams({
+        key: clave, q: consulta, part: "snippet", type: "video",
+        videoEmbeddable: "true", maxResults: "8"
+      });
+      const respuesta = await fetch(url, { signal: AbortSignal.timeout(5000) });
+      if (!respuesta.ok) return res.status(502).json({ mensaje: "La búsqueda integrada de YouTube no está disponible en este momento." });
+      const datos = await respuesta.json();
+      res.json({
+        disponible: true,
+        resultados: (datos.items || []).map(item => ({
+          id: item.id.videoId,
+          titulo: item.snippet.title,
+          canal: item.snippet.channelTitle
+        }))
+      });
+    } catch {
+      res.status(502).json({ mensaje: "La búsqueda integrada de YouTube no está disponible en este momento." });
+    }
+  }
+);
 
 app.get("/admin/", (req, res) => {
   res.redirect(302, "/admin");
