@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090f18">
-  <title>Uso correcto del extintor</title>
+  <title>PREVENCIÓN Y COMBATE CONTRA INCENDIOS</title>
   <style>
     :root {
       --bg: #090f18;
@@ -598,6 +598,11 @@
         animation-duration: .01ms !important;
       }
     }
+    .practice { margin-top: 24px; }
+    .practice-case { min-width: 0; margin: 18px 0 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
+    .practice-case legend { font-weight: 750; }
+    .practice-feedback { margin: 12px 0 0; line-height: 1.45; }
+    .practice-feedback:empty { margin: 0; }
     .content-card details { margin: 1rem 0; }
     .content-card summary { cursor: pointer; font-weight: 700; }
     .content-card a { color: inherit; text-decoration: underline; }
@@ -615,7 +620,7 @@
       <section class="screen active" data-screen="cover">
         <div class="hero">
           <p class="eyebrow">Capacitación de seguridad</p>
-          <h1>Uso correcto del extintor</h1>
+          <h1>PREVENCIÓN Y COMBATE CONTRA INCENDIOS</h1>
           <p>Identifica riesgos durante el rondín, aplica el plan de emergencia y aprende cuándo usar un extintor ante un fuego incipiente.</p>
           <button class="primary" id="startButton" type="button">Comenzar capacitación</button>
         </div>
@@ -634,6 +639,28 @@
           <span class="step">2</span>
           <h2>Clases de fuego y elección del extintor</h2>
           <ul class="key-list"><li><strong>A.</strong> Sólidos como cartón, papel y madera.</li><li><strong>B.</strong> Líquidos combustibles o inflamables y gases inflamables.</li><li><strong>C.</strong> Equipos e instalaciones eléctricas energizadas.</li><li><strong>D.</strong> Metales combustibles, como magnesio.</li><li><strong>K.</strong> Aceites y grasas de cocina.</li></ul><p>Lee la etiqueta antes de elegir el equipo. El polvo químico seco ABC cubre las clases que indica su nombre. Un extintor de CO₂ suele indicar clases B y C. Para un metal combustible hace falta un agente clase D compatible con ese metal. En una freidora, busca la clasificación K. Usar agua sobre aceite caliente o equipo energizado puede agravar la emergencia.</p><details><summary>Practica con el caso de una freidora</summary><p>Si arde el aceite de una freidora, se trata de un fuego clase K. Activa el alertamiento del servicio. El equipo indicado para ese combustible debe llevar la clasificación K en su etiqueta.</p></details>
+          <section aria-labelledby="practice-2" class="practice">
+            <h3 id="practice-2">Relaciona el riesgo con la clase de fuego</h3>
+            <p>Elige una respuesta en cada caso. Puedes cambiarla para volver a intentar.</p>
+            <fieldset class="practice-case" data-correct="0">
+              <legend>Arde cartón en un área de almacenamiento.</legend>
+              <div class="answers">
+                <button class="answer" type="button" aria-pressed="false">Clase A</button>
+                <button class="answer" type="button" aria-pressed="false">Clase B</button>
+                <button class="answer" type="button" aria-pressed="false">Clase C</button>
+              </div>
+              <p role="status" class="practice-feedback" data-explanation="El cartón es un sólido combustible de clase A."></p>
+            </fieldset>
+            <fieldset class="practice-case" data-correct="2">
+              <legend>Un tablero eléctrico energizado presenta fuego.</legend>
+              <div class="answers">
+                <button class="answer" type="button" aria-pressed="false">Clase A</button>
+                <button class="answer" type="button" aria-pressed="false">Clase B</button>
+                <button class="answer" type="button" aria-pressed="false">Clase C</button>
+              </div>
+              <p role="status" class="practice-feedback" data-explanation="El equipo eléctrico energizado corresponde a la clase C. Sigue el protocolo del servicio y mantén distancia."></p>
+            </fieldset>
+          </section>
         </article>
       </section>
 
@@ -658,6 +685,28 @@
           <span class="step">5</span>
           <h2>Revisión del extintor y reporte</h2>
           <ul class="key-list"><li>Verifica su ubicación, señalización y acceso. Revisa que la etiqueta sea legible y el sello esté intacto.</li><li>Busca golpes, corrosión, fugas o daños en manguera, boquilla y palanca. Si el modelo tiene manómetro, verifica que marque la zona operable. Para CO₂, la revisión formal verifica la capacidad nominal conforme a la etiqueta.</li><li>Registra fecha, ubicación, hallazgo y a quién se reportó. El centro programa revisiones mensuales, mantenimiento al menos anual y recarga después del uso.</li></ul><details><summary>Practica con un manómetro en la zona roja</summary><p>Reporta el hallazgo de inmediato para que el personal responsable gestione el retiro y la sustitución. Registra dónde está el equipo y el seguimiento.</p></details>
+          <section aria-labelledby="practice-5" class="practice">
+            <h3 id="practice-5">Detecta y reporta riesgos durante el rondín</h3>
+            <p>Elige una respuesta en cada caso. Puedes cambiarla para volver a intentar.</p>
+            <fieldset class="practice-case" data-correct="1">
+              <legend>Hay cajas frente al extintor y la etiqueta no se puede leer. ¿Qué reportas?</legend>
+              <div class="answers">
+                <button class="answer" type="button" aria-pressed="false">Solo que hay cajas fuera de lugar</button>
+                <button class="answer" type="button" aria-pressed="false">La ubicación, el acceso bloqueado y la etiqueta ilegible</button>
+                <button class="answer" type="button" aria-pressed="false">Nada, porque el cilindro se ve completo</button>
+              </div>
+              <p role="status" class="practice-feedback" data-explanation="Reporta la ubicación y ambos hallazgos para que el personal responsable libere el acceso y revise el equipo."></p>
+            </fieldset>
+            <fieldset class="practice-case" data-correct="2">
+              <legend>El manómetro de un extintor marca la zona roja. ¿Qué haces?</legend>
+              <div class="answers">
+                <button class="answer" type="button" aria-pressed="false">Descargas un poco para probarlo</button>
+                <button class="answer" type="button" aria-pressed="false">Esperas al siguiente rondín</button>
+                <button class="answer" type="button" aria-pressed="false">Reportas el equipo de inmediato</button>
+              </div>
+              <p role="status" class="practice-feedback" data-explanation="El personal responsable debe revisar el extintor y gestionar su sustitución cuando corresponda."></p>
+            </fieldset>
+          </section>
         </article>
       </section>
 
@@ -674,6 +723,28 @@
           <span class="step">7</span>
           <h2>Cuándo intervenir y cuándo retirarte</h2>
           <p>Activa el alertamiento primero. Solo considera usar el extintor si el plan del servicio te autoriza, tienes capacitación, el fuego sigue en su etapa inicial, cuentas con el equipo adecuado y tienes una ruta de escape libre. Si hay humo que dificulta ver o respirar, el fuego se propaga o tu salida deja de ser segura, retírate y sigue el procedimiento de emergencia.</p><p>Cuando corresponda intervenir, sigue la distancia y las indicaciones de la etiqueta. Si se agota el extintor y el fuego sigue activo, evacúa. Reporta el uso del equipo y sigue las indicaciones de la brigada o del responsable del servicio.</p>
+          <section aria-labelledby="practice-7" class="practice">
+            <h3 id="practice-7">Decide cómo responder ante un incendio</h3>
+            <p>Elige una respuesta en cada caso. Puedes cambiarla para volver a intentar.</p>
+            <fieldset class="practice-case" data-correct="0">
+              <legend>El alertamiento ya está activado. El humo dificulta la visibilidad y el fuego se está extendiendo. ¿Qué haces?</legend>
+              <div class="answers">
+                <button class="answer" type="button" aria-pressed="false">Me retiro por una ruta segura y sigo el plan de evacuación</button>
+                <button class="answer" type="button" aria-pressed="false">Entro al área para confirmar de dónde viene el humo</button>
+                <button class="answer" type="button" aria-pressed="false">Busco un extintor más grande</button>
+              </div>
+              <p role="status" class="practice-feedback" data-explanation="Retírate por una ruta segura y sigue el plan de evacuación. El humo y la propagación hacen insegura la intervención."></p>
+            </fieldset>
+            <fieldset class="practice-case" data-correct="1">
+              <legend>El fuego es incipiente y la salida está libre, pero tu función no te autoriza a operar el extintor. ¿Qué haces?</legend>
+              <div class="answers">
+                <button class="answer" type="button" aria-pressed="false">Lo uso porque el fuego es pequeño</button>
+                <button class="answer" type="button" aria-pressed="false">Sigo el plan y aviso a la brigada o al responsable</button>
+                <button class="answer" type="button" aria-pressed="false">Espero cerca del fuego para vigilarlo</button>
+              </div>
+              <p role="status" class="practice-feedback" data-explanation="Sigue el plan del servicio. La intervención con extintor requiere capacitación, autorización, un equipo adecuado y una salida segura."></p>
+            </fieldset>
+          </section>
         </article>
       </section>
 
@@ -909,7 +980,7 @@
       const correctAnswers = ["b","a","c","b","a","c","b","a","c","b"];
       const EXAM_DURATION_MS = 15 * 60 * 1000;
       const examClock = document.getElementById("examClock");
-      const answerButtons = [...document.querySelectorAll(".answer")];
+      const answerButtons = [...document.querySelectorAll('[data-screen="quiz"] .answer')];
       let examDeadline = 0;
       let timerId = null;
       let examLocked = false;
@@ -1242,13 +1313,30 @@
 
       videoConfirmed.addEventListener("change", updateNext);
 
+      document.querySelectorAll(".practice-case").forEach(practiceCase => {
+        const options = [...practiceCase.querySelectorAll(".answer")];
+        const feedback = practiceCase.querySelector(".practice-feedback");
+
+        options.forEach((option, index) => {
+          option.addEventListener("click", () => {
+            options.forEach(button => {
+              button.classList.toggle("selected", button === option);
+              button.setAttribute("aria-pressed", String(button === option));
+            });
+            feedback.textContent = index === Number(practiceCase.dataset.correct)
+              ? "Correcto. " + feedback.dataset.explanation
+              : "Intenta nuevamente y revisa lo que aprendiste en esta lección.";
+          });
+        });
+      });
+
       answerButtons.forEach(button => {
         button.addEventListener("click", () => selectAnswer(button));
       });
 
       retry.addEventListener("click", () => {
         Object.keys(answers).forEach(key => delete answers[key]);
-        document.querySelectorAll(".answer.selected").forEach(item => item.classList.remove("selected"));
+        answerButtons.forEach(button => button.classList.remove("selected"));
         submitted = false;
         saveStatus.className = "save-status";
         startExam();

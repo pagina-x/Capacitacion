@@ -2945,10 +2945,13 @@ app.get(
 
         return {
           id: curso.id,
-          nombre: curso.nombre,
+          nombre: curso.slug === "uso-correcto-extintor"
+            ? "PREVENCIÓN Y COMBATE CONTRA INCENDIOS"
+            : curso.nombre,
           slug: curso.slug,
-          descripcion:
-            curso.descripcion,
+          descripcion: curso.slug === "uso-correcto-extintor"
+            ? "Identifica riesgos de incendio durante el rondín, revisa los extintores y practica cómo responder según el plan de emergencia."
+            : curso.descripcion,
           url:curso.slug===DIAMANTE_SLUG?(tokenEvaluacion ? `${DIAMANTE_URL.replace("#portada", "")}#token=${encodeURIComponent(tokenEvaluacion)}` : DIAMANTE_URL):curso.slug===LA_NARANJA_SLUG?(tokenEvaluacion ? `${LA_NARANJA_URL.replace("#portada", "")}#token=${encodeURIComponent(tokenEvaluacion)}` : LA_NARANJA_URL):curso.slug===NET_VET_SLUG?NET_VET_URL:curso.slug===CENTRAL_DOCS_SLUG?CENTRAL_DOCS_URL:`/curso/${encodeURIComponent(curso.slug)}/`,
           estado: !ultimo
             ? "no_iniciado"

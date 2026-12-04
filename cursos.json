@@ -30,9 +30,9 @@
   },
   {
     "id": "uso-correcto-extintor",
-    "curso": "Uso correcto del extintor",
-    "nombre": "Uso correcto del extintor",
-    "descripcion": "Capacitación breve sobre el uso seguro de extintores ante fuegos incipientes.",
+    "curso": "PREVENCIÓN Y COMBATE CONTRA INCENDIOS",
+    "nombre": "PREVENCIÓN Y COMBATE CONTRA INCENDIOS",
+    "descripcion": "Identifica riesgos de incendio durante el rondín, revisa los extintores y practica cómo responder según el plan de emergencia.",
     "ruta": "uso-correcto-extintor/",
     "archivo_html": "index.html",
     "serviciosPermitidos": [
