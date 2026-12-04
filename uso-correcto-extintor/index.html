@@ -624,6 +624,43 @@
       to { transform: translate(var(--drift), 95vh) rotate(510deg); opacity: 0; }
     }
     .practice-case { min-width: 0; margin: 18px 0 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
+    .practice-instructions { margin: 8px 0 12px; color: var(--muted); }
+    .practice-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+      gap: 10px;
+    }
+    .practice-option {
+      min-height: 88px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg-soft);
+      color: var(--text);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+    .practice-option span { display: block; font-size: 1.5rem; margin-bottom: 5px; }
+    .practice-option[aria-pressed="true"] { border-color: var(--accent-2); }
+    .practice-target {
+      display: grid;
+      place-items: center;
+      min-height: 66px;
+      margin-top: 12px;
+      padding: 10px;
+      border: 2px dashed var(--muted);
+      border-radius: 12px;
+      text-align: center;
+    }
+    .practice-target.over { border-color: var(--accent-2); background: var(--bg-soft); }
+    .practice-ghost {
+      position: fixed;
+      z-index: 9;
+      pointer-events: none;
+      opacity: .88;
+      transform: translate(-50%, -50%);
+    }
     .practice-case legend { font-weight: 750; }
     .practice-feedback { margin: 12px 0 0; line-height: 1.45; }
     .practice-feedback:empty { margin: 0; }
@@ -666,7 +703,17 @@
             <figure class="practice-scene">
               <img src="assets/incendio-en-freidora-clase-k.gif" width="760" height="430" loading="lazy" alt="Aceite en llamas en una freidora, aviso al servicio y extintor con etiqueta clase K">
             </figure>
-            <p>Si arde el aceite de una freidora, se trata de un fuego clase K. Activa el alertamiento del servicio. El equipo indicado para ese combustible debe llevar la clasificación K en su etiqueta.</p></details>
+            <fieldset class="practice-case" data-correct="1">
+              <legend>El aceite de una freidora está ardiendo y el alertamiento ya se activó. ¿Qué etiqueta identifica el extintor adecuado para ese combustible?</legend>
+              <p class="practice-instructions">Arrastra una tarjeta al recuadro o selecciónala para responder.</p>
+              <div class="practice-options">
+                <button class="practice-option" type="button" aria-pressed="false"><span aria-hidden="true">🧯</span>Clase A</button>
+                <button class="practice-option" type="button" aria-pressed="false"><span aria-hidden="true">🧯</span>Clase K</button>
+                <button class="practice-option" type="button" aria-pressed="false"><span aria-hidden="true">🧯</span>Clase C</button>
+              </div>
+              <div class="practice-target">Coloca aquí tu respuesta</div>
+              <p role="status" class="practice-feedback" data-explanation="La clase K corresponde a aceites y grasas de cocina. Sigue el plan del servicio. El uso del extintor corresponde al personal capacitado y autorizado." data-hint="Busca la clase que corresponde a aceites y grasas de cocina."></p>
+            </fieldset></details>
         </article>
       </section>
 
@@ -682,11 +729,13 @@
             </figure>
             <fieldset class="practice-case" data-correct="1">
               <legend>Si corresponde un extintor por cada 300 m² o fracción, ¿cuál es el mínimo por superficie para este local?</legend>
-              <div class="answers">
-                <button class="answer" type="button" aria-pressed="false">2 extintores</button>
-                <button class="answer" type="button" aria-pressed="false">3 extintores</button>
-                <button class="answer" type="button" aria-pressed="false">4 extintores</button>
+              <p class="practice-instructions">Arrastra una tarjeta al recuadro o selecciónala para responder.</p>
+              <div class="practice-options">
+                <button class="practice-option" type="button" aria-pressed="false"><span aria-hidden="true">🧯🧯</span>2 extintores</button>
+                <button class="practice-option" type="button" aria-pressed="false"><span aria-hidden="true">🧯🧯🧯</span>3 extintores</button>
+                <button class="practice-option" type="button" aria-pressed="false"><span aria-hidden="true">🧯🧯🧯🧯</span>4 extintores</button>
               </div>
+              <div class="practice-target">Coloca aquí tu respuesta</div>
               <p role="status" class="practice-feedback" data-explanation="Dos extintores cubren los primeros 600 m². Los 100 m² restantes cuentan como una fracción adicional. Para decidir dónde colocarlos, también se consideran los recorridos y las clases de fuego." data-hint="Divide los 700 m² en tramos de 300 m² y cuenta también la fracción que sobra."></p>
             </fieldset>
           </details>
@@ -720,11 +769,13 @@
             </figure>
             <fieldset class="practice-case" data-correct="2">
               <legend>Durante el rondín ves cajas en la ruta de evacuación y una salida de emergencia cerrada con candado. ¿Qué debes hacer?</legend>
-              <div class="answers">
-                <button class="answer" type="button" aria-pressed="false">Reportar solo las cajas del pasillo</button>
-                <button class="answer" type="button" aria-pressed="false">Reportar únicamente la salida con candado</button>
-                <button class="answer" type="button" aria-pressed="false">Reportar de inmediato ambos hallazgos</button>
+              <p class="practice-instructions">Arrastra una tarjeta al recuadro o selecciónala para responder.</p>
+              <div class="practice-options">
+                <button class="practice-option" type="button" aria-pressed="false"><span aria-hidden="true">📦</span>Reportar solo las cajas</button>
+                <button class="practice-option" type="button" aria-pressed="false"><span aria-hidden="true">🔒</span>Reportar solo la salida con candado</button>
+                <button class="practice-option" type="button" aria-pressed="false"><span aria-hidden="true">📦 🔒</span>Reportar ambos hallazgos de inmediato</button>
               </div>
+              <div class="practice-target">Coloca aquí tu respuesta</div>
               <p role="status" class="practice-feedback" data-explanation="Las cajas entorpecen el recorrido y el candado impide usar la salida durante el turno. Informa la ubicación de ambos hallazgos según el procedimiento de tu servicio." data-hint="Revisa qué efecto tiene cada hallazgo sobre la ruta de evacuación."></p>
             </fieldset>
           </details>
@@ -1319,20 +1370,70 @@
       }
 
       document.querySelectorAll(".practice-case").forEach(practiceCase => {
-        const options = [...practiceCase.querySelectorAll(".answer")];
+        const options = [...practiceCase.querySelectorAll(".practice-option")];
+        const target = practiceCase.querySelector(".practice-target");
         const feedback = practiceCase.querySelector(".practice-feedback");
 
+        function choose(index) {
+          options.forEach((button, position) => {
+            button.setAttribute("aria-pressed", String(position === index));
+          });
+          target.textContent = options[index].textContent.trim();
+          const correct = index === Number(practiceCase.dataset.correct);
+          feedback.textContent = correct
+            ? "Correcto. " + feedback.dataset.explanation
+            : "Intenta nuevamente. " + feedback.dataset.hint;
+          if (correct) celebratePracticeAnswer();
+        }
+
+        function overTarget(event) {
+          return target.contains(document.elementFromPoint(event.clientX, event.clientY));
+        }
+
         options.forEach((option, index) => {
-          option.addEventListener("click", () => {
-            options.forEach(button => {
-              button.classList.toggle("selected", button === option);
-              button.setAttribute("aria-pressed", String(button === option));
-            });
-            const correct = index === Number(practiceCase.dataset.correct);
-            feedback.textContent = correct
-              ? "Correcto. " + feedback.dataset.explanation
-              : "Intenta nuevamente. " + feedback.dataset.hint;
-            if (correct) celebratePracticeAnswer();
+          let gesture;
+          let ghost;
+          let dragged = false;
+
+          option.addEventListener("pointerdown", event => {
+            if (!event.isPrimary || event.button !== 0) return;
+            dragged = false;
+            gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
+            option.setPointerCapture(event.pointerId);
+          });
+
+          option.addEventListener("pointermove", event => {
+            if (gesture?.id !== event.pointerId) return;
+            if (!ghost) {
+              if (Math.hypot(event.clientX - gesture.x, event.clientY - gesture.y) < 8) return;
+              dragged = true;
+              ghost = option.cloneNode(true);
+              ghost.classList.add("practice-ghost");
+              ghost.setAttribute("aria-hidden", "true");
+              ghost.tabIndex = -1;
+              ghost.style.width = `${option.offsetWidth}px`;
+              document.body.appendChild(ghost);
+            }
+            ghost.style.left = `${event.clientX}px`;
+            ghost.style.top = `${event.clientY}px`;
+            target.classList.toggle("over", overTarget(event));
+          });
+
+          function finishDrag(event) {
+            if (gesture?.id !== event.pointerId) return;
+            const dropped = event.type === "pointerup" && dragged && overTarget(event);
+            gesture = undefined;
+            ghost?.remove();
+            ghost = undefined;
+            target.classList.remove("over");
+            if (dropped) choose(index);
+          }
+
+          option.addEventListener("pointerup", finishDrag);
+          option.addEventListener("pointercancel", finishDrag);
+          option.addEventListener("lostpointercapture", finishDrag);
+          option.addEventListener("click", event => {
+            if (!dragged || event.detail === 0) choose(index);
           });
         });
       });
