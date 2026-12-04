@@ -606,32 +606,6 @@
       background: #10162d;
     }
     .practice-scene img { display: block; width: 100%; height: auto; border-radius: 8px; }
-    .practice-scene figcaption { margin-top: 10px; color: var(--muted); }
-    .scene-floor {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 120px;
-      overflow: hidden;
-      border: 2px solid #8799bf;
-      border-radius: 8px;
-      background: repeating-linear-gradient(90deg, #1a2748 0 27px, #202e51 27px 28px);
-    }
-    .scene-floor::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent, #668ad74d, transparent);
-      animation: scene-scan 2.6s ease-out 1;
-      opacity: 0;
-    }
-    .scene-floor strong { position: relative; }
-    @keyframes scene-scan {
-      0% { opacity: 0; transform: translateX(-80%); }
-      35% { opacity: 1; }
-      100% { opacity: 0; transform: translateX(90%); }
-    }
     .practice-confetti {
       position: fixed;
       inset: 0;
@@ -700,22 +674,7 @@
         <article class="content-card">
           <span class="step">3</span>
           <h2>Riesgo de incendio y medidas del centro de trabajo</h2>
-          <p>El centro de trabajo clasifica el riesgo como ordinario o alto según la superficie construida y el inventario de materiales. El Apéndice A también considera el efecto combinado de los inventarios. El riesgo alto requiere medidas adicionales, como sistemas fijos, alarmas y brigada contra incendios.</p><p>Como mínimo por superficie, se contempla un extintor por cada 300 m² o fracción en riesgo ordinario y uno por cada 200 m² o fracción en riesgo alto. También se deben considerar la clase de fuego, los recorridos reales y las condiciones que prevé la norma para sistemas automáticos de supresión.</p><details>
-            <summary>Practica con un local de 700 m² y riesgo ordinario</summary>
-            <figure class="practice-scene">
-              <div class="scene-floor" aria-hidden="true"><strong>700 m²</strong></div>
-              <figcaption>Plano del local de 700 m². Riesgo ordinario.</figcaption>
-            </figure>
-            <fieldset class="practice-case" data-correct="1">
-              <legend>Si corresponde un extintor por cada 300 m² o fracción, ¿cuál es el mínimo por superficie para este local?</legend>
-              <div class="answers">
-                <button class="answer" type="button" aria-pressed="false">2 extintores</button>
-                <button class="answer" type="button" aria-pressed="false">3 extintores</button>
-                <button class="answer" type="button" aria-pressed="false">4 extintores</button>
-              </div>
-              <p role="status" class="practice-feedback" data-explanation="Dos extintores cubren los primeros 600 m². Los 100 m² restantes cuentan como una fracción adicional. Para decidir dónde colocarlos, también se consideran los recorridos y las clases de fuego." data-hint="Divide los 700 m² en tramos de 300 m² y cuenta también la fracción que sobra."></p>
-            </fieldset>
-          </details>
+          <p>El centro de trabajo clasifica el riesgo como ordinario o alto según la superficie construida y el inventario de materiales. El Apéndice A también considera el efecto combinado de los inventarios. El riesgo alto requiere medidas adicionales, como sistemas fijos, alarmas y brigada contra incendios.</p><p>Como mínimo por superficie, se contempla un extintor por cada 300 m² o fracción en riesgo ordinario y uno por cada 200 m² o fracción en riesgo alto. También se deben considerar la clase de fuego, los recorridos reales y las condiciones que prevé la norma para sistemas automáticos de supresión.</p>
         </article>
       </section>
 
@@ -731,7 +690,7 @@
         <article class="content-card">
           <span class="step">5</span>
           <h2>Revisión del extintor y reporte</h2>
-          <ul class="key-list"><li>Verifica su ubicación, señalización y acceso. Revisa que la etiqueta sea legible y el sello esté intacto.</li><li>Busca golpes, corrosión, fugas o daños en manguera, boquilla y palanca. Si el modelo tiene manómetro, verifica que marque la zona operable. Para CO₂, la revisión formal verifica la capacidad nominal conforme a la etiqueta.</li><li>Registra fecha, ubicación, hallazgo y a quién se reportó. El centro programa revisiones mensuales, mantenimiento al menos anual y recarga después del uso.</li></ul><details><summary>Practica con un manómetro en la zona roja</summary><p>Reporta el hallazgo de inmediato para que el personal responsable gestione el retiro y la sustitución. Registra dónde está el equipo y el seguimiento.</p></details>
+          <ul class="key-list"><li>Verifica su ubicación, señalización y acceso. Revisa que la etiqueta sea legible y el sello esté intacto.</li><li>Busca golpes, corrosión, fugas o daños en manguera, boquilla y palanca. Si el modelo tiene manómetro, verifica que marque la zona operable. Para CO₂, la revisión formal verifica la capacidad nominal conforme a la etiqueta.</li><li>Registra fecha, ubicación, hallazgo y a quién se reportó. El centro programa revisiones mensuales, mantenimiento al menos anual y recarga después del uso.</li></ul>
         </article>
       </section>
 
@@ -762,14 +721,6 @@
           <span class="step">7</span>
           <h2>Cuándo intervenir y cuándo retirarte</h2>
           <p>Activa el alertamiento primero. Solo considera usar el extintor si el plan del servicio te autoriza, tienes capacitación, el fuego sigue en su etapa inicial, cuentas con el equipo adecuado y tienes una ruta de escape libre. Si hay humo que dificulta ver o respirar, el fuego se propaga o tu salida deja de ser segura, retírate y sigue el procedimiento de emergencia.</p><p>Cuando corresponda intervenir, sigue la distancia y las indicaciones de la etiqueta. Si se agota el extintor y el fuego sigue activo, evacúa. Reporta el uso del equipo y sigue las indicaciones de la brigada o del responsable del servicio.</p>
-        </article>
-      </section>
-
-      <section class="screen" data-screen="lesson">
-        <article class="content-card">
-          <span class="step">8</span>
-          <h2>Recorrido práctico en tu servicio</h2>
-          <ol class="key-list"><li>Ubica el croquis, un extintor, la alarma, la salida y el punto de reunión.</li><li>Observa el acceso, señalización y condiciones visibles del extintor. Recorre la ruta y detecta posibles obstáculos.</li><li>Registra y comunica lo que encontraste según el procedimiento de tu servicio.</li></ol><div class="alert">Haz el recorrido como observación. Mantén los equipos y alarmas sin activar.</div><p>En los simulacros practica el alertamiento y la evacuación según tu función. La NOM prevé al menos un simulacro anual para riesgo ordinario y dos para riesgo alto.</p><p><a href="https://dof.gob.mx/normasOficiales/4228/stps/stps.htm">Consulta la NOM-002-STPS-2010 en el Diario Oficial de la Federación</a>.</p>
         </article>
       </section>
 
