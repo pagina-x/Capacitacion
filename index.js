@@ -2704,15 +2704,17 @@ app.post(
       const participante =
         filas[0];
 
-      const nombreCoincide =
-        participante
-          ? compararSeguro(
-              normalizarNombre(nombre),
-              String(
-                participante.nombre_normalizado
-              )
-            )
-          : false;
+      const nombreIngresado = normalizarNombre(nombre);
+      const nombreRegistrado = String(participante?.nombre_normalizado || "");
+      const coincideNombreAlternativo =
+        numeroEmpleado === "6368" &&
+        nombreRegistrado === "BONILLA CALLETANO JOSELIN" &&
+        compararSeguro(nombreIngresado, "JOSELIN BONILLA CALLETANO");
+
+      const nombreCoincide = participante && (
+        compararSeguro(nombreIngresado, nombreRegistrado) ||
+        coincideNombreAlternativo
+      );
 
       if (
         !participante ||
