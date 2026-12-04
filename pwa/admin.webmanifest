@@ -1,0 +1,25 @@
+{
+  "id": "/admin",
+  "name": "Hoplon Administración de Capacitación",
+  "short_name": "Hoplon Admin",
+  "lang": "es-MX",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "theme_color": "#0b1824",
+  "background_color": "#edf1f4",
+  "icons": [
+    {
+      "src": "icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
