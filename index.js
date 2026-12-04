@@ -302,6 +302,9 @@ function participantePuedeAccederCurso(
   participante,
   curso
 ) {
+  if (curso?.slug === "uso-correcto-extintor" && normalizarNombre(participante?.servicio) === "TURMA") {
+    return false;
+  }
   if (participante?.solo_consulta === true) return true;
   if (curso?.slug === MONTOCHOQUES_TURMA.SLUG || curso?.nombre === MONTOCHOQUES_TURMA.NOMBRE) {
     return normalizarNombre(participante?.servicio) === "TURMA";
