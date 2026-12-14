@@ -96,7 +96,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 const CALIFICACION_MAXIMA = 100;
-const CALIFICACION_APROBATORIA = 70;
+const CALIFICACION_APROBATORIA = 80;
 const COOKIE_ADMIN = "galeam_admin";
 const COOKIE_PARTICIPANTE = "galeam_participante";
 const SESION_ADMIN_MINUTOS = Number(process.env.SESSION_MINUTES || 30);
@@ -910,14 +910,7 @@ function normalizarDefinicionCurso(
       0,
       100000
     ),
-    calificacion_aprobatoria:
-      convertirEnteroEnRango(
-        entrada.calificacion_aprobatoria ??
-        entrada.minimo_aprobatorio,
-        70,
-        0,
-        100
-      ),
+    calificacion_aprobatoria: CALIFICACION_APROBATORIA,
     calificacion_maxima_origen:
       escalaOrigen
   };
@@ -1405,7 +1398,7 @@ async function guardarResultado({
 
     const aprobado =
       calificacion >=
-      calificacionAprobatoria;
+      CALIFICACION_APROBATORIA;
 
     conexion = await pool.getConnection();
 
@@ -1675,7 +1668,7 @@ async function inicializarBase() {
         NOT NULL DEFAULT '.',
       activo TINYINT(1) NOT NULL DEFAULT 1,
       orden INT NOT NULL DEFAULT 0,
-      calificacion_aprobatoria INT NOT NULL DEFAULT 70,
+      calificacion_aprobatoria INT NOT NULL DEFAULT 80,
       calificacion_maxima_origen INT NOT NULL DEFAULT 100,
       fecha_creacion TIMESTAMP NOT NULL
         DEFAULT CURRENT_TIMESTAMP,
@@ -1704,7 +1697,13 @@ async function inicializarBase() {
   await agregarColumnaSiFalta(
     "cursos_capacitacion",
     "calificacion_aprobatoria",
-    "INT NOT NULL DEFAULT 70 AFTER `orden`"
+    "INT NOT NULL DEFAULT 80 AFTER `orden`"
+  );
+
+  // Criterio global: ningún curso puede conservar un mínimo distinto de 80/100.
+  await pool.query(
+    "UPDATE cursos_capacitacion SET calificacion_aprobatoria = ?",
+    [CALIFICACION_APROBATORIA]
   );
 
   await agregarColumnaSiFalta(

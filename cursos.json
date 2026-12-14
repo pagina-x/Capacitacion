@@ -25,7 +25,7 @@
     "archivo_html": "index.html",
     "activo": true,
     "orden": 30,
-    "calificacion_aprobatoria": 70,
+    "calificacion_aprobatoria": 80,
     "calificacion_maxima_origen": 100
   },
   {
@@ -40,7 +40,7 @@
     ],
     "activo": true,
     "orden": 40,
-    "calificacion_aprobatoria": 70,
+    "calificacion_aprobatoria": 80,
     "calificacion_maxima_origen": 100
   },
   {
@@ -52,7 +52,7 @@
     "archivo_html": "index.html",
     "activo": true,
     "orden": 50,
-    "calificacion_aprobatoria": 70,
+    "calificacion_aprobatoria": 80,
     "calificacion_maxima_origen": 100
   },
   {
