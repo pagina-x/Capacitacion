@@ -1915,6 +1915,10 @@ app.get("/admin.html", (req, res) => {
 
 app.use("/pwa", express.static(path.join(__dirname, "pwa"), { index: false }));
 
+app.get("/hoplon.gif", (req, res) => {
+  res.sendFile(path.join(__dirname, "hoplon.gif"));
+});
+
 app.get("/portal", (req, res) => {
   enviarHtmlConNonce(
     res,
